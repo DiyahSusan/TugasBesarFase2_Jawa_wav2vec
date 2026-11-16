@@ -1,0 +1,7 @@
+﻿split,kelompok,jumlah_file,jumlah_speaker
+test,K3,38,2
+test,K7,28,2
+train,K3,111,6
+train,K7,89,6
+val,K3,29,2
+val,K7,32,2

@@ -1,0 +1,9 @@
+﻿severity,code,source,row,file,detail
+WARNING,MISSING_SEGMENT_NUMBER,K7_annotation.csv,124,S02_T01_001.wav,Nomor segmen kosong; segmen tetap dipertahankan.
+WARNING,TIMESTAMP_OVERRUN,K7_annotation.csv,249,S03_T04_004.wav,"end=34.290s, durasi metadata=31.780s"
+WARNING,TIMESTAMP_OVERRUN,K7_annotation.csv,250,S03_T04_004.wav,"end=37.990s, durasi metadata=31.780s"
+WARNING,TIMESTAMP_OVERRUN,K7_annotation.csv,251,S03_T04_004.wav,"end=43.170s, durasi metadata=31.780s"
+WARNING,TIMESTAMP_OVERRUN,K7_annotation.csv,255,S03_T04_005.wav,"end=31.930s, durasi metadata=27.650s"
+WARNING,TIMESTAMP_OVERRUN,K7_annotation.csv,256,S03_T04_005.wav,"end=37.360s, durasi metadata=27.650s"
+WARNING,TIMESTAMP_OVERRUN,K7_annotation.csv,745,S09_T07_001.wav,"end=35.470s, durasi metadata=29.450s"
+WARNING,TIMESTAMP_OVERRUN,K7_annotation.csv,746,S09_T07_001.wav,"end=38.910s, durasi metadata=29.450s"
