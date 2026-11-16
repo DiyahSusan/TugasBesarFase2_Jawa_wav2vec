@@ -41,8 +41,8 @@ def main() -> None:
     )
     parser.add_argument("--metadata", default="data/metadata.csv")
     parser.add_argument("--split", default="data/split.csv")
-    parser.add_argument("--k3", default="annotation/K3_annotation.csv")
-    parser.add_argument("--k7", default="annotation/K7_annotation.csv")
+    parser.add_argument("--k3", default="derived/K3_annotation_normalized.csv")
+    parser.add_argument("--k7", default="derived/K7_annotation_normalized.csv")
     parser.add_argument("--output", default="derived/manifest.csv")
     args = parser.parse_args()
 
