@@ -216,7 +216,16 @@ def main() -> None:
         add("WARNING", "NO_ANNOTATION", str(metadata_path), "", path,
             "Rekaman metadata tidak memiliki segmen anotasi.")
 
-    # Optional physical audio check.
+    def repo_relative_path(path):
+        """Mengubah path menjadi relatif terhadap root repository."""
+        try:
+            return Path(path).resolve().relative_to(root).as_posix()
+        except ValueError:
+            return Path(path).name
+
+
+    metadata_label = repo_relative_path(metadata_path)
+
     if args.check_audio:
         try:
             import soundfile as sf
@@ -225,31 +234,80 @@ def main() -> None:
                 "Install soundfile: pip install soundfile")
         else:
             for idx, row in metadata.iterrows():
-                relative_path = Path(str(row["path"]))
-                audio_path = relative_path if relative_path.is_absolute() else root / relative_path
-                if not audio_path.exists():
-                    add("ERROR", "AUDIO_NOT_FOUND", str(metadata_path), idx + 2,
-                        row["path"], f"File audio tidak ditemukan: {audio_path}")
+
+                audio_rel = Path(
+                    str(row["path"]).replace("\\", "/")
+                )
+
+                audio_path = (root / audio_rel).resolve()
+
+                try:
+                    audio_path.relative_to(root)
+                except ValueError:
+                    add(
+                        "ERROR", "PATH_OUTSIDE_REPOSITORY",
+                        metadata_label, idx + 2,
+                        audio_rel.as_posix(),
+                        "Audio path berada di luar root repository."
+                    )
                     continue
+
+                relative_path = audio_rel.as_posix()
+
+                if not audio_path.exists():
+                    add(
+                        "ERROR", "AUDIO_NOT_FOUND",
+                        metadata_label, idx + 2,
+                        relative_path,
+                        f"File audio tidak ditemukan: {relative_path}"
+                    )
+                    continue
+
                 try:
                     info = sf.info(str(audio_path))
+
                     if info.samplerate != 16000:
-                        add("ERROR", "AUDIO_SAMPLE_RATE", str(metadata_path), idx + 2,
-                            row["path"], f"Sample rate={info.samplerate}, seharusnya 16000.")
+                        add(
+                            "ERROR", "AUDIO_SAMPLE_RATE",
+                            metadata_label, idx + 2,
+                            relative_path,
+                            f"Sample rate={info.samplerate}, seharusnya 16000."
+                        )
+
                     if info.channels != 1:
-                        add("ERROR", "AUDIO_CHANNELS", str(metadata_path), idx + 2,
-                            row["path"], f"Channels={info.channels}, seharusnya mono (1).")
+                        add(
+                            "ERROR", "AUDIO_CHANNELS",
+                            metadata_label, idx + 2,
+                            relative_path,
+                            f"Channels={info.channels}, seharusnya mono (1)."
+                        )
+
                     if info.subtype != "PCM_16":
-                        add("ERROR", "AUDIO_SUBTYPE", str(metadata_path), idx + 2,
-                            row["path"], f"Subtype={info.subtype}, seharusnya PCM_16.")
+                        add(
+                            "ERROR", "AUDIO_SUBTYPE",
+                            metadata_label, idx + 2,
+                            relative_path,
+                            f"Subtype={info.subtype}, seharusnya PCM_16."
+                        )
+
                     metadata_duration = float(row["duration_s"])
+
                     if abs(info.duration - metadata_duration) > args.duration_tolerance:
-                        add("WARNING", "AUDIO_DURATION_MISMATCH", str(metadata_path), idx + 2,
-                            row["path"],
-                            f"Durasi WAV={info.duration:.3f}s; metadata={metadata_duration:.3f}s.")
+                        add(
+                            "WARNING", "AUDIO_DURATION_MISMATCH",
+                            metadata_label, idx + 2,
+                            relative_path,
+                            f"Durasi WAV={info.duration:.3f}s; "
+                            f"metadata={metadata_duration:.3f}s."
+                        )
+
                 except Exception as exc:
-                    add("ERROR", "AUDIO_READ_ERROR", str(metadata_path), idx + 2,
-                        row["path"], str(exc))
+                    add(
+                        "ERROR", "AUDIO_READ_ERROR",
+                        metadata_label, idx + 2,
+                        relative_path,
+                        str(exc)
+                    )
 
     report = pd.DataFrame(issues, columns=[
         "severity", "code", "source", "row", "file", "detail"
