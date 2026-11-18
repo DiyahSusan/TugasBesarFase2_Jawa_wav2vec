@@ -37,3 +37,19 @@ Format audio: WAV, 16 kHz, mono, 16-bit.
 Kunci unik tiap file adalah `path` (misalnya `audio/K7/S01/S01_T01_001.wav`). Jangan memakai nama file saja, karena nama yang sama muncul di K7 dan K3. `speaker_id` berprefiks kelompok (`K7_S01`, `K3_S01`).
 
 Transkrip ada di `annotation/`. Gabungkan dengan `metadata.csv` lewat `path` atau pasangan `kelompok` dan `file_asli`.
+
+# Cara menjalankan utils
+1. Cara cek kualitas dataset
+```
+python utils/validate_dataset.py --check-audio 
+```
+2. Cara menormalisasi anotasi
+```
+python utils/normalize_text.py --input annotation/K3_annotation.csv --column transcript_result --output derived/K3_annotation_normalized.csv 
+
+python utils/normalize_text.py --input annotation/K7_annotation.csv --column "Transkrip" --output derived/K7_annotation_normalized.csv   
+```
+3. Cara membuat manifest, atau update manifest setelah perubahan
+```
+python utils/build_manifest.py  
+```
