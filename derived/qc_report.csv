@@ -14,7 +14,3 @@ WARNING,AUDIO_DURATION_MISMATCH,data/metadata.csv,38,data/audio/K7/S03/S03_T04_0
 WARNING,AUDIO_DURATION_MISMATCH,data/metadata.csv,39,data/audio/K7/S03/S03_T04_005.wav,Durasi WAV=37.964s; metadata=27.650s.
 WARNING,AUDIO_DURATION_MISMATCH,data/metadata.csv,134,data/audio/K7/S09/S09_T07_001.wav,Durasi WAV=39.452s; metadata=29.450s.
 WARNING,AUDIO_DURATION_MISMATCH,data/metadata.csv,149,data/audio/K7/S10/S10_T05_003.wav,Durasi WAV=55.904s; metadata=55.000s.
-ERROR,AUDIO_SAMPLE_RATE,data/metadata.csv,233,data/audio/K3/S05/S05_T02_004.wav,"Sample rate=48000, seharusnya 16000."
-ERROR,AUDIO_READ_ERROR,data/metadata.csv,245,data/audio/K3/S05/S05_T04_005.wav,Error opening 'D:\\Tugas-Besar-Fase-2_Jawa_wav2vec\\data\\audio\\K3\\S05\\S05_T04_005.wav': Format not recognised.
-ERROR,AUDIO_SAMPLE_RATE,data/metadata.csv,246,data/audio/K3/S05/S05_T04_006.wav,"Sample rate=48000, seharusnya 16000."
-ERROR,AUDIO_SAMPLE_RATE,data/metadata.csv,247,data/audio/K3/S05/S05_T05_001.wav,"Sample rate=48000, seharusnya 16000."
