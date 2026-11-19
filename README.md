@@ -1,55 +1,234 @@
-# Korpus Bahasa Jawa: Data Bersama untuk Tugas Besar Fase 2 (ASR)
+# Tugas Besar Fase 2 — ASR Bahasa Jawa dengan wav2vec 2.0
 
-Repositori ini hanya berisi **data dan pembagian data** yang dipakai bersama oleh Kelompok 7 (K7) dan Kelompok 3 (K3). Kode pelatihan, model, dan hasil eksperimen dikelola di repositori masing-masing kelompok.
+Repositori ini berisi pengolahan dataset bersama Kelompok 3 (K3) dan Kelompok 7 (K7), serta pipeline *audio and text preprocessing* untuk eksperimen ASR (*Automatic Speech Recognition*) menggunakan wav2vec 2.0 berbasis CTC. Kode model dan eksperimen training lanjutan dapat dikelola pada modul atau repositori kelompok masing-masing sesuai kesepakatan.
 
-## Ringkasan Korpus
+## 1. Ringkasan korpus
 
-| | K7 | K3 | Total |
-|---|---|---|---|
+| Informasi | K7 | K3 | Total |
+|---|---:|---:|---:|
 | Penutur | 10 | 10 | 20 |
 | File audio | 149 | 178 | 327 |
-| Durasi | ±1,98 jam | ±1,50 jam | ±3,5 jam |
+| Durasi rekaman | ±1,98 jam | ±1,50 jam | ±3,5 jam |
+| Segmen pada manifest yang diuji | 825 | 681 | 1.506 |
 
-Format audio: WAV, 16 kHz, mono, 16-bit.
+Spesifikasi audio yang digunakan:
 
-## Struktur Folder
+- Format: WAV
+- Sample rate: 16.000 Hz
+- Channel: mono
+- Bit depth sumber: PCM 16-bit
+- Waveform yang dikembalikan fungsi preprocessing: `float32`
 
-```
-├── README.md
-├── KESEPAKATAN.md
-├── audio/
-│   ├── K7/S01 ... S10/
-│   └── K3/S01 ... S10/
+Pembagian 200 train, 61 validation, dan 66 test pada `split.csv` adalah jumlah **file audio**. Setelah file audio dipetakan ke segmen ujaran pada manifest, jumlah segmennya menjadi:
+
+| Kelompok | Train | Validation (`val`) | Test | Total |
+|---|---:|---:|---:|---:|
+| K3 | 393 | 109 | 179 | 681 |
+| K7 | 459 | 171 | 195 | 825 |
+| **Total** | **852** | **280** | **374** | **1.506** |
+
+Pembagian dilakukan berdasarkan file/penutur sesuai `split.csv`. Jangan memindahkan segmen dari satu file atau penutur ke split lain secara terpisah.
+
+## 2. Struktur repositori
+
+Struktur berikut menggambarkan file utama yang digunakan dalam preprocessing. Sesuaikan nama atau lokasi file jika struktur lokal repositori berubah.
+
+```text
+TugasBesarFase2_Jawa_wav2vec/
 ├── annotation/
-│   ├── K7_annotation.csv
-│   └── K3_annotation.csv
-├── metadata.csv
-└── split.csv
+│   ├── K3_annotation.csv
+│   └── K7_annotation.csv
+├── data/
+│   ├── audio/
+│   │   ├── K3/
+│   │   │   └── S01/ ... S10/
+│   │   └── K7/
+│   │       └── S01/ ... S10/
+│   ├── metadata.csv
+│   └── split.csv
+├── derived/
+│   ├── manifest.csv
+│   └── ... (file turunan lainnya)
+├── preprocessing/
+│   ├── __init__.py
+│   ├── audio.py
+│   ├── text.py
+│   ├── tokenizer.py
+│   ├── dataset.py
+│   └── collator.py
+├── scripts/
+│   ├── build_processor.py
+│   └── validation/
+│       ├── check_full_pipeline.py
+│       └── check_all_batches.py
+├── tests/
+│   └── test_preprocessing.py
+├── artifacts/
+│   └── wav2vec2_processor/
+├── utils/
+│   ├── validate_dataset.py
+│   ├── normalize_text.py
+│   └── build_manifest.py
+├── KESEPAKATAN.md
+├── README.md
+├── requirements.txt
+└── requirements-dev.txt
 ```
 
-## Isi File
+`artifacts/wav2vec2_processor/` merupakan hasil pembuatan tokenizer dan feature extractor. Folder ini dapat disimpan di repository agar kedua kelompok menggunakan konfigurasi yang sama; folder tersebut juga dapat dibuat ulang melalui perintah pada bagian 5.
 
-| File | Isi |
+## 3. File dataset dan manifest
+
+| File | Keterangan |
 |---|---|
-| `metadata.csv` | Satu baris per file audio. Kolom: `path`, `file_asli`, `speaker_id`, `kelompok`, `gender`, `dialek`, `topic_id`, `topic_name`, `duration_s`, `environment`, `quality`, `catatan`. |
-| `split.csv` | Split tetap per file (`path`, `speaker_id`, `split`): train 200, val 61, test 66 file. |
+| `data/metadata.csv` | Metadata per file audio, termasuk path, speaker, kelompok, dialek, topik, durasi, lingkungan, dan kualitas rekaman. |
+| `data/split.csv` | Pembagian tetap train/validation/test pada tingkat file audio. |
+| `annotation/K3_annotation.csv` | Anotasi/transkripsi kelompok K3. |
+| `annotation/K7_annotation.csv` | Anotasi/transkripsi kelompok K7. |
+| `derived/manifest.csv` | Daftar segmen ujaran yang menghubungkan path audio, timestamp, transkripsi, kelompok, dan split untuk preprocessing. |
 
-Kunci unik tiap file adalah `path` (misalnya `audio/K7/S01/S01_T01_001.wav`). Jangan memakai nama file saja, karena nama yang sama muncul di K7 dan K3. `speaker_id` berprefiks kelompok (`K7_S01`, `K3_S01`).
+Gunakan `path` sebagai identitas file audio, bukan nama file saja. Nama file yang sama dapat muncul pada kelompok berbeda. `speaker_id` juga menyertakan prefiks kelompok, misalnya `K3_S01` dan `K7_S01`.
 
-Transkrip ada di `annotation/`. Gabungkan dengan `metadata.csv` lewat `path` atau pasangan `kelompok` dan `file_asli`.
+Manifest dibuat dari anotasi, metadata, dan pembagian data. Jika anotasi atau metadata diperbarui, buat ulang manifest sebelum menjalankan preprocessing.
 
-# Cara menjalankan utils
-1. Cara cek kualitas dataset
-```
-python utils/validate_dataset.py --check-audio 
-```
-2. Cara menormalisasi anotasi
-```
-python utils/normalize_text.py --input annotation/K3_annotation.csv --column transcript_result --output derived/K3_annotation_normalized.csv 
+## 4. Lingkungan dan instalasi
 
-python utils/normalize_text.py --input annotation/K7_annotation.csv --column "Transkrip" --output derived/K7_annotation_normalized.csv   
+Disarankan menggunakan virtual environment agar dependensi proyek terpisah dari Python sistem.
+
+```bash
+python -m venv .venv
 ```
-3. Cara membuat manifest, atau update manifest setelah perubahan
+
+Aktifkan environment:
+
+Windows CMD:
+```bash
+.venv\Scripts\activate
 ```
-python utils/build_manifest.py  
+
+Windows PowerShell:
+```powershell
+.venv\Scripts\Activate.ps1
 ```
+
+Instal dependensi utama dan dependensi pengujian:
+
+```bash
+python -m pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
+```
+
+Versi `transformers` yang digunakan saat pipeline ini diuji adalah **5.23.0**. `requirements.txt` mengunci versi tersebut agar lingkungan anggota kelompok konsisten. Instalasi PyTorch untuk GPU/CUDA dapat perlu disesuaikan dengan perangkat masing-masing; pastikan `import torch` berhasil pada environment yang digunakan.
+
+Periksa instalasi:
+
+```bash
+python -c "import torch, transformers, soundfile; print('torch:', torch.__version__); print('transformers:', transformers.__version__); print('soundfile:', soundfile.__version__)"
+```
+
+## 5. Menjalankan preprocessing
+
+Jalankan perintah dari root repositori.
+
+### 5.1 Validasi dataset
+
+```bash
+python utils/validate_dataset.py --check-audio
+```
+
+Validasi ini digunakan untuk memeriksa kondisi dataset dan karakteristik file audio.
+
+### 5.2 Normalisasi anotasi
+
+```bash
+python utils/normalize_text.py --input annotation/K3_annotation.csv --column transcript_result --output derived/K3_annotation_normalized.csv
+
+python utils/normalize_text.py --input annotation/K7_annotation.csv --column "Transkrip" --output derived/K7_annotation_normalized.csv
+```
+
+Ikuti aturan normalisasi yang disepakati bersama di `KESEPAKATAN.md`. Jangan mengubah ejaan dialek atau isi ucapan secara sepihak.
+
+### 5.3 Membuat atau memperbarui manifest
+
+```bash
+python utils/build_manifest.py
+```
+
+Pastikan `derived/manifest.csv` sudah diperbarui sebelum membuat processor atau menjalankan pengujian pipeline.
+
+### 5.4 Membuat tokenizer dan Wav2Vec2 Processor
+
+```bash
+python scripts/build_processor.py --manifest derived/manifest.csv --output artifacts/wav2vec2_processor
+```
+
+Script ini membangun vocabulary karakter dan menyimpan tokenizer serta konfigurasi feature extractor ke `artifacts/wav2vec2_processor/`.
+
+Tokenizer menggunakan pendekatan character-level CTC. Teks masukan telah dinormalisasi menjadi lowercase; karena itu `do_lower_case` pada tokenizer disetel `False` agar karakter tidak diubah menjadi uppercase dan menjadi `[UNK]`.
+
+### 5.5 Pengujian unit
+
+```bash
+python -m pytest -q
+```
+
+Pengujian unit yang telah dijalankan menghasilkan **5 passed** pada environment pengembangan.
+
+### 5.6 Pengujian integrasi seluruh dataset dan batch
+
+Simpan skrip pemeriksaan menyeluruh di `scripts/validation/` (lihat daftar file pada struktur repositori), lalu jalankan:
+
+```bash
+python scripts/validation/check_full_pipeline.py
+python scripts/validation/check_all_batches.py
+```
+
+Pengujian integrasi yang dilakukan pada dataset saat ini mencakup:
+
+- K3 train: 393 segmen; validation: 109; test: 179.
+- K7 train: 459 segmen; validation: 171; test: 195.
+- Pemeriksaan jumlah token `[UNK]`.
+- Pemeriksaan kesesuaian hasil decode dengan transkripsi.
+- Pemeriksaan waveform finite.
+- Pengujian batch melalui DataLoader dan data collator dengan `batch_size=2`.
+
+Hasil pengujian terakhir yang dilaporkan adalah **1.506 segmen lolos pemeriksaan pipeline** dan **756 batch lolos pengujian data collator**. Hasil ini berlaku untuk versi manifest, audio, dan kode yang diuji; jalankan kembali pengujian setelah ada perubahan data atau kode.
+
+## 6. Ringkasan komponen preprocessing
+
+| Komponen | Tanggung jawab |
+|---|---|
+| `preprocessing/audio.py` | Membaca WAV dan mengambil segmen berdasarkan `start_time` dan `end_time`; memeriksa sample rate, channel, rentang timestamp, dan waveform. Fungsi tidak melakukan resampling atau downmix otomatis. |
+| `preprocessing/text.py` | Menangani normalisasi teks sesuai aturan proyek. |
+| `preprocessing/tokenizer.py` | Membuat tokenizer karakter untuk CTC dari vocabulary manifest. |
+| `preprocessing/dataset.py` | Menghubungkan segmen audio dan transkripsi menjadi sampel dataset. |
+| `preprocessing/collator.py` | Melakukan padding waveform dan label dalam batch; padding label menggunakan `-100`. |
+| `scripts/build_processor.py` | Membuat dan menyimpan tokenizer serta Wav2Vec2 Processor. |
+
+Catatan teknis:
+
+- Audio yang diproses diharapkan sudah 16 kHz dan mono. Fungsi audio tidak mengubah sample rate atau jumlah channel secara otomatis.
+- Selisih timestamp akhir yang sangat kecil dapat ditangani sesuai toleransi yang diterapkan pada `audio.py`. Selisih yang lebih besar tetap memunculkan error dan perlu diperiksa pada anotasi/audio sumber.
+- Pastikan `return_attention_mask` dan konfigurasi feature extractor sesuai dengan checkpoint wav2vec 2.0 yang akhirnya dipilih. Konfigurasi tersebut tidak boleh diasumsikan sama untuk semua checkpoint.
+- Pengujian preprocessing bukan hasil evaluasi akurasi model. WER/CER baru dihitung setelah model menghasilkan prediksi pada data evaluasi.
+
+## 7. File yang disarankan untuk di-commit
+
+Commit file kode dan konfigurasi yang dibutuhkan agar anggota lain dapat mengulang preprocessing:
+
+- `preprocessing/`
+- `scripts/build_processor.py`
+- `scripts/validation/` (skrip integrasi yang sudah dirapikan dan dapat dijalankan ulang)
+- `tests/`
+- `artifacts/wav2vec2_processor/` jika kelompok ingin berbagi processor hasil build yang sama
+- `derived/manifest.csv` dan file turunan yang memang dipakai bersama
+- anotasi yang telah dikoreksi, misalnya `annotation/K3_annotation.csv`, beserta manifest hasil regenerasinya
+- `README.md`, `requirements.txt`, dan `requirements-dev.txt`
+
+Jangan commit file sementara atau hasil lokal yang tidak diperlukan, seperti `.venv/`, `__pycache__/`, `.pytest_cache/`, file `preview_*.wav`, dan skrip diagnosis sekali pakai. Jangan mengunggah ulang dataset audio besar jika file tersebut sudah dikelola pada repository data bersama.
+
+## 8. Catatan pembagian pekerjaan
+
+Pekerjaan preprocessing menyiapkan pasangan waveform dan label yang dapat digunakan tahap pemodelan dan training. Pemilihan checkpoint, konfigurasi fine-tuning, training, decoding prediksi, serta evaluasi WER/CER merupakan tahap berikutnya dan perlu didokumentasikan oleh anggota yang menangani model/training.
+
+---
