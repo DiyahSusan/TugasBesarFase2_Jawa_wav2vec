@@ -69,6 +69,22 @@ TugasBesarFase2_Jawa_wav2vec/
 │   ├── validate_dataset.py
 │   ├── normalize_text.py
 │   └── build_manifest.py
+├── models/                      # Anggota 3: model dan inferensi
+│   ├── config.yaml
+│   ├── model.py
+│   └── inference.py
+├── scripts/model/               # Anggota 3: prediksi, LM, tuning dekoding
+│   ├── inspect_forward_pass.py
+│   ├── predict.py
+│   ├── transcribe.py
+│   ├── build_lm.py
+│   └── tune_decoder.py
+├── lm/                          # LM n-gram dari transkrip train
+├── results/
+│   ├── predictions/             # CSV prediksi per run
+│   └── decoding/                # hasil tuning dekoding
+├── docs/
+│   └── keputusan_model_inferensi.md
 ├── KESEPAKATAN.md
 ├── README.md
 ├── requirements.txt
@@ -230,5 +246,134 @@ Jangan commit file sementara atau hasil lokal yang tidak diperlukan, seperti `.v
 ## 8. Catatan pembagian pekerjaan
 
 Pekerjaan preprocessing menyiapkan pasangan waveform dan label yang dapat digunakan tahap pemodelan dan training. Pemilihan checkpoint, konfigurasi fine-tuning, training, decoding prediksi, serta evaluasi WER/CER merupakan tahap berikutnya dan perlu didokumentasikan oleh anggota yang menangani model/training.
+
+## 9. Model dan inferensi (Anggota 3)
+
+Bagian ini menjelaskan cara memakai modul model, menjalankan prediksi, dan membandingkan metode dekoding. Alasan di balik setiap pilihan (checkpoint, konfigurasi, baseline, dekoding) dicatat di `docs/keputusan_model_inferensi.md`.
+
+### 9.1 Komponen
+
+| Komponen | Tanggung jawab |
+|---|---|
+| `models/config.yaml` | Konfigurasi model: checkpoint, mode pembekuan, pengaturan CTC, dropout, dan masking. |
+| `models/model.py` | `build_model(config)` untuk training, `load_model(checkpoint)` untuk inferensi. Menyesuaikan `return_attention_mask` dengan checkpoint. |
+| `models/inference.py` | `Transcriber` dan metode dekoding: greedy, beam, serta beam + LM KenLM. Juga pembacaan berkas audio bebas format dan transkripsi rekaman panjang per potongan. |
+| `scripts/model/transcribe.py` | Demo: mentranskripsi berkas audio atau ujaran dari manifest dan menampilkannya di terminal. |
+| `scripts/model/inspect_forward_pass.py` | Uji coba satu forward pass untuk melihat bentuk tensor dan alur data. |
+| `scripts/model/predict.py` | Mentranskripsi satu split manifest dan menyimpan CSV prediksi. |
+| `scripts/model/build_lm.py` | Membangun LM n-gram dari transkrip train (butuh KenLM, jalankan di WSL/Linux). |
+| `scripts/model/tune_decoder.py` | Membandingkan dekoding dan menuning α/β pada split validation. |
+
+### 9.2 Memakai model dari kode
+
+```python
+from models import build_model, load_config
+
+model, processor = build_model(load_config())                  # fine-tuning utama
+model, processor = build_model(load_config(freeze="all_but_head"))  # baseline linear probe
+```
+
+`model(input_values=..., attention_mask=..., labels=...)` mengembalikan `loss` dan `logits` berbentuk `(batch, frame, 45)`. Batch dari `DataCollatorCTCWithPadding` bisa langsung dimasukkan.
+
+### 9.3 Prediksi pada satu split
+
+Jalankan dari root repositori:
+
+```bash
+# Model zero-shot, dekoding greedy
+python scripts/model/predict.py \
+    --checkpoint indonesian-nlp/wav2vec2-indonesian-javanese-sundanese \
+    --split test --output results/predictions/baseline_test_greedy.csv
+
+# Checkpoint hasil fine-tuning
+python scripts/model/predict.py --checkpoint checkpoints/<run> \
+    --split test --output results/predictions/<run>_test_greedy.csv
+```
+
+Opsi yang berguna:
+
+- `--decoder beam` untuk beam search, `--beam-width` untuk lebar beam (bawaan 50).
+- `--lm <berkas .bin>` dan `--unigrams <berkas>` untuk beam + LM; `--lm checkpoint` memakai LM bawaan checkpoint Hub.
+- `--alpha` dan `--beta` untuk bobot LM dan bonus per kata.
+- `--logits-cache results/cache/<nama>.pt` menyimpan keluaran model akustik supaya percobaan dekoding berikutnya tidak menjalankan model lagi.
+- `--limit 8` untuk uji cepat pada beberapa segmen.
+
+CSV keluaran berisi `utterance_id, speaker_id, kelompok, dialek, duration_s, reference, prediction`. WER/CER yang dicetak hanya pemeriksaan cepat; angka resmi dihitung oleh skrip evaluasi.
+
+### 9.4 Dekoding dengan LM (WSL/Linux)
+
+Paket `kenlm` tidak bisa dipasang di Windows tanpa kompiler Microsoft C++, jadi pembuatan LM dan dekoding dengan LM dijalankan di WSL. Penyiapan satu kali di Ubuntu:
+
+```bash
+sudo apt-get install -y build-essential cmake libboost-program-options-dev libboost-system-dev \
+    libboost-thread-dev libboost-test-dev libeigen3-dev zlib1g-dev libbz2-dev liblzma-dev python3-venv
+
+git clone --depth 1 https://github.com/kpu/kenlm.git ~/kenlm
+mkdir -p ~/kenlm/build && cd ~/kenlm/build
+cmake .. -DCMAKE_BUILD_TYPE=Release && make -j 8 lmplz build_binary
+
+python3 -m venv ~/venvs/asr-lm && . ~/venvs/asr-lm/bin/activate
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install "transformers==5.23.0" pandas soundfile pyyaml pytest pyctcdecode \
+    https://github.com/kpu/kenlm/archive/master.zip
+pip install "numpy>=2.0.2"   # pyctcdecode menurunkan numpy; pandas 3.x butuh numpy 2
+```
+
+Setelah itu, dari folder repositori di WSL (`/mnt/c/...`) dengan venv aktif:
+
+```bash
+# Pakai cache Hugging Face milik Windows agar model tidak diunduh ulang
+export HF_HUB_CACHE=/mnt/c/Users/<user>/.cache/huggingface/hub
+
+# 1. Bangun trigram dari transkrip train
+python scripts/model/build_lm.py --order 3
+
+# 2. Tuning α/β pada validation
+python scripts/model/tune_decoder.py --checkpoint checkpoints/<run> \
+    --lm lm/train_3gram.bin --unigrams lm/train_3gram.unigrams.txt \
+    --logits-cache results/cache/<run>_val.pt --output results/decoding/<run>_val.csv
+
+# 3. Pakai α/β terbaik pada test
+python scripts/model/predict.py --checkpoint checkpoints/<run> --split test \
+    --decoder beam --lm lm/train_3gram.bin --unigrams lm/train_3gram.unigrams.txt \
+    --alpha 0.5 --beta 2.0 --output results/predictions/<run>_test_beam_lm.csv
+```
+
+LM hanya boleh dibangun dari transkrip train, dan α/β hanya boleh dituning pada validation. Di Windows, `pyctcdecode` tetap bisa dipakai untuk `--decoder beam` tanpa `--lm`.
+
+### 9.5 Demo dan rekaman panjang
+
+`scripts/model/transcribe.py` dipakai untuk demonstrasi: masukkan audio bahasa Jawa, lalu transkripsinya ditampilkan.
+
+```bash
+# Berkas audio apa pun: panjang bebas, sample rate bebas, mono/stereo, WAV/FLAC/OGG/MP3
+python scripts/model/transcribe.py rekaman.wav --checkpoint checkpoints/<run>
+
+# Ujaran acak dari test, ditampilkan bersama transkrip referensi dan WER/CER-nya
+python scripts/model/transcribe.py --random 3 --split test --seed 1 --checkpoint checkpoints/<run>
+
+# Ujaran tertentu dari manifest
+python scripts/model/transcribe.py --utterance-id <utterance_id> --checkpoint checkpoints/<run>
+```
+
+Opsi dekoding sama dengan `predict.py` (`--decoder`, `--lm`, `--alpha`, `--beta`). Dari kode:
+
+```python
+from models.inference import Transcriber
+asr = Transcriber.from_pretrained("checkpoints/<run>")
+asr.transcribe_file("rekaman.wav")
+```
+
+Audio yang bukan 16 kHz mono otomatis dirata-ratakan menjadi mono dan di-resample. Loader dataset (`preprocessing/audio.py`) sengaja tetap ketat dan menolak berkas seperti itu.
+
+Rekaman yang lebih panjang dari 20 detik dipotong menjadi jendela 20 detik yang saling tumpang tindih 2 detik di tiap sisi (`--chunk-s`, `--stride-s`). Frame di daerah tumpang tindih dibuang karena konteksnya kurang, lalu logit sisanya disambung dan didekode sekaligus. Dengan cara ini kata yang terpotong batas jendela tetap dikenali, dan dekoding dengan LM tetap bisa dipakai.
+
+### 9.6 Pengujian
+
+```bash
+python -m pytest -q
+```
+
+Pengujian model dan inferensi memakai model wav2vec2 kecil yang dibuat secara acak, sehingga berjalan tanpa unduhan. Hasil terakhir: **24 passed**.
 
 ---

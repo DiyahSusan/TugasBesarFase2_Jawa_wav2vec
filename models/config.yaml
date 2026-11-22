@@ -1,0 +1,35 @@
+# Model configuration for wav2vec 2.0 + CTC (Anggota 3).
+# Training hyperparameters (learning rate, batch size, epochs) belong to
+# Anggota 4's training config, not here.
+
+# Pretrained checkpoint to start from (Hugging Face Hub id or local folder).
+checkpoint: facebook/wav2vec2-xls-r-300m
+
+# Tokenizer + feature extractor built by Anggota 2.
+processor_dir: artifacts/wav2vec2_processor
+
+# Which parameters are trained:
+#   feature_encoder : freeze only the CNN feature encoder (standard fine-tuning)
+#   all_but_head    : freeze everything except lm_head (linear-probe baseline)
+#   none            : train every parameter
+freeze: feature_encoder
+
+# CTC loss
+ctc_loss_reduction: mean     # average loss over the batch
+ctc_zero_infinity: true      # set impossible alignments (too few frames) to 0 instead of inf
+
+# Regularization (values from the HF XLS-R fine-tuning tutorial)
+attention_dropout: 0.0
+hidden_dropout: 0.0
+feat_proj_dropout: 0.0
+activation_dropout: 0.0
+final_dropout: 0.0
+layerdrop: 0.0               # probability of skipping a whole Transformer layer
+
+# SpecAugment-style masking applied to encoder features during training only
+mask_time_prob: 0.05         # fraction of frames used as mask start points
+mask_time_length: 10         # each mask covers 10 frames (= 200 ms)
+mask_feature_prob: 0.0       # masking along the feature (channel) axis
+
+# Memory saving: recompute activations in the backward pass (slower, less VRAM)
+gradient_checkpointing: true

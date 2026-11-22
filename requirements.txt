@@ -1,5 +1,6 @@
 numpy>=1.24
 pandas>=2.0
+pyyaml>=6.0
 soundfile>=0.12
 torch>=2.1
 transformers==5.23.0
