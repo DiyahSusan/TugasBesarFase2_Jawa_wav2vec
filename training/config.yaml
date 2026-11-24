@@ -1,0 +1,52 @@
+# Training configuration for wav2vec 2.0 + CTC.
+# Model settings (checkpoint, freezing, dropout, masking) live in models/config.yaml
+# Any value here can be overridden from the command line:
+#   python training/train.py --run-name lr3e-4 --set training.learning_rate=3e-4
+# Relative paths are resolved from the repository root.
+
+run_name: xlsr300m_ft_lr1e-4
+output_root: checkpoints     # on Colab, point this to Google Drive so runs survive a disconnect
+results_csv: results/experiments/experiments.csv   # one summary row per run, for the report
+seed: 42
+
+data:
+  root_dir: .
+  manifest: derived/manifest.csv
+  train_split: train
+  eval_split: val            # model selection uses validation; test is never touched here
+  group: null                # null = K3 + K7 combined, or K3 / K7 only
+  max_train_samples: null    # e.g. 20 for a quick overfit / sanity check
+  max_eval_samples: null
+
+model:
+  config: models/config.yaml
+  overrides: {}              # e.g. {freeze: all_but_head} for the linear-probe baseline
+
+# null = run every epoch; N = stop when val WER has not improved for N evaluations
+early_stopping_patience: null
+
+# Passed straight to transformers.TrainingArguments (v5.23).
+# Evaluation/saving per epoch and best-model selection (lowest val WER) are fixed in train.py.
+training:
+  # Optimizer and learning-rate schedule
+  learning_rate: 1.0e-4      # peak LR after warmup; keep the decimal point (YAML reads 1e-4 as a string)
+  lr_scheduler_type: linear  # decays linearly from the peak to 0 at the end of training
+  warmup_steps: 0.1          # a value below 1 is a ratio: LR rises from 0 during the first 10% of steps
+  optim: adamw_torch_fused   # AdamW
+  weight_decay: 0.0
+  max_grad_norm: 1.0         # gradient clipping
+
+  # Epochs and batching
+  num_train_epochs: 30
+  per_device_train_batch_size: 8
+  gradient_accumulation_steps: 2   # effective batch = 8 x 2 = 16 utterances per update
+  per_device_eval_batch_size: 8
+  train_sampling_strategy: group_by_length   # batch utterances of similar length -> less padding
+
+  # Speed and memory
+  fp16: true                 # mixed precision on GPU; switched off automatically without CUDA
+  dataloader_num_workers: 2
+
+  # Logging and checkpoints
+  logging_steps: 10
+  save_total_limit: 2        # keep only the best and the latest checkpoint (about 3.8 GB each)
