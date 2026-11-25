@@ -87,10 +87,10 @@ def main() -> None:
     parser.add_argument("--k3", default="derived/K3_annotation_normalized.csv")
     parser.add_argument("--k7", default="derived/K7_annotation_normalized.csv")
     parser.add_argument("--output", default="derived/manifest.csv")
-    parser.add_argument("--spelling-map", default="lexicon/k3_spelling_map.csv",
-                        help="Tabel penyesuaian ejaan K3 ke konvensi K7 (lihat lexicon/README.md).")
-    parser.add_argument("--no-spelling-map", action="store_true",
-                        help="Buat manifest dengan ejaan K3 asli, tanpa tabel ejaan.")
+    parser.add_argument("--spelling-map", default=None,
+                        help="Opsional. Terapkan tabel ejaan K3 (lexicon/k3_spelling_map.csv) ke "
+                             "transcript_norm. Tidak perlu lagi karena annotation/ sudah memakai "
+                             "ejaan hasil tabel tersebut (utils/apply_spelling_map.py).")
     args = parser.parse_args()
 
     metadata_path, split_path = Path(args.metadata), Path(args.split)
@@ -99,15 +99,12 @@ def main() -> None:
         if not path.exists():
             raise SystemExit(f"File sumber tidak ditemukan: {path}")
 
-    # Ejaan K3 disesuaikan hanya di transcript_norm; transcript_raw tetap teks asli anotasi.
+    # Jika dipakai, ejaan K3 disesuaikan hanya di transcript_norm; transcript_raw tetap teks anotasi.
     spelling_map: dict[str, str] = {}
-    if not args.no_spelling_map:
+    if args.spelling_map:
         spelling_path = Path(args.spelling_map)
         if not spelling_path.exists():
-            raise SystemExit(
-                f"Tabel ejaan tidak ditemukan: {spelling_path}. "
-                "Gunakan --no-spelling-map untuk memakai ejaan asli."
-            )
+            raise SystemExit(f"Tabel ejaan tidak ditemukan: {spelling_path}")
         spelling_map = load_spelling_map(spelling_path)
     changed_tokens = 0
     changed_segments = 0
@@ -334,7 +331,7 @@ def main() -> None:
             f"{changed_tokens:,} token diubah di {changed_segments:,} segmen"
         )
     else:
-        print("Ejaan K3: asli (tanpa tabel ejaan)")
+        print("Ejaan K3: sesuai annotation/ (tanpa tabel ejaan tambahan)")
     print("\nJumlah segmen per kelompok:")
     print(manifest.groupby("kelompok").size().to_string())
     print("\nJumlah segmen per split:")
