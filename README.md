@@ -376,6 +376,6 @@ Rekaman yang lebih panjang dari 20 detik dipotong menjadi jendela 20 detik yang 
 python -m pytest -q
 ```
 
-Pengujian model dan inferensi memakai model wav2vec2 kecil yang dibuat secara acak, sehingga berjalan tanpa unduhan. Hasil terakhir: **24 passed**.
+Pengujian model dan inferensi memakai model wav2vec2 kecil yang dibuat secara acak, sehingga berjalan tanpa unduhan. Hasil terakhir untuk seluruh repositori (termasuk pengujian training dan tabel ejaan): **35 passed**.
 
 ---

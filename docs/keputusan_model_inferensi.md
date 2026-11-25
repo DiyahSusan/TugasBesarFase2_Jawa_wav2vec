@@ -2,7 +2,9 @@
 
 Dokumen ini mencatat pilihan yang diambil pada modul model dan inferensi beserta alasannya, supaya anggota lain dan laporan akhir memakai dasar yang sama. Cara menjalankan kode ada di README bagian 9.
 
-Status per 22 November 2026: modul model, inferensi, dekoding, dan transkripsi berkas audio (untuk demo) sudah jalan dan teruji (24 pengujian lulus). Model hasil fine-tuning belum ada karena masih menunggu modul training (Anggota 4). Semua angka hasil di dokumen ini berasal dari model zero-shot.
+Status per 25 November 2026: modul model, inferensi, dekoding, dan transkripsi berkas audio (untuk demo) sudah jalan dan teruji. Modul training Anggota 4 sudah memakai `build_model` dari modul ini; seluruh 35 pengujian repositori lulus. Checkpoint hasil fine-tuning belum ada. Semua angka hasil di dokumen ini berasal dari model zero-shot.
+
+Semua hasil sudah dihitung ulang dengan manifest terbaru (commit `b77c59a` ditambah regenerasi manifest untuk perbaikan timestamp K7). Perubahan data dan dampaknya dicatat di bagian 9.
 
 ## 1. Checkpoint pretrained
 
@@ -107,7 +109,7 @@ Aturan yang dipegang:
 - α (bobot LM) dan β (bonus per kata) dituning pada split **validation**, lalu dipakai apa adanya pada test.
 - Pada greedy, frame milik padding dibuang sebelum didekode (`Transcriber` menghitung jumlah frame asli dari panjang sampel), supaya ujung ujaran pendek dalam batch tidak menghasilkan huruf liar.
 
-LM kita (`lm/train_3gram.bin`) adalah trigram KenLM dari 852 kalimat train: 13.940 token kata dan 2.613 kata unik. Opsi `--discount_fallback` dipakai karena korpusnya terlalu kecil untuk estimasi diskon Kneser-Ney standar.
+LM kita (`lm/train_3gram.bin`) adalah trigram KenLM dari 852 kalimat train: 13.940 token kata dan 2.554 kata unik (sebelum penyesuaian ejaan K3: 2.613). Opsi `--discount_fallback` dipakai karena korpusnya terlalu kecil untuk estimasi diskon Kneser-Ney standar.
 
 ### Berkas audio bebas dan rekaman panjang
 
@@ -119,10 +121,10 @@ Pemeriksaan pada satu berkas test utuh (`K7/S01/S01_T07_002.wav`, 79 detik) deng
 
 | Cara | WER | CER |
 |---|---:|---:|
-| Per segmen anotasi, lalu disambung | 39,3% | 12,6% |
+| Per segmen anotasi, lalu disambung | 36,4% | 8,9% |
 | Berkas utuh, dipotong per jendela | 29,3% | 7,4% |
 
-Pemotongan per jendela tidak merusak hasil. Selisih yang besar sebagian berasal dari segmen bertimestamp rusak (0,14 detik) yang ada di berkas ini: per segmen, audionya tidak pernah sampai ke model, sedangkan pada berkas utuh ucapannya terdengar. Satu berkas tidak cukup untuk menyimpulkan bahwa transkripsi per jendela lebih baik secara umum. Salinan segmen yang diubah ke 44,1 kHz stereo juga menghasilkan transkrip yang sama persis dengan versi 16 kHz mono.
+Pemotongan per jendela tidak merusak hasil. Pada pemeriksaan pertama, segmen ke-9 berkas ini masih bertimestamp rusak (0,14 detik) dan selisihnya lebih besar (per segmen 39,3% / 12,6%). Setelah timestamp diperbaiki, berkas utuh tetap sedikit lebih baik. Dugaan penyebabnya: batas segmen anotasi bisa memotong awal atau akhir kata, dan pada berkas utuh model mendapat konteks lintas segmen. Satu berkas tidak cukup untuk menyimpulkan bahwa transkripsi per jendela lebih baik secara umum. Salinan segmen yang diubah ke 44,1 kHz stereo juga menghasilkan transkrip yang sama persis dengan versi 16 kHz mono.
 
 ## 6. Lingkungan, versi, dan sumber
 
@@ -171,24 +173,24 @@ Tidak ada kode yang disalin dari repositori lain. Beberapa ide dan nilai awal di
 
 | Subset | Segmen | WER | CER |
 |---|---:|---:|---:|
-| Semua | 374 | 56,7% | 20,1% |
-| K3_S01 (Arekan) | 113 | 68,8% | 25,8% |
-| K3_S06 (Mataraman) | 66 | 66,7% | 26,1% |
-| K7_S01 (Surakarta-Yogyakarta) | 112 | 33,8% | 9,0% |
+| Semua | 374 | 54,6% | 19,3% |
+| K3_S01 (Arekan) | 113 | 63,0% | 23,9% |
+| K3_S06 (Mataraman) | 66 | 64,7% | 25,3% |
+| K7_S01 (Surakarta-Yogyakarta) | 112 | 33,5% | 8,6% |
 | K7_S02 (Surakarta-Yogyakarta) | 83 | 57,6% | 20,7% |
 
-Rata-rata makro per penutur adalah WER 56,7% dan CER 20,4%, praktis sama dengan angka gabungan.
+Rata-rata makro per penutur adalah WER 54,7% dan CER 19,6%, praktis sama dengan angka gabungan.
 
 ### Perbandingan dekoding pada validation (280 segmen)
 
 | Dekoding | WER | CER |
 |---|---:|---:|
-| Greedy | 56,75% | 20,73% |
-| Beam tanpa LM | 56,69% | 20,72% |
-| Beam + LM 4-gram bawaan (α=0,5; β=2,0) | 53,62% | 19,85% |
-| Beam + trigram train (α=0,5; β=2,0) | 49,24% | 19,03% |
+| Greedy | 55,30% | 20,17% |
+| Beam tanpa LM | 55,18% | 20,15% |
+| Beam + LM 4-gram bawaan (α=0,5; β=2,0) | 52,05% | 19,27% |
+| Beam + trigram train (α=0,5; β=2,0) | 46,77% | 18,23% |
 
-Hasil grid lengkap ada di `results/decoding/`. Untuk trigram train, α=0,75 dengan β=4,0 memberi 49,18%, setara dalam batas derau; α=0,5 dan β=2,0 dipilih karena berada di tengah dataran hasil yang rata.
+Grid yang dicoba: α ∈ {0; 0,25; 0,5; 0,75; 1,0; 1,5} dan β ∈ {0; 0,5; 1,0; 2,0; 3,0; 4,0}. Hasil lengkapnya ada di `results/decoding/`. Untuk trigram train, titik terbaik tunggal adalah α=0,75 dan β=4,0 (46,54%), tetapi hanya 0,2 poin lebih baik dan berada di tepi grid. α=0,5 dan β=2,0 dipakai untuk kedua LM karena berada di tengah dataran hasil yang rata, dan supaya kedua LM dibandingkan pada pengaturan yang sama.
 
 ### Perbandingan dekoding pada test (374 segmen)
 
@@ -196,14 +198,14 @@ Hasil grid lengkap ada di `results/decoding/`. Untuk trigram train, α=0,75 deng
 
 | Dekoding | Semua | K3_S01 (Arekan) | K3_S06 (Mataraman) | K7_S01 (Sur.-Yog.) | K7_S02 (Sur.-Yog.) |
 |---|---:|---:|---:|---:|---:|
-| Greedy | 56,72 / 20,12 | 68,80 / 25,78 | 66,67 / 26,08 | 33,82 / 9,04 | 57,64 / 20,68 |
-| Beam tanpa LM | 56,39 / 20,02 | 68,93 / 25,70 | 65,32 / 25,87 | 33,51 / 9,03 | 57,50 / 20,58 |
-| Beam + LM 4-gram bawaan | 52,80 / 19,55 | 65,18 / 25,43 | 62,11 / 25,56 | 30,97 / 8,34 | 52,87 / 20,01 |
-| Beam + trigram train | **47,18 / 18,24** | 58,07 / 23,57 | 56,42 / 24,05 | 27,88 / 8,12 | 46,65 / 18,35 |
+| Greedy | 54,57 / 19,34 | 62,98 / 23,94 | 64,70 / 25,27 | 33,51 / 8,64 | 57,64 / 20,68 |
+| Beam tanpa LM | 54,28 / 19,25 | 63,18 / 23,87 | 63,46 / 25,04 | 33,20 / 8,63 | 57,50 / 20,58 |
+| Beam + LM 4-gram bawaan | 50,59 / 18,66 | 59,11 / 23,35 | 60,25 / 24,46 | 30,66 / 7,94 | 52,87 / 20,01 |
+| Beam + trigram train | **44,67 / 17,41** | 52,07 / 21,69 | 53,62 / 23,12 | 27,34 / 7,62 | 46,30 / 18,37 |
 
-Angka dalam persen, ditulis WER / CER. Berkas prediksinya ada di `results/predictions/baseline_test_*.csv`.
+Angka dalam persen, ditulis WER / CER. Rata-rata makro per penutur untuk beam + trigram train adalah 44,83 / 17,70. Berkas prediksinya ada di `results/predictions/baseline_test_*.csv`.
 
-Urutan metode pada test sama dengan pada validation, sehingga pilihan α dan β tidak hanya cocok untuk validation. Trigram train juga menurunkan WER penutur Mataraman dari 66,67% menjadi 56,42%, padahal dialek ini tidak ada di train. Penjelasan yang paling mungkin: LM tetap membantu lewat kosakata umum dan topik pertanyaan yang sama, bukan lewat ciri dialek.
+Urutan metode pada test sama dengan pada validation, sehingga pilihan α dan β tidak hanya cocok untuk validation. Trigram train juga menurunkan WER penutur Mataraman dari 64,70% menjadi 53,62%, padahal dialek ini tidak ada di train. Penjelasan yang paling mungkin: LM tetap membantu lewat kosakata umum dan topik pertanyaan yang sama, bukan lewat ciri dialek.
 
 ### Contoh hasil pengenalan (test)
 
@@ -211,8 +213,8 @@ Satu ujaran per penutur test, dipilih otomatis: ujaran 6 sampai 10 kata yang ber
 
 | Ujaran | Referensi | Greedy | Beam + trigram train |
 |---|---|---|---|
-| `K3_S01_T02_S01_T02_007_Q07_003500_008150` (Arekan) | dadi aku pengin nyuantai ngono sak ben dino kerjoane nyantai | traku pengin nyuwante ono saben dina kerjaan nyantai (80,0 / 25,0) | jareku pengin nyuwante ono saben dina kerjaan nyantai (80,0 / 25,0) |
-| `K3_S06_T04_S06_T04_002_Q02_000000_002900` (Mataraman) | terus ceritakno koncoku sing ket cilik ya | terus nritakna kancawaku sing kek cilik ya lak (57,1 / 29,3) | sama dengan greedy |
+| `K3_S01_T02_S01_T02_007_Q07_003500_008150` (Arekan) | dadi aku pengin nyuantai ngono sak ben dina kerjoane nyantai | traku pengin nyuwante ono saben dina kerjaan nyantai (70,0 / 23,3) | jareku pengin nyuwante ono saben dina kerjaan nyantai (70,0 / 23,3) |
+| `K3_S06_T04_S06_T04_002_Q02_000000_002900` (Mataraman) | terus ceritakna kancaku sing ket cilik ya | terus nritakna kancawaku sing kek cilik ya lak (57,1 / 22,0) | sama dengan greedy |
 | `K7_S01_T03_S01_T03_005_044110_048850` (Surakarta-Yogyakarta) | lek baline dhisik aku seneng pangonon sing legi nemen | lek mbalekne ndese aku seneng panganen sing legi nemen (33,3 / 18,9) | sama dengan greedy |
 | `K7_S02_T01_S02_T01_003_050590_054500` (Surakarta-Yogyakarta) | kadhang baleni film lawas sing tak senengi | nkatang ya boleni pilim lawas sing tak sendengi (71,4 / 23,8) | kadang ya boleni film lawas sing tak senengi (42,9 / 11,9) |
 
@@ -220,30 +222,38 @@ Contoh terakhir memperlihatkan cara kerja LM: `pilim` dan `sendengi` diganti kat
 
 ### Pengaruh variasi ejaan
 
-Banyak "kesalahan" pada contoh di atas sebenarnya beda konvensi ejaan, bukan salah dengar: `dino` dan `dina`, `ceritakno` dan `nritakna`, `kerjoane` dan `kerjaan`, serta pemenggalan `sak ben` dan `saben`. Ejaan baku bahasa Jawa menulis *a* untuk bunyi [ɔ], sedangkan sebagian transkrip kita (terutama K3) menulis *o* sesuai bunyinya. Model zero-shot dilatih dengan ejaan baku.
+Ejaan baku bahasa Jawa menulis *a* untuk bunyi [ɔ] (`dina`, `kaya`), sedangkan transkrip asli K3 menulis *o* sesuai bunyinya (`dino`, `koyo`). Transkrip K7 dan model zero-shot memakai ejaan baku. Pada analisis pertama, perbedaan konvensi ini membuat banyak prediksi yang sebenarnya benar dihitung salah.
 
-Untuk mengukurnya, WER dihitung ulang setelah *a/o* dianggap huruf yang sama dan *dh/th* disamakan dengan *d/t*, pada referensi maupun prediksi:
+Kelompok kemudian menyesuaikan ejaan K3 ke konvensi K7 lewat tabel `lexicon/k3_spelling_map.csv` (lihat `lexicon/README.md`). Tabel ini hanya diterapkan pada `transcript_norm` di manifest; `annotation/` tetap berisi transkrip asli. Sebanyak 542 segmen K3 berubah, misalnya `aku teko suroboyo` menjadi `aku teka surabaya`.
 
-| Dekoding | Semua | K3_S01 | K3_S06 | K7_S01 | K7_S02 |
-|---|---:|---:|---:|---:|---:|
-| Greedy | 56,7 → 52,1 | 68,8 → 61,2 | 66,7 → 63,3 | 33,8 → 30,7 | 57,6 → 54,1 |
-| Beam + trigram train | 47,2 → 43,1 | 58,1 → 51,4 | 56,4 → 53,1 | 27,9 → 25,2 | 46,6 → 43,5 |
+Untuk mengukur sisa pengaruh ejaan, WER dihitung ulang setelah *a/o* dianggap huruf yang sama dan *dh/th* disamakan dengan *d/t*, pada referensi maupun prediksi. Dekoding greedy:
 
-Variasi ejaan sendiri menyumbang sekitar 4 sampai 5 poin WER, paling besar pada penutur Arekan. Angka ini hanya diagnosis dan **bukan** metrik resmi. `KESEPAKATAN.md` menetapkan ejaan dialek tidak diseragamkan, jadi menormalkan ejaan untuk skoring adalah keputusan bersama K3 dan K7. Untuk model hasil fine-tuning, efek ini diperkirakan mengecil karena model belajar langsung dari ejaan transkrip kita.
+| Penutur | Sebelum penyesuaian | Sesudah penyesuaian |
+|---|---|---|
+| K3_S01 (Arekan) | 68,8 → 61,2 (selisih 7,6) | 63,0 → 61,4 (selisih 1,6) |
+| K3_S06 (Mataraman) | 66,7 → 63,3 (selisih 3,4) | 64,7 → 63,1 (selisih 1,6) |
+| K7_S01 (Surakarta-Yogyakarta) | 33,8 → 30,7 (selisih 3,1) | 33,5 → 30,3 (selisih 3,2) |
+| K7_S02 (Surakarta-Yogyakarta) | 57,6 → 54,1 (selisih 3,5) | 57,6 → 54,1 (selisih 3,5) |
+| Semua | 56,7 → 52,1 (selisih 4,6) | 54,6 → 52,1 (selisih 2,5) |
+
+Penyesuaian ejaan menurunkan WER greedy K3_S01 sebanyak 5,8 poin tanpa ada perubahan pada model. Sisa selisih pada K3 tinggal 1,6 poin, yaitu kata yang belum masuk tabel (misalnya `kerjoane` dan `sak ben` pada contoh di atas). Sisa sekitar 3 poin pada K7 bukan masalah transkrip: itu model zero-shot yang menulis ejaan berbeda dari ejaan baku K7, misalnya `kadang` untuk `kadhang`. Angka terlipat ini hanya diagnosis, bukan metrik resmi.
 
 ## 8. Temuan untuk laporan
 
 1. Beam search tanpa LM nyaris tidak berpengaruh. Keluaran CTC sangat yakin per frame, sehingga 50 hipotesis berujung pada jawaban yang sama dengan greedy.
-2. LM terutama memperbaiki kata, bukan bunyi. Pada validation, WER turun 7,5 poin sedangkan CER hanya 1,7 poin.
+2. LM terutama memperbaiki kata, bukan bunyi. Pada validation, WER turun 8,5 poin sedangkan CER hanya 1,9 poin.
 3. Trigram kecil dari data sendiri mengalahkan 4-gram bawaan yang jauh lebih besar, karena trigram kita mengenal kosakata Arekan dan Semarangan serta topik rekaman. Catatan jujurnya: semua penutur menjawab pertanyaan elisitasi yang sama, sehingga train dan validation berbagi topik dan frasa. Ini bukan kebocoran, karena tidak ada teks validation di LM, tetapi manfaat LM akan lebih kecil pada ujaran bertopik lain.
-4. α punya titik optimum. Nilai 0,25 sampai 0,75 membantu; pada α=1,5 WER malah lebih buruk dari greedy (64,6% pada LM bawaan) karena LM mengalahkan bukti akustik.
-5. Model zero-shot paling baik pada Surakarta-Yogyakarta, yang paling dekat dengan bahasa Jawa standar, dan jauh lebih buruk pada Arekan dan Mataraman. Contohnya `suroboyo` menjadi `surabaya` dan `teko` menjadi `teku`. Namun, tiap dialek di test hanya diwakili satu atau dua penutur, sehingga efek dialek tidak bisa dipisahkan dari efek penutur. Dua penutur Surakarta-Yogyakarta saja berselisih 24 poin WER.
+4. α punya titik optimum. Nilai 0,25 sampai 0,75 membantu; pada α=1,5 dengan LM bawaan, WER malah lebih buruk dari greedy (60,5% sampai 63,6%, dibanding 55,3%) karena LM mengalahkan bukti akustik.
+5. Model zero-shot paling baik pada Surakarta-Yogyakarta, yang paling dekat dengan bahasa Jawa standar, dan jauh lebih buruk pada Arekan dan Mataraman. Contohnya `teka` diprediksi `teku`. Namun, tiap dialek di test hanya diwakili satu atau dua penutur, sehingga efek dialek tidak bisa dipisahkan dari efek penutur. Dua penutur Surakarta-Yogyakarta saja berselisih 24 poin WER.
 6. Vocabulary model zero-shot hanya 30 karakter, tanpa angka dan tanpa `è`/`é`. Segmen yang mengandung karakter tersebut tidak mungkin ditranskripsi sempurna oleh model ini.
-7. Perbedaan bahasa lisan dan bentuk tulisan terlihat jelas: ejaan *o* untuk bunyi [ɔ] dan pemenggalan seperti `sak ben` dan `saben` menyumbang sekitar 4 sampai 5 poin WER (bagian 7). Singkatan yang dieja juga gagal, misalnya `itb` diprediksi `iletter tletter bletter`.
+7. Perbedaan bahasa lisan dan bentuk tulisan terlihat jelas. Sebelum ejaan K3 disesuaikan, ejaan *o* untuk bunyi [ɔ] menyumbang sekitar 4,6 poin WER; sesudahnya tinggal 2,5 poin (bagian 7). Singkatan yang dieja juga gagal, misalnya `itb` diprediksi `letter tletter bletter`.
 
 ## 9. Catatan data untuk anggota lain
 
-- Segmen `K7_S01_T07_S01_T07_002_051980_052120` (test) berdurasi 0,14 detik tetapi transkripnya `amarga saka kebanjiran iki cukup parah`. Kemungkinan besar timestamp salah ketik di anotasi K7. Segmen ini akan selalu dihitung salah. Perlu dicek Anggota 1 atau kelompok K7.
+- Riwayat perubahan data yang memengaruhi hasil di dokumen ini:
+  - Penyesuaian ejaan K3 ke konvensi K7 (commit `65f98c0` dan `b77c59a`): 542 segmen K3 berubah pada `transcript_norm` (311 train, 85 validation, 146 test). Timestamp, split, dan `utterance_id` tidak berubah.
+  - Perbaikan timestamp K7 (commit `36d1523`): segmen ke-9 `S01_T07_002.wav` semula 51,98 sampai 52,12 detik (0,14 detik untuk kalimat 6 kata), kini sampai 54,12 detik. Perbaikan ini baru masuk manifest setelah `derived/K7_annotation_normalized.csv` dibuat ulang, karena `utils/build_manifest.py` membaca berkas turunan tersebut, bukan `annotation/` secara langsung. `utterance_id`-nya berubah menjadi `K7_S01_T07_S01_T07_002_051980_054120`. Kini model zero-shot memprediksinya `amarga saka kebanjiran iki jukupa`.
+  - Pelajaran untuk semua anggota: setiap kali `annotation/` diubah, jalankan ulang README bagian 5.2 (normalisasi) lalu 5.3 (manifest), dan periksa diff `derived/manifest.csv`.
 - Dialek Mataraman hanya muncul di test (7,2 menit) dan tidak ada sama sekali di train. Model fine-tuning tidak akan pernah mendengar dialek ini, jadi wajar jika penutur tersebut tetap paling buruk. Split tidak diubah sesuai `KESEPAKATAN.md`; temuan ini dilaporkan sebagai keterbatasan.
 - Distribusi menit audio per dialek dan split:
 
@@ -271,7 +281,7 @@ Dicek terhadap spesifikasi IF4071 Fase 2 (PDF) dan dokumen pembagian tugas (DOCX
 | Strategi decoding atau generation | Selesai: greedy, beam, beam + LM, dengan tuning pada validation. |
 | Input audio menghasilkan transkripsi lewat interface yang disepakati | Selesai: `Transcriber.transcribe`, `transcribe_file`, `predict.py`, `transcribe.py`. |
 | Memimpin satu eksperimen (perbandingan decoding atau baseline pretrained) | Selesai untuk model zero-shot; diulang pada model hasil fine-tuning. |
-| Cross-review modul training Anggota 4 | Belum, modulnya belum ada. |
+| Cross-review modul training Anggota 4 | Modul sudah ada (`training/train.py`). Pemeriksaan awal: memakai `build_model`/`load_config`, collator Anggota 2, linear probe lewat `freeze=all_but_head`, dan menyimpan processor ke setiap checkpoint sehingga `load_model` bisa langsung memuatnya. Pengujiannya lulus. Review menyeluruh belum dilakukan. |
 | Struktur repositori (`models/model.py`, `models/inference.py`) | Sesuai contoh di DOCX bagian 5. |
 | Kontrak interface (DOCX bagian 4) | Menerima kolom manifest Anggota 1 dan processor Anggota 2; menyediakan interface model, konfigurasi, dan fungsi prediksi ke Anggota 4 dan 5; CSV prediksi memuat `utterance_id, reference, prediction` untuk Anggota 5. |
 
@@ -279,7 +289,7 @@ Dicek terhadap spesifikasi IF4071 Fase 2 (PDF) dan dokumen pembagian tugas (DOCX
 
 | Ketentuan | Status |
 |---|---|
-| wav2vec 2.0: pretrained self-supervised, fine-tuning dengan CTC (bagian 3) | Model dan CTC head siap. Fine-tuning, yang menurut PDF adalah eksperimen utama, menunggu Anggota 4. |
+| wav2vec 2.0: pretrained self-supervised, fine-tuning dengan CTC (bagian 3) | Model, CTC head, dan pipeline training siap. Fine-tuning, yang menurut PDF adalah eksperimen utama, belum dijalankan (butuh GPU). |
 | Data WAV 16 kHz mono 16-bit, split speaker-independent (bagian 4) | Dipakai apa adanya dari Anggota 1 dan 2. Dicek: 12 penutur train, 4 validation, 4 test, tanpa tumpang tindih. |
 | Menjelaskan arsitektur, library, konfigurasi, decoding, dan inferensi (bagian 5A) | Bagian 1 sampai 6 dokumen ini. |
 | Mencantumkan nama model, versi, sumber unduhan, konfigurasi, dan sumber kode luar (bagian 5A) | Bagian 6. |
@@ -293,9 +303,9 @@ Dicek terhadap spesifikasi IF4071 Fase 2 (PDF) dan dokumen pembagian tugas (DOCX
 ## 11. Pekerjaan berikutnya
 
 - Menerima checkpoint dari Anggota 4, lalu menjalankan `predict.py` dan `tune_decoder.py` untuk run B dan C. α dan β perlu dituning ulang karena model yang lebih yakin biasanya butuh α lebih kecil.
-- Cross-review modul training Anggota 4 setelah tersedia.
+- Cross-review menyeluruh `training/train.py` milik Anggota 4.
 - Menyiapkan demo presentasi dengan `scripts/model/transcribe.py` memakai checkpoint terbaik.
-- Mengusulkan ke K3 dan K7 dua keputusan yang masih terbuka di `KESEPAKATAN.md`: penulisan angka (bagian 3 nomor 4) dan apakah variasi ejaan *a/o* diseragamkan untuk skoring.
+- Konvensi angka sudah diputuskan: angka ditulis sebagai kata. Jika transkrip masih memuat angka, Anggota 1 atau 2 mengubahnya di anotasi lalu membuat ulang manifest; setelah itu LM, tuning α/β, dan prediksi test dijalankan ulang (README bagian 9.4). Angka 0 sampai 9 di vocabulary processor akan menjadi kelas yang tidak terpakai; menghapusnya keputusan Anggota 2. Keputusan ini dan penyesuaian ejaan K3 (`lexicon/`) sebaiknya dicatat di `KESEPAKATAN.md` bagian 3.
 - Opsional: LM dari train ditambah teks bahasa Jawa eksternal (misalnya Wikipedia bahasa Jawa) untuk menguji LM yang tidak sebidang topik dengan data rekaman.
 
 ## Referensi

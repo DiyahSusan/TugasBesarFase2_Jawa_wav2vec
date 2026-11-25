@@ -12,7 +12,6 @@ adalah
 adem
 adhedhasar
 adhik
-adik
 adikku
 adit
 administrasi
@@ -53,7 +52,6 @@ alon
 alumni
 aman
 amarga
-amargo
 ambe
 ambee
 ambek
@@ -176,6 +174,7 @@ barang
 barat
 bareng
 baru
+basa
 basecamp
 basically
 basket
@@ -195,7 +194,6 @@ bebas
 beberapa
 beda
 bedane
-bedo
 begitu
 bekal
 belajar
@@ -240,7 +238,6 @@ biasae
 biasanae
 biasane
 biasanya
-biaso
 bidang
 bidange
 bien
@@ -261,7 +258,6 @@ bolak
 bolongan
 bos
 bosen
-boso
 bosone
 botram
 browsing
@@ -270,7 +266,6 @@ buat
 budal
 budaya
 budhal
-budoyo
 buka
 buku
 bulan
@@ -308,7 +303,6 @@ ceritake
 ceritakke
 ceritakne
 ceritane
-cerito
 cewek
 chrisye
 cidek
@@ -337,7 +331,6 @@ crita
 critakake
 critane
 critani
-crito
 cuaca
 cuacane
 cukup
@@ -384,12 +377,12 @@ depan
 departemen
 depok
 deres
+desa
 desain
 desaku
 desember
 design
 designe
-deso
 detail
 dewe
 deweke
@@ -409,7 +402,7 @@ diaranine
 dibaleni
 dibandhingake
 dibandingke
-dibandingno
+dibandingna
 dibayari
 dibilang
 dibuka
@@ -421,7 +414,6 @@ diceritake
 diceritoni
 dicky
 dicoba
-dicubo
 diculik
 didolanke
 dienggo
@@ -433,7 +425,6 @@ digodog
 digondol
 digoreng
 digorok
-digowo
 digunting
 diguyu
 diiringi
@@ -467,8 +458,6 @@ dinane
 dingerteni
 dinggo
 dingin
-dino
-dinone
 diolah
 diolehi
 diolehke
@@ -477,7 +466,7 @@ dipahami
 dipaksai
 dipangan
 dipangani
-dipekso
+dipeksa
 dipendem
 diperbaiki
 dipikir
@@ -493,7 +482,6 @@ disek
 diseneni
 disiapake
 disiapke
-disik
 disimpen
 disinauni
 disiplin
@@ -514,7 +502,7 @@ ditutup
 diuji
 diving
 diwenehake
-diwenehno
+diwenehna
 diwiwiti
 do
 doakan
@@ -534,7 +522,6 @@ donya
 dosen
 dosene
 dota
-dowo
 dramatis
 dua
 dudu
@@ -547,7 +534,6 @@ dumateng
 durung
 durunge
 duwe
-duwur
 e
 ebdesk
 ee
@@ -585,7 +571,7 @@ enom
 entek
 entheng
 enthuk
-entok
+entuk
 entuki
 eroh
 eruh
@@ -653,7 +639,6 @@ gawe
 gawean
 gawene
 gebetan
-gede
 gedhang
 gedhe
 gedheku
@@ -662,7 +647,7 @@ gek
 gelare
 gelem
 gelut
-genderuwo
+genderuwa
 geng
 geometri
 gerbang
@@ -691,7 +676,6 @@ gonta
 google
 goreng
 gorengan
-goro
 gorone
 gowo
 grup
@@ -799,7 +783,6 @@ isinan
 isine
 islam
 iso
-isok
 istriku
 isu
 isuk
@@ -866,10 +849,8 @@ jobo
 joboe
 jodipan
 jodoh
-jogo
 jolong
 jos
-jowo
 juale
 juara
 jug
@@ -935,7 +916,7 @@ kantor
 kaos
 kapal
 kapan
-kapindo
+kapindho
 kaping
 karakter
 karakterisasi
@@ -1017,14 +998,13 @@ kenaikan
 kenal
 kenalan
 kenalke
-kenalno
+kenalna
 kenangan
 kenapa
 kenceng
 kendaraan
 kene
 kenjaba
-kenopo
 kentel
 kepaksa
 kepanasan
@@ -1050,10 +1030,7 @@ kerja
 kerjaan
 kerjane
 kerjasama
-kerjo
 kerjoanku
-kerjone
-keroso
 kesampaian
 kesandhung
 kesane
@@ -1066,6 +1043,7 @@ keseringan
 kesibukan
 kesusahan
 ket
+ketampa
 ketangkep
 ketauan
 ketelu
@@ -1077,7 +1055,6 @@ ketimbang
 ketinggalan
 ketoke
 ketokke
-ketompo
 keton
 ketoprak
 ketua
@@ -1093,7 +1070,6 @@ kilo
 kimia
 kipas
 kira
-kiro
 kita
 kkn
 klambi
@@ -1112,8 +1088,6 @@ komputer
 komunikasi
 komunitas
 kon
-konco
-koncoku
 kondisi
 kono
 konsisten
@@ -1133,13 +1107,12 @@ kotor
 kowe
 koyo
 koyok
-koyoke
 koyokne
 kp
+krasa
 krayon
 kremesan
 kripik
-kroso
 krungu
 ku
 kuah
@@ -1173,8 +1146,6 @@ kurang
 kurnag
 kursus
 kutha
-kutho
-kuto
 kuwi
 lagi
 lah
@@ -1245,7 +1216,6 @@ lik
 lima
 limang
 limangewu
-limo
 linear
 ling
 lingkungan
@@ -1254,7 +1224,6 @@ liwat
 liya
 liyane
 liyo
-liyone
 lodoh
 loh
 lokal
@@ -1338,6 +1307,7 @@ mantel
 mantep
 mantol
 manut
+mara
 marahi
 marai
 marang
@@ -1350,8 +1320,8 @@ masakan
 masalah
 masalahe
 masang
+masia
 masih
-masio
 masjid
 masuk
 mata
@@ -1393,7 +1363,6 @@ mbokku
 mbuh
 medhok
 media
-medok
 medsos
 medun
 megelne
@@ -1419,7 +1388,7 @@ menit
 mentor
 mentorku
 menuju
-menungso
+menungsa
 menurut
 menurutku
 menurutu
@@ -1431,7 +1400,6 @@ mepet
 merantau
 merasa
 merga
-mergo
 mesem
 mesin
 mesjide
@@ -1476,22 +1444,19 @@ mm
 mmm
 mobil
 mobile
-moco
 modal
 modelan
 modelane
 momen
 monggo
 mongso
-moro
 motong
 motor
 mrana
 mrene
 mreteli
-mrono
+muga
 mugi
-mugo
 muhammad
 mula
 mulai
@@ -1510,7 +1475,7 @@ murbeng
 musik
 musim
 muter
-mutusno
+mutusna
 myanmar
 naga
 nagih
@@ -1519,10 +1484,11 @@ nalika
 nama
 namae
 nambah
+nampa
 nang
 nanggep
+nangina
 nanging
-nangino
 nangis
 nantang
 napa
@@ -1550,7 +1516,6 @@ nduwur
 ne
 negara
 negeri
-negoro
 neh
 nek
 nekenin
@@ -1585,8 +1550,8 @@ nganthi
 nganti
 ngantukan
 ngapa
+ngapalna
 ngapalne
-ngapalno
 ngarani
 ngarep
 ngarepe
@@ -1614,7 +1579,6 @@ ngerasa
 ngerawat
 ngerencanaake
 ngerencanakake
-ngeroso
 ngertenono
 ngerti
 ngerungokno
@@ -1628,6 +1592,7 @@ ngganggu
 ngganteng
 nggarai
 nggarap
+nggawa
 nggawe
 nggawene
 nggayuh
@@ -1679,7 +1644,7 @@ ngrencanakake
 ngrumati
 ngrusak
 ngubah
-ngucapno
+ngucapna
 ngulangi
 ngumpete
 ngumpul
@@ -1708,15 +1673,12 @@ njarene
 njero
 njerone
 njeroni
-njobo
 njuk
 njupuk
 nko
 nlaine
 no
-nogo
 nomer
-nompo
 nonton
 nugas
 nugget
@@ -1760,12 +1722,10 @@ obah
 obat
 ogak
 oh
-ojo
 ojok
 ok
 oke
 okee
-okeh
 okelah
 oksigen
 oktana
@@ -1785,11 +1745,9 @@ omongke
 onde
 online
 ono
-onok
 onokneh
 oo
 oop
-opo
 opoko
 opor
 oposih
@@ -1809,7 +1767,7 @@ pacaran
 pacarku
 pada
 padahal
-padet
+padha
 padhet
 paham
 pai
@@ -1851,13 +1809,12 @@ patek
 pathio
 pati
 patia
-patio
 patiyo
 patrio
 pawon
 pc
 pecel
-pedes
+pedhes
 peduli
 pegeli
 pegunungan
@@ -1905,7 +1862,6 @@ per
 peran
 perbatasan
 percaya
-percoyo
 perdokumenan
 pergantian
 perjalanan
@@ -1923,7 +1879,6 @@ pertandingan
 pertanyaane
 pertemuan
 pertengahan
-pertomo
 perubahan
 perumahan
 perusahaan
@@ -1970,7 +1925,6 @@ plastik
 plastisin
 plaza
 po
-podho
 podo
 pokoke
 pokokke
@@ -2055,7 +2009,6 @@ rindukne
 ritme
 riwayat
 ro
-rodo
 rodok
 roh
 rolas
@@ -2073,8 +2026,8 @@ rubik
 ruh
 rumah
 rumahku
+rumangsa
 rumit
-rumongso
 rung
 rupane
 rusak
@@ -2083,7 +2036,7 @@ rutinitas
 rw
 sabanjure
 saben
-sabendino
+sabendina
 sabenere
 sabtu
 sadar
@@ -2168,7 +2121,6 @@ seenak
 seformal
 sega
 segalane
-sego
 sehari
 sehat
 seirng
@@ -2189,12 +2141,12 @@ sekomagelang
 sekre
 sekretariat
 sekretaris
+sela
 selalu
 selama
 selatan
 seleksi
 selikur
-selo
 semalem
 semangat
 sembah
@@ -2220,7 +2172,6 @@ senengi
 seng
 sengaja
 senggang
-sengojo
 senin
 separo
 sepatu
@@ -2280,10 +2231,7 @@ soalnya
 sodor
 software
 sok
-soko
-songo
 sop
-sopo
 sore
 sosial
 sosis
@@ -2318,9 +2266,8 @@ sunda
 sungai
 supaya
 superhero
-supoyo
+surabaya
 surat
-suroboyo
 susah
 sushi
 susun
@@ -2348,6 +2295,7 @@ tambahan
 tambang
 tanding
 tangerang
+tangga
 tanggaku
 tanggung
 tangi
@@ -2374,7 +2322,6 @@ tekane
 teknik
 teknis
 teknologi
-teko
 tekstur
 tekuni
 telah
@@ -2426,7 +2373,6 @@ terus
 terusan
 teruse
 terusna
-terusno
 terutama
 tes
 tessy
@@ -2454,11 +2400,9 @@ tingkatno
 tinimbang
 tipe
 tk
-to
 toh
 tok
 tolong
-tonggo
 tontonan
 top
 topeng
@@ -2485,9 +2429,8 @@ turu
 turuku
 turune
 tuwa
-tuwo
-tuwoku
-tuwone
+tuwaku
+tuwane
 tv
 twin
 uapik
@@ -2575,7 +2518,6 @@ wektu
 wektune
 wengi
 werna
-werno
 wes
 wesi
 wetu
@@ -2606,7 +2548,6 @@ yakin
 yang
 yen
 yo
-yoiku
 youtube
 yowis
 zaman
