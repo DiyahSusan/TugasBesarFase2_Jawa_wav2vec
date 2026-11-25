@@ -2,7 +2,7 @@
 
 Folder ini berisi tabel untuk menyesuaikan ejaan transkrip K3 dengan konvensi K7 (ejaan baku bahasa Jawa), misalnya `koyo → kaya`, `opo → apa`, `dewe → dhewe`.
 
-`annotation/` **tidak diubah** dan tetap berisi transkrip asli Fase 1 (ditulis sesuai pelafalan). Penyesuaian hanya diterapkan saat membuat manifest untuk training dan evaluasi.
+Tabel ini sudah diterapkan langsung ke `annotation/K3_annotation.csv`, di repo kelompok maupun di repo bersama K3–K7, agar kedua kelompok memakai ejaan yang sama. Ejaan sebelum penyesuaian tetap bisa dilihat di riwayat git.
 
 ## File
 
@@ -38,14 +38,15 @@ Pemetaan berlaku untuk **setiap kemunculan** kata tersebut. Jika sebuah kata pun
 
 ## Penerapan
 
-`utils/build_manifest.py` membaca `k3_spelling_map.csv` secara default dan menerapkannya ke `transcript_norm` baris K3 saja:
-
 ```bash
-python utils/build_manifest.py                    # ejaan disesuaikan (manifest resmi)
-python utils/build_manifest.py --no-spelling-map  # ejaan K3 asli, untuk perbandingan
+python utils/apply_spelling_map.py   # tulis ulang kolom transcript_result di annotation/K3_annotation.csv
+python utils/normalize_text.py --input annotation/K3_annotation.csv --column transcript_result --output derived/K3_annotation_normalized.csv
+python utils/build_manifest.py
 ```
 
-Kata pengganti ikut dinormalisasi (huruf kecil, tanpa tanda baca). Script berhenti dengan pesan error jika ada keputusan yang tidak dikenal atau kata pengganti yang juga dipetakan lagi, karena pemetaan hanya diterapkan satu kali. Setelah tabel diubah, buat ulang manifest lalu cek apakah vocab processor berubah.
+`apply_spelling_map.py` hanya mengganti kata yang ada di tabel. Kolom lain, huruf kapital di awal kata (`Suroboyo` → `Surabaya`), tanda baca, dan format file tidak berubah. Setiap baris diperiksa: hasil normalisasinya harus sama dengan `transcript_norm` yang dihasilkan `build_manifest.py --spelling-map lexicon/k3_spelling_map.csv` dari anotasi sebelum penyesuaian.
+
+Kata pengganti ikut dinormalisasi (huruf kecil, tanpa tanda baca). Script berhenti dengan pesan error jika ada keputusan yang tidak dikenal atau kata pengganti yang juga dipetakan lagi, karena pemetaan hanya diterapkan satu kali. Jika tabel diubah, terapkan ke anotasi versi sebelum penyesuaian (dari riwayat git), lalu cek apakah vocab processor berubah.
 
 ## Di luar cakupan tabel ini
 

@@ -170,7 +170,7 @@ Ikuti aturan normalisasi yang disepakati bersama di `KESEPAKATAN.md`. Jangan men
 python utils/build_manifest.py
 ```
 
-Secara default, ejaan K3 pada `transcript_norm` disesuaikan dengan konvensi K7 memakai tabel `lexicon/k3_spelling_map.csv` (lihat `lexicon/README.md`). `transcript_raw` tetap berisi transkrip asli. Tambahkan `--no-spelling-map` untuk membuat manifest dengan ejaan K3 asli.
+Ejaan K3 di `annotation/K3_annotation.csv` sudah disesuaikan dengan konvensi K7 memakai tabel `lexicon/k3_spelling_map.csv` (lihat `lexicon/README.md`), sehingga manifest tidak memerlukan langkah tambahan.
 
 Pastikan `derived/manifest.csv` sudah diperbarui sebelum membuat processor atau menjalankan pengujian pipeline.
 
