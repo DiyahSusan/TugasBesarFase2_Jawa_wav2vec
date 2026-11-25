@@ -35,6 +35,49 @@ def safe_int(value: object):
     return int(value)
 
 
+def load_spelling_map(path: Path) -> dict[str, str]:
+    """Baca tabel ejaan hasil review (lexicon/k3_spelling_map.csv) menjadi {kata_k3: kata_baru}.
+
+    keputusan: "ya" -> pakai kolom usulan, "ganti:<kata>" -> pakai <kata>,
+    "tidak" atau kosong -> kata dibiarkan.
+    """
+    table = pd.read_csv(path, encoding="utf-8-sig", dtype=str, keep_default_na=False)
+    require_columns(table, ["kata_k3", "usulan", "keputusan"], str(path))
+
+    mapping: dict[str, str] = {}
+    for row_number, row in table.iterrows():
+        source = normalize_text(row["kata_k3"])
+        decision = row["keputusan"].strip().lower()
+        if decision in ("", "tidak"):
+            continue
+        if decision == "ya":
+            target = row["usulan"]
+        elif decision.startswith("ganti:"):
+            target = row["keputusan"].strip()[len("ganti:"):]
+        else:
+            raise ValueError(f"{path} baris {row_number + 2}: keputusan tidak dikenal '{row['keputusan']}'")
+
+        # Target dinormalisasi dengan aturan yang sama agar tidak muncul huruf kapital/tanda baca.
+        target = normalize_text(target)
+        if not source or not target:
+            raise ValueError(f"{path} baris {row_number + 2}: kata_k3 atau kata pengganti kosong")
+        if source in mapping:
+            raise ValueError(f"{path}: kata_k3 '{source}' muncul lebih dari sekali")
+        if target != source:
+            mapping[source] = target
+
+    # Pemetaan diterapkan satu kali; target yang juga dipetakan berarti tabel belum konsisten.
+    chained = {source: target for source, target in mapping.items() if target in mapping}
+    if chained:
+        raise ValueError(f"{path}: kata pengganti juga dipetakan lagi: {chained}")
+    return mapping
+
+
+def apply_spelling_map(text: str, mapping: dict[str, str]) -> str:
+    """Ganti kata per kata pada teks yang sudah dinormalisasi."""
+    return " ".join(mapping.get(token, token) for token in text.split())
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Gabungkan metadata, split, dan anotasi K3/K7 menjadi manifest.csv."
@@ -44,6 +87,10 @@ def main() -> None:
     parser.add_argument("--k3", default="derived/K3_annotation_normalized.csv")
     parser.add_argument("--k7", default="derived/K7_annotation_normalized.csv")
     parser.add_argument("--output", default="derived/manifest.csv")
+    parser.add_argument("--spelling-map", default="lexicon/k3_spelling_map.csv",
+                        help="Tabel penyesuaian ejaan K3 ke konvensi K7 (lihat lexicon/README.md).")
+    parser.add_argument("--no-spelling-map", action="store_true",
+                        help="Buat manifest dengan ejaan K3 asli, tanpa tabel ejaan.")
     args = parser.parse_args()
 
     metadata_path, split_path = Path(args.metadata), Path(args.split)
@@ -51,6 +98,19 @@ def main() -> None:
     for path in [metadata_path, split_path, k3_path, k7_path]:
         if not path.exists():
             raise SystemExit(f"File sumber tidak ditemukan: {path}")
+
+    # Ejaan K3 disesuaikan hanya di transcript_norm; transcript_raw tetap teks asli anotasi.
+    spelling_map: dict[str, str] = {}
+    if not args.no_spelling_map:
+        spelling_path = Path(args.spelling_map)
+        if not spelling_path.exists():
+            raise SystemExit(
+                f"Tabel ejaan tidak ditemukan: {spelling_path}. "
+                "Gunakan --no-spelling-map untuk memakai ejaan asli."
+            )
+        spelling_map = load_spelling_map(spelling_path)
+    changed_tokens = 0
+    changed_segments = 0
 
     metadata = pd.read_csv(metadata_path)
     split = pd.read_csv(split_path)
@@ -146,6 +206,12 @@ def main() -> None:
         stem = Path(file_name).stem
         question_id = safe_int(annotation["question_id"])
         segment_number = safe_int(annotation["segment"])
+        transcript_norm = normalize_text(annotation["transcript_result"])
+        if spelling_map:
+            changes = sum(token in spelling_map for token in transcript_norm.split())
+            changed_tokens += changes
+            changed_segments += changes > 0
+            transcript_norm = apply_spelling_map(transcript_norm, spelling_map)
 
         utterance_id = (
             f"K3_{speaker_short}_{topic}_{stem}_Q{int(question_id):02d}_"
@@ -158,7 +224,7 @@ def main() -> None:
             "end_time": end,
             "segment_duration_s": end - start,
             "transcript_raw": str(annotation["transcript_result"]),
-            "transcript_norm": normalize_text(annotation["transcript_result"]),
+            "transcript_norm": transcript_norm,
             "speaker_id": meta_row["speaker_id"],
             "kelompok": meta_row["kelompok"],
             "dialek": meta_row["dialek"],
@@ -262,6 +328,13 @@ def main() -> None:
     print(f"Manifest berhasil dibuat: {output}")
     print(f"Total segmen: {len(manifest):,}")
     print(f"ID unik: {manifest['utterance_id'].nunique():,}")
+    if spelling_map:
+        print(
+            f"Ejaan K3: {len(spelling_map)} kata dipetakan dari {args.spelling_map}; "
+            f"{changed_tokens:,} token diubah di {changed_segments:,} segmen"
+        )
+    else:
+        print("Ejaan K3: asli (tanpa tabel ejaan)")
     print("\nJumlah segmen per kelompok:")
     print(manifest.groupby("kelompok").size().to_string())
     print("\nJumlah segmen per split:")

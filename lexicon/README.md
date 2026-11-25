@@ -36,6 +36,17 @@ Pemetaan berlaku untuk **setiap kemunculan** kata tersebut. Jika sebuah kata pun
 | `contoh_k3`, `lokasi_contoh` | Satu contoh kalimat dan lokasinya (`nama_file#nomor_segmen`). |
 | `catatan_awal` | Peringatan otomatis, misalnya pasangan yang kemungkinan beda arti (`onok`/`anak`, `loro`/`lara`). |
 
+## Penerapan
+
+`utils/build_manifest.py` membaca `k3_spelling_map.csv` secara default dan menerapkannya ke `transcript_norm` baris K3 saja:
+
+```bash
+python utils/build_manifest.py                    # ejaan disesuaikan (manifest resmi)
+python utils/build_manifest.py --no-spelling-map  # ejaan K3 asli, untuk perbandingan
+```
+
+Kata pengganti ikut dinormalisasi (huruf kecil, tanpa tanda baca). Script berhenti dengan pesan error jika ada keputusan yang tidak dikenal atau kata pengganti yang juga dipetakan lagi, karena pemetaan hanya diterapkan satu kali. Setelah tabel diubah, buat ulang manifest lalu cek apakah vocab processor berubah.
+
 ## Di luar cakupan tabel ini
 
 Pemenggalan kata (`sak ben` vs `saben`) belum ditangani karena pemetaannya per kata tunggal.
