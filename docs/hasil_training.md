@@ -2,11 +2,11 @@
 
 Dokumen ini merangkum eksperimen fine-tuning, hasilnya, dan analisis kesalahannya. Tujuannya sebagai bahan evaluasi test (Anggota 5) dan laporan akhir. Cara menjalankan training ada di `training/train.py` dan `training/config.yaml`.
 
-Status per 26 November 2026: LR sweep, linear probe, dan uji regularisasi selesai. Run final (`C_ft_lr3e-4_reg_ep50`) sedang berjalan; hasilnya akan ditambahkan di bagian 3. Semua angka di dokumen ini berasal dari split **validation**. Test belum disentuh.
+Status per 26 November 2026: semua run training selesai, termasuk run final `C_ft_lr3e-4_reg_ep50` (val WER 46,10%, CER 15,60%, greedy). Dekoding dengan LM untuk model ini belum dituning. Semua angka di dokumen ini berasal dari split **validation**. Test belum disentuh.
 
 ## 1. Ringkasan untuk evaluasi test
 
-- **Model yang dievaluasi:** checkpoint terbaik hasil run final, `C_ft_lr3e-4_reg_ep50`. Sampai run itu selesai, kandidat terbaik adalah `C_ft_lr3e-4_reg` (val WER 49,78%, CER 16,45%, greedy).
+- **Model yang dievaluasi:** `C_ft_lr3e-4_reg_ep50` (checkpoint epoch 48). Jika eksperimen tambahan di bagian 9 jadi dijalankan, pilihan final ditentukan ulang berdasarkan validation sebelum test dievaluasi.
 - **Lokasi:** folder Google Drive `Fase02_Training/<nama_run>/` (minta akses ke Anggota 4). Ringkasan semua run ada di `Fase02_Training/experiments.csv`.
 - **Cara memuat:** folder run berisi model dan processor, jadi bisa langsung dipakai:
 
@@ -16,9 +16,9 @@ Status per 26 November 2026: LR sweep, linear probe, dan uji regularisasi selesa
   ```
 
   atau lewat `scripts/model/predict.py --checkpoint <folder> --split test --output <csv>`.
-- **Pilihan model sudah dikunci berdasarkan validation.** Angka test tidak boleh dipakai untuk mengganti pilihan model atau hiperparameter (KESEPAKATAN bagian 1).
+- **Pilihan model dan pengaturan dekoding dikunci berdasarkan validation.** Angka test tidak boleh dipakai untuk mengganti model, hiperparameter, atau α/β (KESEPAKATAN bagian 1).
 - **Laporkan greedy dan beam + LM secara terpisah.** Perbedaan keduanya besar, dan perbandingan antarkelompok bergantung pada metode dekoding (bagian 7).
-- **Referensi test berubah sejak baseline zero-shot.** Ejaan K3 sudah disesuaikan dan satu timestamp test K7 diperbaiki (bagian 8). Angka zero-shot di `docs/keputusan_model_inferensi.md` dihitung dengan referensi lama, jadi perlu dihitung ulang sebelum dibandingkan.
+- **Prediksi validation per segmen** model final ada di `results/predictions/C_ft_lr3e-4_reg_ep50_val_greedy.csv`.
 
 ## 2. Setup training
 
@@ -42,27 +42,27 @@ Sumber: `derived/manifest.csv`, annotation versi terbaru (ejaan K3 sudah disesua
 | Optimizer | AdamW, weight decay 0, gradient clipping 1,0 |
 | Jadwal LR | Warmup linear 10% langkah, lalu turun linear ke 0 |
 | Batch | 8 × gradient accumulation 2 = 16 ujaran per update (54 langkah per epoch) |
-| Epoch | 30 (run final: 50 dengan early stopping, patience 10) |
+| Epoch | 30; run final 50 dengan early stopping (patience 10, tidak terpicu) |
 | Lain-lain | fp16, gradient checkpointing, `group_by_length`, seed 42 |
 | Pemilihan checkpoint | Evaluasi validation tiap epoch; disimpan checkpoint dengan WER validation (greedy) terendah |
 
 Regularisasi bawaan (`models/config.yaml`): semua dropout 0, `layerdrop` 0, `mask_time_prob` 0,05. Run berakhiran `_reg` memakai `hidden_dropout` 0,1, `attention_dropout` 0,1, `layerdrop` 0,1, dan `mask_time_prob` 0,1.
 
-Perangkat: LR sweep di Colab L4 (±31 menit per run), eksperimen tahap 2 di Colab T4 (±55 menit per run).
+Perangkat: LR sweep di Colab L4 (±31 menit per run), run lainnya di Colab T4 (±55 menit per 30 epoch; run final 122 menit).
 
 ## 3. Hasil eksperimen (validation, greedy)
 
-| Run | Pembekuan | LR | Epoch terbaik | WER | CER |
-|---|---|---:|---:|---:|---:|
-| B_probe_lr1e-3 | `all_but_head` | 1e-3 | 11 | 99,98% | 98,96% |
-| C_ft_lr5e-5 | `feature_encoder` | 5e-5 | 16 | 74,89% | 23,72% |
-| C_ft_lr1e-4 | `feature_encoder` | 1e-4 | 27 | 60,47% | 18,82% |
-| C_ft_lr5e-4 | `feature_encoder` | 5e-4 | 27 | 59,30% | 19,46% |
-| C_ft_lr3e-4 | `feature_encoder` | 3e-4 | 27 | 51,27% | 16,62% |
-| **C_ft_lr3e-4_reg** | `feature_encoder` | 3e-4 | 30 | **49,78%** | **16,45%** |
-| C_ft_lr3e-4_reg_ep50 (final) | `feature_encoder` | 3e-4 | *menunggu* | *menunggu* | *menunggu* |
+| Run | Pembekuan | LR | Epoch | Epoch terbaik | WER | CER |
+|---|---|---:|---:|---:|---:|---:|
+| B_probe_lr1e-3 | `all_but_head` | 1e-3 | 30 | 11 | 99,98% | 98,96% |
+| C_ft_lr5e-5 | `feature_encoder` | 5e-5 | 30 | 16 | 74,89% | 23,72% |
+| C_ft_lr1e-4 | `feature_encoder` | 1e-4 | 30 | 27 | 60,47% | 18,82% |
+| C_ft_lr5e-4 | `feature_encoder` | 5e-4 | 30 | 27 | 59,30% | 19,46% |
+| C_ft_lr3e-4 | `feature_encoder` | 3e-4 | 30 | 27 | 51,27% | 16,62% |
+| C_ft_lr3e-4_reg | `feature_encoder` | 3e-4 | 30 | 30 | 49,78% | 16,45% |
+| **C_ft_lr3e-4_reg_ep50** | `feature_encoder` | 3e-4 | 50 | 48 | **46,10%** | **15,60%** |
 
-Kurva per epoch (WER validation):
+Kurva per epoch (WER validation) untuk run 30 epoch:
 
 | Epoch | lr5e-5 | lr1e-4 | lr3e-4 | lr5e-4 | lr3e-4_reg |
 |---:|---:|---:|---:|---:|---:|
@@ -73,7 +73,7 @@ Kurva per epoch (WER validation):
 | 25 | 76,3% | 60,5% | 52,1% | 60,3% | 51,2% |
 | 30 | 76,5% | 60,8% | 51,8% | 59,6% | 49,8% |
 
-Data lengkap per epoch ada di `epoch_metrics.csv` di setiap folder run.
+Data lengkap per epoch, termasuk run final, ada di `epoch_metrics.csv` di setiap folder run.
 
 ## 4. Analisis
 
@@ -88,7 +88,7 @@ WER terbaik berada di LR 3e-4, dan hasilnya memburuk ke dua arah (5e-5 → 1e-4 
 
 Pada semua run fine-tuning, val loss terendah tercapai sekitar epoch 10 lalu naik, sementara WER terus turun. CTC loss menghukum keras tebakan salah yang terlalu yakin, sedangkan WER hanya menghitung benar atau salah. Model makin yakin: kata yang benar bertambah, tetapi kesalahan yang tersisa makin "mahal" bagi loss. Karena itu checkpoint dipilih berdasarkan WER, bukan loss.
 
-### Overfitting dan regularisasi
+### Overfitting, regularisasi, dan training lebih lama
 
 Tanpa regularisasi, di epoch 30 train loss 0,10 sedangkan val loss 1,13: model mulai menghafal 852 segmen train. Dengan regularisasi:
 
@@ -99,7 +99,7 @@ Tanpa regularisasi, di epoch 30 train loss 0,10 sedangkan val loss 1,13: model m
 
 Val loss terendah dibaca dari epoch kelipatan 5; nilai pastinya ada di `epoch_metrics.csv`.
 
-Selisih WER 1,5 poin masih di bawah variansi antar-run (lihat di bawah), jadi belum bisa diklaim sebagai perbaikan. Tanda lainnya lebih jelas: jarak train–val mengecil, val loss lebih rendah, dan WER masih turun di epoch terakhir (53,9% → 51,2% → 49,8%). Model berhenti karena LR sudah habis, bukan karena berhenti belajar. Inilah alasan run final memakai konfigurasi ini dengan 50 epoch.
+Pada 30 epoch, selisih WER 1,5 poin masih di bawah variansi antar-run (lihat di bawah). Tanda lainnya lebih jelas: jarak train–val mengecil, val loss lebih rendah, dan WER masih turun di epoch terakhir (53,9% → 51,2% → 49,8%). Karena itu konfigurasi yang sama dilatih 50 epoch. Hasilnya 46,10%, yaitu 5,2 poin lebih baik dari `C_ft_lr3e-4` dan di atas batas variansi. Kombinasi regularisasi dan training lebih lama terbukti membantu, tetapi kontribusi masing-masing tidak bisa dipisahkan dari run yang ada. Epoch terbaik run final adalah 48 dari 50, dan early stopping tidak terpicu.
 
 ### Linear probe
 
@@ -113,19 +113,55 @@ Konfigurasi `C_ft_lr1e-4` pernah dijalankan dua kali: 56,6% (Kaggle T4, sebelum 
 
 | Model | Dekoding | WER | CER |
 |---|---|---:|---:|
-| Zero-shot `indonesian-nlp` | greedy | 56,75% | 20,73% |
-| Zero-shot `indonesian-nlp` | beam + trigram train | 49,24% | 19,03% |
-| XLS-R-300m fine-tune (`C_ft_lr3e-4_reg`) | greedy | 49,78% | 16,45% |
+| Zero-shot `indonesian-nlp` | greedy | 55,12% | 19,77% |
+| Zero-shot `indonesian-nlp` | beam + trigram train (α=0,5; β=2,0) | 46,56% | 17,84% |
+| XLS-R-300m fine-tune (`C_ft_lr3e-4_reg_ep50`) | greedy | 46,10% | 15,60% |
 
-Angka zero-shot berasal dari `docs/keputusan_model_inferensi.md` dan dihitung dengan referensi ejaan lama. Referensi baru memakai ejaan baku (misalnya `surabaya`, bukan `suroboyo`), yang lebih dekat dengan keluaran model `indonesian-nlp`, jadi skor zero-shot kemungkinan sedikit lebih baik bila dihitung ulang.
+Angka zero-shot dari `docs/keputusan_model_inferensi.md` bagian 7, dihitung ulang oleh Anggota 3 dengan referensi ejaan baru.
 
-Dengan greedy, fine-tuning hanya ±7 poin lebih baik dari zero-shot. XLS-R-300m belum pernah dilatih untuk ASR, sehingga semua kemampuan transkripsinya harus dibangun dari ±2 jam data. Model `indonesian-nlp` sudah di-fine-tune untuk ASR Indonesia, Jawa, dan Sunda dengan data yang jauh lebih banyak. CER fine-tuning jauh lebih baik (16,45% vs 20,73%), jadi keunggulan model kita lebih terlihat di tingkat huruf daripada tingkat kata.
+- Dengan greedy, fine-tuning 9 poin WER dan 4,2 poin CER lebih baik dari zero-shot.
+- Fine-tune greedy sudah setara dengan zero-shot + LM dalam WER, dan CER-nya 2,2 poin lebih baik. Model kita lebih tepat di tingkat huruf, jadi setelah ditambah LM seharusnya juga unggul di tingkat kata.
+- Selisih yang tidak terlalu besar ini wajar: XLS-R-300m belum pernah dilatih untuk ASR, sehingga semua kemampuan transkripsinya dibangun dari ±2 jam data. Model `indonesian-nlp` sudah di-fine-tune untuk ASR Indonesia, Jawa, dan Sunda dengan data yang jauh lebih banyak.
 
-## 6. Analisis kesalahan
+## 6. Analisis kesalahan (model final, validation, greedy)
 
-### WER jauh lebih tinggi dari CER
+Sumber: `results/predictions/C_ft_lr3e-4_reg_ep50_val_greedy.csv`. WER korpus yang dihitung ulang dari berkas ini (46,10%) sama dengan angka saat training, jadi skoring keduanya konsisten.
 
-CER 16,45% berarti sekitar 83% huruf sudah benar, tetapi WER hampir 50%. Satu huruf salah membuat satu kata dihitung salah penuh, misalnya `teko`/`teku`, `kenalno`/`kenalna`, `d`/`dh`, atau `sak ben`/`saben`. Sebagian besar kesalahan kemungkinan berupa kata yang "hampir benar". Jenis kesalahan ini yang paling bisa diperbaiki oleh LM.
+### Per kelompok dan per penutur
+
+| Subset | Segmen | WER | CER |
+|---|---:|---:|---:|
+| K3 (Semarangan) | 109 | 47,1% | 15,6% |
+| K7 (Surakarta-Yogyakarta) | 171 | 45,5% | 15,6% |
+| K3_S02 | 68 | 48,3% | 15,3% |
+| K3_S07 | 41 | 45,4% | 15,9% |
+| K7_S04 | 102 | 46,1% | 16,0% |
+| K7_S09 | 69 | 45,0% | 15,3% |
+
+Kesalahan tersebar merata: keempat penutur berada di rentang 45–48% WER, dan CER kedua kelompok sama. Ini berbeda dengan model zero-shot, yang jauh lebih baik pada penutur K7 (di test, K7_S01 33,5% vs K3_S01 63,0%). Fine-tuning membuat model sama-sama mengenal kedua kelompok, sehingga WER tinggi tidak bisa dijelaskan oleh dialek atau kualitas data satu kelompok saja. Catatan: penutur K3 di validation berdialek Semarangan, yang juga ada di train; di test ada penutur Mataraman yang dialeknya tidak ada di train.
+
+### Jenis kesalahan
+
+Dari 5.022 kata referensi: 1.876 substitusi (37,4 poin WER), 268 penghapusan (5,3 poin), dan 171 penyisipan (3,4 poin). Sebagian besar kesalahan adalah kata yang diganti, bukan kata yang hilang atau berlebih.
+
+**Sebanyak 681 substitusi (36% dari semua substitusi, setara 13,6 poin WER) hanya berbeda satu huruf** dari kata referensinya. CER 15,6% berarti sekitar 84% huruf sudah benar, tetapi satu huruf salah membuat satu kata dihitung salah penuh. Inilah sebabnya WER sekitar tiga kali CER.
+
+### Variasi ejaan dan pelafalan
+
+Banyak substitusi yang paling sering muncul adalah dua bentuk dari kata yang sama. Kedua bentuk itu juga sama-sama ada di label train, bahkan di dalam satu kelompok:
+
+| Referensi → prediksi | Kali | Frekuensi di train (K3 / K7) |
+|---|---:|---|
+| `kuwi` → `kui` | 29 | `kuwi` 1 / 58; `kui` 44 / 25 |
+| `ga` → `gak` | 19 | `ga` 1 / 1; `gak` 77 / 22 |
+| `ning` → `neng` | 11 | `ning` 68 / 74; `neng` 0 / 20 |
+| `mbe` → `mbek` | 9 | `mbe` 3 / 1; `mbek` 1 / 5 |
+| `biyen` → `mbiyen` | 7 | `biyen` 1 / 16; `mbiyen` 21 / 6 |
+| `padha` → `pada` | 7 | `padha` 8 / 0; `pada` 0 / 4 |
+| `ee` → `e` (pengisi) | 6 | `ee` 31 / 0; `e` 6 / 22 |
+| `seko` → `saka` | 5 | `seko` 0 / 18; `saka` 36 / 25 |
+
+Sebagian pasangan ini mungkin memang beda pelafalan (`kuwi`/`kui`, `biyen`/`mbiyen`), sebagian lagi beda konvensi penulisan (`padha`/`pada`, `ee`/`e`). Bagaimanapun, model tidak bisa menebak bentuk mana yang ditulis transkriber, sehingga sebagian WER berasal dari label yang tidak konsisten, bukan dari kemampuan model mendengar. Penyesuaian ejaan K3 (`lexicon/k3_spelling_map.csv`) hanya menangani pola *o/a*; variasi seperti di atas belum ditangani, termasuk yang ada di dalam transkrip K7 sendiri. Ini perlu disebut sebagai keterbatasan korpus di laporan.
 
 ### Kata di luar kosakata train (OOV)
 
@@ -138,20 +174,9 @@ LM hanya boleh dibangun dari transkrip train. Kata yang tidak pernah muncul di t
 
 Kosakata train berisi 2.554 kata unik dari 13.926 token.
 
-Pengaruh LM terhadap kata OOV dicek pada prediksi zero-shot di test (`results/predictions/baseline_test_*.csv`, ejaan lama, kosakata train versi lama). Setiap kata referensi disejajarkan dengan prediksi, lalu dihitung persentase yang salah:
+Pada model final (greedy), 37,6% kata yang ada di train salah (menyumbang 31,5 poin WER), sedangkan kata OOV salah 69,1% (11,2 poin WER). Sumber kesalahan terbesar tetap ada pada kata yang dikenal.
 
-| Kata referensi | Jumlah | Salah, greedy | Salah, beam + trigram |
-|---|---:|---:|---:|
-| Ada di train | 4.409 | 52,5% | 39,7% |
-| OOV | 847 | 65,9% | 71,1% |
-
-LM menurunkan kesalahan pada kata yang dikenal sebesar 12,8 poin, tetapi menambah kesalahan pada kata OOV sebesar 5,2 poin, karena kata baru "dibetulkan" menjadi kata mirip yang ada di train. Dengan LM, kata OOV menyumbang sekitar 11 poin WER, dan kata yang dikenal sekitar 33 poin. Jadi sumber kesalahan terbesar tetap ada pada kata yang dikenal (akustik, dialek, penutur baru). Penyisipan kata tidak dihitung dalam tabel ini, sehingga totalnya sedikit di bawah WER resmi.
-
-Implikasi untuk dekoding: setelah α dan β, penalti kata OOV (`unk_score_offset` di `pyctcdecode`, bawaan −10) layak ikut dituning, karena 16% kata di validation dan test adalah OOV.
-
-### Perbedaan per penutur dan dialek
-
-Pada zero-shot (test, greedy), WER berkisar dari 33,8% (K7_S01) sampai 68,8% (K3_S01), dan penutur K3 lebih sulit. Rincian per kelompok dan per penutur untuk model fine-tune akan ditambahkan setelah run final (prediksi validation per segmen, `val_greedy.csv`).
+Pengaruh LM terhadap kata OOV dicek pada prediksi zero-shot di test versi sebelum penyesuaian ejaan. Dengan trigram train, kesalahan pada kata yang dikenal turun dari 52,5% menjadi 39,7%, tetapi kesalahan pada kata OOV naik dari 65,9% menjadi 71,1%, karena kata baru "dibetulkan" menjadi kata mirip yang ada di train. Implikasinya, selain α dan β, penalti kata OOV (`unk_score_offset` di `pyctcdecode`, bawaan −10) layak ikut dituning.
 
 ## 7. Perbandingan dengan Kelompok 7
 
@@ -159,30 +184,30 @@ Informasi dari K7 (lisan, belum tertulis): XLS-R **1B**, split **test**, data ga
 
 | | Model | Split | Dekoding | CER | WER |
 |---|---|---|---|---:|---:|
-| K3 | XLS-R-300m | validation | greedy | 16,45% | 49,78% |
+| K3 | XLS-R-300m | validation | greedy | 15,60% | 46,10% |
 | K7 | XLS-R-1B | test | kemungkinan beam + LM | ±16% | ±39% |
 
 Belum bisa dibandingkan langsung karena split dan dekodingnya berbeda. Yang bisa disimpulkan sementara:
 
-- CER keduanya hampir sama. LM juga menurunkan CER, walaupun sedikit (zero-shot: 1,7 poin di validation), sehingga CER greedy model 1B kemungkinan sekitar 17–18%. Secara akustik, model 300m kita setara atau sedikit lebih baik, dengan biaya komputasi jauh lebih kecil.
-- Selisih WER kemungkinan besar berasal dari dekoding. Pola "CER sama, WER turun jauh" sesuai dengan efek LM (zero-shot di test: WER turun 9,5 poin, CER hanya 1,9 poin).
+- CER keduanya setara. LM juga menurunkan CER walaupun sedikit (zero-shot: 1,9 poin di validation maupun test), sehingga CER greedy model 1B kemungkinan sekitar 17–18%. Secara akustik, model 300m kita setara atau sedikit lebih baik, dengan biaya komputasi jauh lebih kecil.
+- Selisih WER kemungkinan besar berasal dari dekoding. Pola "CER sama, WER turun jauh" sesuai dengan efek LM (zero-shot di test: WER turun 9,9 poin, CER hanya 1,9 poin).
 - Model 1B tidak dicoba karena tidak muat nyaman di GPU T4 (bobot dan state optimizer saja ±13–14 GB dari 16 GB).
 
 Untuk perbandingan yang adil di laporan: bandingkan angka test kita (greedy dan beam + LM) dengan angka test K7 untuk metode dekoding yang sama, dan minta WER/CER greedy test serta detail LM K7 (sumber teks, orde n-gram, α/β).
 
 ## 8. Catatan untuk evaluasi test
 
-1. **Referensi sudah berubah sejak baseline zero-shot.** Prediksi lama di `results/predictions/` memakai referensi lama. Buat ulang referensi dari `derived/manifest.csv` versi terbaru, dan hitung ulang zero-shot sebelum dibandingkan dengan model fine-tune.
-   - Ejaan K3 di `annotation/K3_annotation.csv` sudah disesuaikan dengan konvensi K7 (`lexicon/k3_spelling_map.csv`, 542 dari 681 transkrip K3 berubah). Penutur test K3_S01 dan K3_S06 ikut terdampak.
+1. **Referensi sudah memakai annotation terbaru.** Anggota 3 sudah membuat ulang prediksi zero-shot dengan referensi baru (`results/predictions/baseline_test_*.csv`), jadi angka zero-shot di `docs/keputusan_model_inferensi.md` bisa langsung dibandingkan dengan model fine-tune.
+   - Ejaan K3 di `annotation/K3_annotation.csv` sudah disesuaikan dengan konvensi K7 (`lexicon/k3_spelling_map.csv`, 542 dari 681 transkrip K3 berubah).
    - Timestamp akhir segmen 9 pada `K7/S01/S01_T07_002` (test) diperbaiki menjadi 54,12 detik.
 2. **Normalisasi dan skoring mengikuti KESEPAKATAN versi repo bersama:** huruf kecil, tanda hubung menjadi spasi, tanda baca dihapus kecuali apostrof, angka ditulis sebagai kata, WER/CER dihitung di tingkat korpus, dan spasi dihitung dalam CER.
 3. **Laporkan rincian per penutur dan per kelompok**, seperti tabel zero-shot di `docs/keputusan_model_inferensi.md` bagian 7. Catat bahwa K3_S06 (Mataraman) adalah dialek yang tidak ada di train.
-4. **Untuk beam + LM, pakai α dan β hasil tuning di validation dengan logit model fine-tune**, bukan nilai dari zero-shot. LM `lm/train_3gram.bin` dibangun dari transkrip ejaan lama dan perlu dibangun ulang dulu (Anggota 3).
+4. **Untuk beam + LM, pakai α dan β hasil tuning di validation dengan logit model fine-tune**, bukan nilai dari zero-shot. LM `lm/train_3gram.bin` sudah dibangun ulang dari 852 transkrip train dengan ejaan baru.
+5. **`predict.py` berhenti dengan `ValueError` jika `--output` berada di luar folder repo** (misalnya di Google Drive). CSV-nya sudah tersimpan sebelum error, tetapi WER/CER ringkas tidak tercetak. Simpan output di dalam repo, lalu salin.
 
 ## 9. Pekerjaan berikutnya
 
-1. Selesaikan run final `C_ft_lr3e-4_reg_ep50`, lalu isi baris final di bagian 3.
-2. Diagnosis per kelompok dan per penutur di validation dari model final (`val_greedy.csv`), lalu ulangi analisis OOV di bagian 6 dengan model fine-tune.
-3. Anggota 3: bangun ulang LM dengan ejaan baru, tuning α/β (dan penalti OOV) di validation dengan model fine-tune.
-4. Eksperimen tambahan (setelah dibahas dengan Anggota 3): fine-tune mulai dari `indonesian-nlp/wav2vec2-indonesian-javanese-sundanese` (ukuran sama dengan XLS-R-300m dan sudah dilatih untuk ASR bahasa Jawa) dengan LR 1e-4 dan regularisasi yang sama. `build_model` sudah membuat ulang `lm_head` otomatis karena vocab model itu (30 token) berbeda dengan vocab kita (45 token).
-5. Opsional: ulangi konfigurasi final dengan seed lain untuk angka variansi.
+1. Tuning dekoding beam + trigram untuk model final di validation (`scripts/model/tune_decoder.py`), termasuk β sampai 4,0 dan penalti kata OOV.
+2. Evaluasi test (Anggota 5) dengan model dan pengaturan dekoding yang sudah dikunci: greedy dan beam + LM, per penutur dan per kelompok.
+3. Eksperimen tambahan (setelah dibahas dengan Anggota 3): fine-tune mulai dari `indonesian-nlp/wav2vec2-indonesian-javanese-sundanese` (ukuran sama dengan XLS-R-300m dan sudah dilatih untuk ASR bahasa Jawa) dengan LR 1e-4 dan regularisasi yang sama. `build_model` sudah membuat ulang `lm_head` otomatis karena vocab model itu (30 token) berbeda dengan vocab kita (45 token). Jika dijalankan, lakukan sebelum evaluasi test.
+4. Opsional: ulangi konfigurasi final dengan seed lain untuk angka variansi.
