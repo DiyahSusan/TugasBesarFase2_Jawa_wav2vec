@@ -2,7 +2,7 @@
 
 Dokumen ini merangkum eksperimen fine-tuning, hasilnya, dan analisis kesalahannya. Tujuannya sebagai bahan evaluasi test (Anggota 5) dan laporan akhir. Cara menjalankan training ada di `training/train.py` dan `training/config.yaml`.
 
-Status per 26 November 2026: semua run training selesai, termasuk run final `C_ft_lr3e-4_reg_ep50` (val WER 46,10%, CER 15,60%, greedy). Dekoding dengan LM untuk model ini belum dituning. Semua angka di dokumen ini berasal dari split **validation**. Test belum disentuh.
+Status per 26 November 2026: semua run training selesai, termasuk run final `C_ft_lr3e-4_reg_ep50`. Val WER 46,10% dan CER 15,60% dengan greedy; 40,76% dan 14,75% dengan beam + trigram train (α=0,75; β=2,0). Semua angka di dokumen ini berasal dari split **validation**. Test belum disentuh.
 
 ## 1. Ringkasan untuk evaluasi test
 
@@ -17,6 +17,7 @@ Status per 26 November 2026: semua run training selesai, termasuk run final `C_f
 
   atau lewat `scripts/model/predict.py --checkpoint <folder> --split test --output <csv>`.
 - **Pilihan model dan pengaturan dekoding dikunci berdasarkan validation.** Angka test tidak boleh dipakai untuk mengganti model, hiperparameter, atau α/β (KESEPAKATAN bagian 1).
+- **Pengaturan dekoding sudah dituning di validation:** beam width 50, LM `lm/train_3gram.bin` dengan `lm/train_3gram.unigrams.txt`, **α=0,75 dan β=2,0** (bagian 5). Pakai nilai ini apa adanya untuk test.
 - **Laporkan greedy dan beam + LM secara terpisah.** Perbedaan keduanya besar, dan perbandingan antarkelompok bergantung pada metode dekoding (bagian 7).
 - **Prediksi validation per segmen** model final ada di `results/predictions/C_ft_lr3e-4_reg_ep50_val_greedy.csv`.
 
@@ -116,12 +117,32 @@ Konfigurasi `C_ft_lr1e-4` pernah dijalankan dua kali: 56,6% (Kaggle T4, sebelum 
 | Zero-shot `indonesian-nlp` | greedy | 55,12% | 19,77% |
 | Zero-shot `indonesian-nlp` | beam + trigram train (α=0,5; β=2,0) | 46,56% | 17,84% |
 | XLS-R-300m fine-tune (`C_ft_lr3e-4_reg_ep50`) | greedy | 46,10% | 15,60% |
+| XLS-R-300m fine-tune (`C_ft_lr3e-4_reg_ep50`) | beam + trigram train (α=0,75; β=2,0) | **40,76%** | **14,75%** |
 
 Angka zero-shot dari `docs/keputusan_model_inferensi.md` bagian 7, dihitung ulang oleh Anggota 3 dengan referensi ejaan baru.
 
 - Dengan greedy, fine-tuning 9 poin WER dan 4,2 poin CER lebih baik dari zero-shot.
-- Fine-tune greedy sudah setara dengan zero-shot + LM dalam WER, dan CER-nya 2,2 poin lebih baik. Model kita lebih tepat di tingkat huruf, jadi setelah ditambah LM seharusnya juga unggul di tingkat kata.
+- Dengan LM, fine-tuning 5,8 poin WER dan 3,1 poin CER lebih baik dari zero-shot + LM.
 - Selisih yang tidak terlalu besar ini wajar: XLS-R-300m belum pernah dilatih untuk ASR, sehingga semua kemampuan transkripsinya dibangun dari ±2 jam data. Model `indonesian-nlp` sudah di-fine-tune untuk ASR Indonesia, Jawa, dan Sunda dengan data yang jauh lebih banyak.
+
+### Tuning dekoding LM untuk model final
+
+`scripts/model/tune_decoder.py`, beam width 50, trigram train dari Anggota 3, grid α ∈ {0; 0,25; 0,5; 0,75; 1,0; 1,5} × β ∈ {0; 0,5; 1; 2; 3; 4}. Hasil lengkap di `results/decoding/C_ft_lr3e-4_reg_ep50_val_train3gram.csv`.
+
+| Dekoding | WER | CER |
+|---|---:|---:|
+| Greedy | 46,10% | 15,59% |
+| Beam tanpa LM | 46,06% | 15,58% |
+| Beam + LM, α=0 (tanpa bobot LM) | 45,76–48,69% | 15,42–15,73% |
+| Beam + LM, α=0,25 | 41,40–42,51% | 14,84–14,88% |
+| Beam + LM, α=0,5–1,0 | 40,76–41,40% | 14,70–14,87% |
+| Beam + LM, α=1,5 | 41,42–42,59% | 14,89–15,06% |
+| **Beam + LM, α=0,75; β=2,0 (terpilih)** | **40,76%** | **14,75%** |
+
+- LM menurunkan WER 5,3 poin, tetapi CER hanya 0,8 poin. LM memperbaiki kata yang "hampir benar", yang sangat terasa di WER.
+- Keuntungannya lebih kecil daripada pada zero-shot (8,6 poin), karena model fine-tune sudah mempelajari ejaan dan kosakata train langsung dari label.
+- Hasilnya membentuk dataran yang rata: semua kombinasi α 0,5–1,0 dan β 0–4 berada dalam rentang 0,6 poin. Titik terpilih berada di tengah grid, bukan di tepinya, jadi pilihannya tidak sensitif terhadap nilai α/β yang tepat.
+- Beam tanpa LM praktis sama dengan greedy, seperti pada zero-shot: distribusi CTC per frame sangat tajam.
 
 ## 6. Analisis kesalahan (model final, validation, greedy)
 
@@ -185,9 +206,10 @@ Informasi dari K7 (lisan, belum tertulis): XLS-R **1B**, split **test**, data ga
 | | Model | Split | Dekoding | CER | WER |
 |---|---|---|---|---:|---:|
 | K3 | XLS-R-300m | validation | greedy | 15,60% | 46,10% |
+| K3 | XLS-R-300m | validation | beam + trigram train | 14,75% | 40,76% |
 | K7 | XLS-R-1B | test | kemungkinan beam + LM | ±16% | ±39% |
 
-Belum bisa dibandingkan langsung karena split dan dekodingnya berbeda. Yang bisa disimpulkan sementara:
+Belum bisa dibandingkan langsung karena split berbeda. Dengan LM, angka validation kita sudah berada di kisaran yang sama dengan angka test K7, dengan model 3× lebih kecil. Yang bisa disimpulkan sementara:
 
 - CER keduanya setara. LM juga menurunkan CER walaupun sedikit (zero-shot: 1,9 poin di validation maupun test), sehingga CER greedy model 1B kemungkinan sekitar 17–18%. Secara akustik, model 300m kita setara atau sedikit lebih baik, dengan biaya komputasi jauh lebih kecil.
 - Selisih WER kemungkinan besar berasal dari dekoding. Pola "CER sama, WER turun jauh" sesuai dengan efek LM (zero-shot di test: WER turun 9,9 poin, CER hanya 1,9 poin).
@@ -202,12 +224,18 @@ Untuk perbandingan yang adil di laporan: bandingkan angka test kita (greedy dan 
    - Timestamp akhir segmen 9 pada `K7/S01/S01_T07_002` (test) diperbaiki menjadi 54,12 detik.
 2. **Normalisasi dan skoring mengikuti KESEPAKATAN versi repo bersama:** huruf kecil, tanda hubung menjadi spasi, tanda baca dihapus kecuali apostrof, angka ditulis sebagai kata, WER/CER dihitung di tingkat korpus, dan spasi dihitung dalam CER.
 3. **Laporkan rincian per penutur dan per kelompok**, seperti tabel zero-shot di `docs/keputusan_model_inferensi.md` bagian 7. Catat bahwa K3_S06 (Mataraman) adalah dialek yang tidak ada di train.
-4. **Untuk beam + LM, pakai α dan β hasil tuning di validation dengan logit model fine-tune**, bukan nilai dari zero-shot. LM `lm/train_3gram.bin` sudah dibangun ulang dari 852 transkrip train dengan ejaan baru.
+4. **Untuk beam + LM, pakai α=0,75 dan β=2,0** (hasil tuning di validation dengan logit model fine-tune, bagian 5), bukan nilai dari zero-shot. LM `lm/train_3gram.bin` sudah dibangun ulang dari 852 transkrip train dengan ejaan baru.
+   ```bash
+   python scripts/model/predict.py --checkpoint <folder model> --split test --decoder beam \
+       --lm lm/train_3gram.bin --unigrams lm/train_3gram.unigrams.txt --alpha 0.75 --beta 2.0 \
+       --output results/predictions/C_ft_lr3e-4_reg_ep50_test_beam_train3gram.csv
+   ```
+   Dekoding dengan LM butuh `kenlm`, yang gagal dikompilasi di Python 3.13. Di Colab, pakai versi runtime dengan Python 3.12 (misalnya 2026.07), lalu `pip install --no-deps pyctcdecode pygtrie` dan `pip install https://github.com/kpu/kenlm/archive/master.zip`.
 5. **`predict.py` berhenti dengan `ValueError` jika `--output` berada di luar folder repo** (misalnya di Google Drive). CSV-nya sudah tersimpan sebelum error, tetapi WER/CER ringkas tidak tercetak. Simpan output di dalam repo, lalu salin.
 
 ## 9. Pekerjaan berikutnya
 
-1. Tuning dekoding beam + trigram untuk model final di validation (`scripts/model/tune_decoder.py`), termasuk β sampai 4,0 dan penalti kata OOV.
+1. ~~Tuning dekoding beam + trigram untuk model final~~ (selesai: α=0,75; β=2,0). Penalti kata OOV (`unk_score_offset`) belum bisa dituning karena `tune_decoder.py` belum punya opsinya.
 2. Evaluasi test (Anggota 5) dengan model dan pengaturan dekoding yang sudah dikunci: greedy dan beam + LM, per penutur dan per kelompok.
 3. Eksperimen tambahan (setelah dibahas dengan Anggota 3): fine-tune mulai dari `indonesian-nlp/wav2vec2-indonesian-javanese-sundanese` (ukuran sama dengan XLS-R-300m dan sudah dilatih untuk ASR bahasa Jawa) dengan LR 1e-4 dan regularisasi yang sama. `build_model` sudah membuat ulang `lm_head` otomatis karena vocab model itu (30 token) berbeda dengan vocab kita (45 token). Jika dijalankan, lakukan sebelum evaluasi test.
 4. Opsional: ulangi konfigurasi final dengan seed lain untuk angka variansi.
