@@ -5,3 +5,4 @@ soundfile>=0.12
 torch>=2.1
 transformers==5.23.0
 accelerate>=1.1.0
+jiwer>=3.0

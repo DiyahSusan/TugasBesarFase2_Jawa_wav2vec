@@ -1,0 +1,1361 @@
+﻿word,n_ref,hits,sub,del,errors,error_rate,most_common_substitute,train_count,freq_bucket,token_type
+ngono,131,103,25,3,28,0.21374045801526717,ana,135,4. sering (>=10x),kata isi
+ee,27,0,6,21,27,1.0,ijat,31,4. sering (>=10x),filler
+ya,163,137,12,14,26,0.15950920245398773,sih,219,4. sering (>=10x),kata isi
+wis,67,44,9,14,23,0.34328358208955223,yowis,96,4. sering (>=10x),kata isi
+kuwi,72,53,16,3,19,0.2638888888888889,kui,59,4. sering (>=10x),kata isi
+nde,19,2,16,1,17,0.8947368421052632,ndek,16,4. sering (>=10x),kata isi
+gak,44,30,8,6,14,0.3181818181818182,kek,99,4. sering (>=10x),kata isi
+ning,23,10,13,0,13,0.5652173913043478,ing,142,4. sering (>=10x),kata isi
+aku,155,143,8,4,12,0.07741935483870968,iku,571,4. sering (>=10x),kata isi
+iku,102,90,7,5,12,0.11764705882352941,ga,200,4. sering (>=10x),kata isi
+kaya,48,36,9,3,12,0.25,kek,139,4. sering (>=10x),kata isi
+nek,42,30,8,4,12,0.2857142857142857,ne,186,4. sering (>=10x),kata isi
+lek,33,22,10,1,11,0.3333333333333333,lak,27,4. sering (>=10x),kata isi
+arek,18,7,7,4,11,0.6111111111111112,ra,3,3. sedang (3-9x),kata isi
+dulin,14,3,11,0,11,0.7857142857142857,dolan,0,1. OOV (0x di train),kata isi
+se,12,1,10,1,11,0.9166666666666666,sih,4,3. sedang (3-9x),kata isi
+nang,44,34,5,5,10,0.22727272727272727,misalang,92,4. sering (>=10x),kata isi
+sih,25,15,9,1,10,0.4,gaji,97,4. sering (>=10x),kata isi
+ki,16,6,9,1,10,0.625,kuwi,57,4. sering (>=10x),kata isi
+lah,41,32,8,1,9,0.21951219512195122,apa,44,4. sering (>=10x),kata isi
+bisa,9,0,8,1,9,1.0,isa,42,4. sering (>=10x),kata isi
+mbari,9,0,7,2,9,1.0,bar,0,1. OOV (0x di train),kata isi
+terus,71,63,6,2,8,0.11267605633802817,senterus,162,4. sering (>=10x),kata isi
+dadi,61,53,6,2,8,0.13114754098360656,dari,191,4. sering (>=10x),kata isi
+kadhang,19,11,8,0,8,0.42105263157894735,kadang,14,4. sering (>=10x),kata isi
+pokoke,12,4,7,1,8,0.6666666666666666,kae,7,3. sedang (3-9x),kata isi
+tibake,8,0,6,2,8,1.0,tiba,0,1. OOV (0x di train),kata isi
+akhire,13,6,6,1,7,0.5384615384615384,ya,9,3. sedang (3-9x),kata isi
+lak,13,6,5,2,7,0.5384615384615384,lah,25,4. sering (>=10x),kata isi
+ae,11,4,5,2,7,0.6363636363636364,picae,41,4. sering (>=10x),kata isi
+sd,10,3,7,0,7,0.7,di,14,4. sering (>=10x),kata isi
+njuk,8,1,6,1,7,0.875,ya,5,3. sedang (3-9x),kata isi
+suwe,8,1,4,3,7,0.875,sih,4,3. sedang (3-9x),kata isi
+padha,7,0,6,1,7,1.0,tiba,8,3. sedang (3-9x),kata isi
+sante,7,0,7,0,7,1.0,santai,0,1. OOV (0x di train),kata isi
+isa,22,16,4,2,6,0.2727272727272727,isuk,105,4. sering (>=10x),kata isi
+enek,14,8,4,2,6,0.42857142857142855,enak,12,4. sering (>=10x),kata isi
+sak,11,5,2,4,6,0.5454545454545454,ana,32,4. sering (>=10x),kata isi
+mbiyen,9,3,5,1,6,0.6666666666666666,biyen,27,4. sering (>=10x),kata isi
+kon,6,0,1,5,6,1.0,njajal,1,2. jarang (1-2x),kata isi
+soge,6,0,5,1,6,1.0,sak,0,1. OOV (0x di train),kata isi
+ana,46,41,4,1,5,0.10869565217391304,pada,149,4. sering (>=10x),kata isi
+tak,43,38,3,2,5,0.11627906976744186,atira,69,4. sering (>=10x),kata isi
+surabaya,24,19,4,1,5,0.20833333333333334,surabui,6,3. sedang (3-9x),kata isi
+jam,10,5,4,1,5,0.5,tekancam,32,4. sering (>=10x),kata isi
+main,10,5,1,4,5,0.5,latihan,18,4. sering (>=10x),kata isi
+mesthi,10,5,5,0,5,0.5,mesti,10,4. sering (>=10x),kata isi
+wektu,9,4,5,0,5,0.5555555555555556,waktu,34,4. sering (>=10x),kata isi
+sepira,8,3,4,1,5,0.625,si,0,1. OOV (0x di train),kata isi
+seru,7,2,4,1,5,0.7142857142857143,jaru,14,4. sering (>=10x),kata isi
+meneh,6,1,5,0,5,0.8333333333333334,maneh,5,3. sedang (3-9x),kata isi
+pengin,6,1,4,1,5,0.8333333333333334,pingin,23,4. sering (>=10x),kata isi
+sampe,6,1,5,0,5,0.8333333333333334,sampek,6,3. sedang (3-9x),kata isi
+dee,5,0,5,0,5,1.0,d,6,3. sedang (3-9x),kata isi
+lebokake,5,0,4,1,5,1.0,lebokke,0,1. OOV (0x di train),kata isi
+nganjuk,5,0,5,0,5,1.0,kenganju,0,1. OOV (0x di train),kata isi
+sega,5,0,4,1,5,1.0,seko,3,3. sedang (3-9x),kata isi
+sing,123,119,2,2,4,0.032520325203252036,ning,383,4. sering (>=10x),kata isi
+lan,59,55,3,1,4,0.06779661016949153,nah,153,4. sering (>=10x),kata isi
+tapi,49,45,2,2,4,0.08163265306122448,nanging,95,4. sering (>=10x),kata isi
+iki,42,38,3,1,4,0.09523809523809523,i,94,4. sering (>=10x),kata isi
+ra,24,20,3,1,4,0.16666666666666666,ora,28,4. sering (>=10x),kata isi
+kabeh,17,13,3,1,4,0.23529411764705882,enak,35,4. sering (>=10x),kata isi
+ing,15,11,4,0,4,0.26666666666666666,ning,79,4. sering (>=10x),kata isi
+dhisik,12,8,4,0,4,0.3333333333333333,dese,5,3. sedang (3-9x),kata isi
+gawe,11,7,4,0,4,0.36363636363636365,nggih,27,4. sering (>=10x),kata isi
+dolanan,10,6,3,1,4,0.4,lan,67,4. sering (>=10x),kata isi
+dan,7,3,3,1,4,0.5714285714285714,danjin,13,4. sering (>=10x),kata isi
+kangkung,7,3,4,0,4,0.5714285714285714,kanggo,0,1. OOV (0x di train),kata isi
+kek,6,2,3,1,4,0.6666666666666666,ke,9,3. sedang (3-9x),kata isi
+masia,6,2,4,0,4,0.6666666666666666,mas,8,3. sedang (3-9x),kata isi
+biyen,5,1,2,2,4,0.8,mbiyen,17,4. sering (>=10x),kata isi
+lapo,5,1,2,2,4,0.8,apa,0,1. OOV (0x di train),kata isi
+mbalek,5,1,4,0,4,0.8,balik,1,2. jarang (1-2x),kata isi
+mben,5,1,3,1,4,0.8,an,2,2. jarang (1-2x),kata isi
+tahun,5,1,4,0,4,0.8,taun,6,3. sedang (3-9x),kata isi
+terjun,5,1,4,0,4,0.8,terjon,0,1. OOV (0x di train),kata isi
+e,4,0,3,1,4,1.0,engko,28,4. sering (>=10x),filler
+jane,4,0,4,0,4,1.0,janea,0,1. OOV (0x di train),kata isi
+kambek,4,0,4,0,4,1.0,ambek,4,3. sedang (3-9x),kata isi
+ngonowi,4,0,4,0,4,1.0,ngono,1,2. jarang (1-2x),kata isi
+ojok,4,0,4,0,4,1.0,ajak,2,2. jarang (1-2x),kata isi
+susan,4,0,4,0,4,1.0,terusan,0,1. OOV (0x di train),kata isi
+biasane,39,36,1,2,3,0.07692307692307693,biasa,88,4. sering (>=10x),kata isi
+banget,37,34,2,1,3,0.08108108108108109,bareng,55,4. sering (>=10x),kata isi
+wong,35,32,2,1,3,0.08571428571428572,gong,125,4. sering (>=10x),kata isi
+pas,33,30,3,0,3,0.09090909090909091,terus,91,4. sering (>=10x),kata isi
+apa,26,23,2,1,3,0.11538461538461539,omah,86,4. sering (>=10x),kata isi
+karo,25,22,3,0,3,0.12,bareng,120,4. sering (>=10x),kata isi
+film,12,9,3,0,3,0.25,pilihan,3,3. sedang (3-9x),kata isi
+nah,12,9,2,1,3,0.25,lah,74,4. sering (>=10x),kata isi
+dhewe,11,8,2,1,3,0.2727272727272727,cidhewe,60,4. sering (>=10x),kata isi
+sinau,10,7,2,1,3,0.3,sinrsina,39,4. sering (>=10x),kata isi
+sebenere,9,6,3,0,3,0.3333333333333333,benere,17,4. sering (>=10x),kata isi
+sithik,8,5,3,0,3,0.375,ide,6,3. sedang (3-9x),kata isi
+wae,8,5,3,0,3,0.375,pie,22,4. sering (>=10x),kata isi
+wiwit,8,5,3,0,3,0.375,biyen,5,3. sedang (3-9x),kata isi
+sesuk,7,4,3,0,3,0.42857142857142855,biasa,1,2. jarang (1-2x),kata isi
+piye,6,3,3,0,3,0.5,iye,9,3. sedang (3-9x),kata isi
+tekan,6,3,1,2,3,0.5,isa,22,4. sering (>=10x),kata isi
+kui,5,2,3,0,3,0.6,kuwi,69,4. sering (>=10x),kata isi
+mangsa,5,2,3,0,3,0.6,mongso,11,4. sering (>=10x),kata isi
+belakangan,4,1,3,0,3,0.75,blakangan,0,1. OOV (0x di train),kata isi
+cedhak,4,1,3,0,3,0.75,dada,18,4. sering (>=10x),kata isi
+lho,4,1,3,0,3,0.75,yo,3,3. sedang (3-9x),kata isi
+lulus,4,1,2,1,3,0.75,isu,7,3. sedang (3-9x),kata isi
+sawise,4,1,3,0,3,0.75,sakwise,5,3. sedang (3-9x),kata isi
+seko,4,1,3,0,3,0.75,saka,18,4. sering (>=10x),kata isi
+ta,4,1,2,1,3,0.75,tak,4,3. sedang (3-9x),kata isi
+tumis,4,1,3,0,3,0.75,pak,0,1. OOV (0x di train),kata isi
+bali,3,0,3,0,3,1.0,balik,3,3. sedang (3-9x),kata isi
+dhuwe,3,0,3,0,3,1.0,duwe,13,4. sering (>=10x),kata isi
+iyo,3,0,3,0,3,1.0,iya,0,1. OOV (0x di train),kata isi
+jeli,3,0,3,0,3,1.0,cilik,0,1. OOV (0x di train),kata isi
+jelly,3,0,3,0,3,1.0,wuan,0,1. OOV (0x di train),kata isi
+keleng,3,0,3,0,3,1.0,giling,0,1. OOV (0x di train),kata isi
+keterima,3,0,3,0,3,1.0,ketrima,0,1. OOV (0x di train),kata isi
+ku,3,0,2,1,3,1.0,fk,14,4. sering (>=10x),kata isi
+latian,3,0,3,0,3,1.0,latihan,0,1. OOV (0x di train),kata isi
+mandeg,3,0,3,0,3,1.0,udanan,0,1. OOV (0x di train),kata isi
+nyiyapake,3,0,2,1,3,1.0,nyipakke,0,1. OOV (0x di train),kata isi
+ro,3,0,2,1,3,1.0,karo,2,2. jarang (1-2x),kata isi
+shalat,3,0,3,0,3,1.0,soal,0,1. OOV (0x di train),kata isi
+suwon,3,0,1,2,3,1.0,sunsun,0,1. OOV (0x di train),kata isi
+violin,3,0,2,1,3,1.0,vialan,0,1. OOV (0x di train),kata isi
+voli,3,0,3,0,3,1.0,foli,0,1. OOV (0x di train),kata isi
+wes,3,0,3,0,3,1.0,wis,4,3. sedang (3-9x),kata isi
+yoan,3,0,3,0,3,1.0,ya,0,1. OOV (0x di train),kata isi
+paling,39,37,1,1,2,0.05128205128205128,ing,88,4. sering (>=10x),kata isi
+ora,38,36,2,0,2,0.05263157894736842,barang,99,4. sering (>=10x),kata isi
+soale,35,33,2,0,2,0.05714285714285714,soal,111,4. sering (>=10x),kata isi
+seneng,31,29,1,1,2,0.06451612903225806,senengi,104,4. sering (>=10x),kata isi
+mangan,21,19,1,1,2,0.09523809523809523,man,25,4. sering (>=10x),kata isi
+dina,17,15,2,0,2,0.11764705882352941,didunina,32,4. sering (>=10x),kata isi
+itb,15,13,2,0,2,0.13333333333333333,d,35,4. sering (>=10x),kata isi
+kancaku,15,13,1,1,2,0.13333333333333333,kanca,31,4. sering (>=10x),kata isi
+utawa,15,13,1,1,2,0.13333333333333333,kutewa,46,4. sering (>=10x),kata isi
+ben,14,12,2,0,2,0.14285714285714285,saben,18,4. sering (>=10x),kata isi
+tau,11,9,2,0,2,0.18181818181818182,tak,14,4. sering (>=10x),kata isi
+bengi,10,8,2,0,2,0.2,muni,6,3. sedang (3-9x),kata isi
+hal,10,8,1,1,2,0.2,nyepakake,12,4. sering (>=10x),kata isi
+pangonon,10,8,2,0,2,0.2,panganan,26,4. sering (>=10x),kata isi
+awan,9,7,2,0,2,0.2222222222222222,pasalan,9,3. sedang (3-9x),kata isi
+maneh,9,7,2,0,2,0.2222222222222222,anak,24,4. sering (>=10x),kata isi
+saka,9,7,2,0,2,0.2222222222222222,seko,61,4. sering (>=10x),kata isi
+kelas,8,6,2,0,2,0.25,kedwakelon,22,4. sering (>=10x),kata isi
+liya,8,6,2,0,2,0.25,ning,9,3. sedang (3-9x),kata isi
+ket,6,4,1,1,2,0.3333333333333333,kek,6,3. sedang (3-9x),kata isi
+meh,6,4,2,0,2,0.3333333333333333,neh,9,3. sedang (3-9x),kata isi
+areke,5,3,2,0,2,0.4,tiba,1,2. jarang (1-2x),kata isi
+game,5,3,1,1,2,0.4,mainekame,14,4. sering (>=10x),kata isi
+garing,5,3,2,0,2,0.4,kering,4,3. sedang (3-9x),kata isi
+lakoni,5,3,2,0,2,0.4,nglakoni,2,2. jarang (1-2x),kata isi
+persiapan,5,3,2,0,2,0.4,ngerasa,2,2. jarang (1-2x),kata isi
+teka,5,3,2,0,2,0.4,tuku,25,4. sering (>=10x),kata isi
+uga,5,3,1,1,2,0.4,banjiruga,17,4. sering (>=10x),kata isi
+wonge,5,3,1,1,2,0.4,e,4,3. sedang (3-9x),kata isi
+air,4,2,2,0,2,0.5,ae,0,1. OOV (0x di train),kata isi
+intine,4,2,2,0,2,0.5,indine,3,3. sedang (3-9x),kata isi
+kedokteran,4,2,2,0,2,0.5,kedoktaran,0,1. OOV (0x di train),kata isi
+mari,4,2,1,1,2,0.5,nari,3,3. sedang (3-9x),kata isi
+minggu,4,2,2,0,2,0.5,ku,5,3. sedang (3-9x),kata isi
+muga,4,2,1,1,2,0.5,gamaga,2,2. jarang (1-2x),kata isi
+perlu,4,2,2,0,2,0.5,pernu,0,1. OOV (0x di train),kata isi
+urang,4,2,2,0,2,0.5,ora,0,1. OOV (0x di train),kata isi
+werna,4,2,2,0,2,0.5,wernawe,3,3. sedang (3-9x),kata isi
+awakku,3,1,2,0,2,0.6666666666666666,awahku,4,3. sedang (3-9x),kata isi
+delok,3,1,1,1,2,0.6666666666666666,deleng,4,3. sedang (3-9x),kata isi
+dene,3,1,1,1,2,0.6666666666666666,deke,2,2. jarang (1-2x),kata isi
+dinaku,3,1,2,0,2,0.6666666666666666,dina,0,1. OOV (0x di train),kata isi
+esuk,3,1,2,0,2,0.6666666666666666,sesuk,15,4. sering (>=10x),kata isi
+keluargaku,3,1,2,0,2,0.6666666666666666,aku,8,3. sedang (3-9x),kata isi
+kerasa,3,1,1,1,2,0.6666666666666666,ngerasa,11,4. sering (>=10x),kata isi
+ketua,3,1,1,1,2,0.6666666666666666,ketuar,1,2. jarang (1-2x),kata isi
+lagu,3,1,1,1,2,0.6666666666666666,lagulagu,0,1. OOV (0x di train),kata isi
+lingkungane,3,1,2,0,2,0.6666666666666666,linkungane,0,1. OOV (0x di train),kata isi
+mung,3,1,2,0,2,0.6666666666666666,mban,8,3. sedang (3-9x),kata isi
+munggah,3,1,2,0,2,0.6666666666666666,bungah,2,2. jarang (1-2x),kata isi
+nduwe,3,1,2,0,2,0.6666666666666666,dhuwe,10,4. sering (>=10x),kata isi
+ngendi,3,1,2,0,2,0.6666666666666666,endi,8,3. sedang (3-9x),kata isi
+nyeluk,3,1,2,0,2,0.6666666666666666,fikikanyeluk,0,1. OOV (0x di train),kata isi
+rek,3,1,2,0,2,0.6666666666666666,konkbrek,2,2. jarang (1-2x),kata isi
+selain,3,1,2,0,2,0.6666666666666666,salain,0,1. OOV (0x di train),kata isi
+tampil,3,1,2,0,2,0.6666666666666666,tangpil,0,1. OOV (0x di train),kata isi
+abot,2,0,2,0,2,1.0,aku,5,3. sedang (3-9x),kata isi
+alhamdulillah,2,0,2,0,2,1.0,alamdilah,6,3. sedang (3-9x),kata isi
+amargo,2,0,2,0,2,1.0,sing,0,1. OOV (0x di train),kata isi
+ape,2,0,2,0,2,1.0,kape,0,1. OOV (0x di train),kata isi
+asri,2,0,2,0,2,1.0,aspri,0,1. OOV (0x di train),kata isi
+attitude,2,0,2,0,2,1.0,itu,0,1. OOV (0x di train),kata isi
+bass,2,0,2,0,2,1.0,pas,0,1. OOV (0x di train),kata isi
+beberes,2,0,1,1,2,1.0,peberas,0,1. OOV (0x di train),kata isi
+bersih,2,0,2,0,2,1.0,berasiha,0,1. OOV (0x di train),kata isi
+biasae,2,0,2,0,2,1.0,biasa,6,3. sedang (3-9x),kata isi
+coki,2,0,2,0,2,1.0,jogijoki,0,1. OOV (0x di train),kata isi
+crita,2,0,2,0,2,1.0,cerita,4,3. sedang (3-9x),kata isi
+cv,2,0,1,1,2,1.0,tv,0,1. OOV (0x di train),kata isi
+deg,2,0,1,1,2,1.0,ki,0,1. OOV (0x di train),kata isi
+degan,2,0,2,0,2,1.0,depan,0,1. OOV (0x di train),kata isi
+dheleng,2,0,1,1,2,1.0,landeleng,0,1. OOV (0x di train),kata isi
+dhewekkan,2,0,2,0,2,1.0,dhewean,0,1. OOV (0x di train),kata isi
+diajari,2,0,2,0,2,1.0,jajani,0,1. OOV (0x di train),kata isi
+dinggo,2,0,2,0,2,1.0,linga,1,2. jarang (1-2x),kata isi
+dipeksa,2,0,2,0,2,1.0,dibuka,1,2. jarang (1-2x),kata isi
+diyah,2,0,2,0,2,1.0,ngenane,0,1. OOV (0x di train),kata isi
+duline,2,0,2,0,2,1.0,duliane,0,1. OOV (0x di train),kata isi
+ehm,2,0,1,1,2,1.0,oh,1,2. jarang (1-2x),filler
+ekstrim,2,0,2,0,2,1.0,ekstrem,0,1. OOV (0x di train),kata isi
+enakk,2,0,2,0,2,1.0,enak,0,1. OOV (0x di train),kata isi
+eneh,2,0,2,0,2,1.0,maneh,1,2. jarang (1-2x),kata isi
+enekneh,2,0,2,0,2,1.0,nek,0,1. OOV (0x di train),kata isi
+erone,2,0,2,0,2,1.0,arane,0,1. OOV (0x di train),kata isi
+es,2,0,1,1,2,1.0,gprepops,0,1. OOV (0x di train),kata isi
+faaiq,2,0,1,1,2,1.0,fai,0,1. OOV (0x di train),kata isi
+gedhe,2,0,2,0,2,1.0,fiolingedhe,14,4. sering (>=10x),kata isi
+geprek,2,0,2,0,2,1.0,sih,0,1. OOV (0x di train),kata isi
+hurung,2,0,2,0,2,1.0,durung,3,3. sedang (3-9x),kata isi
+isuk,2,0,2,0,2,1.0,isu,6,3. sedang (3-9x),kata isi
+izzat,2,0,1,1,2,1.0,isa,0,1. OOV (0x di train),kata isi
+jadine,2,0,2,0,2,1.0,dadine,1,2. jarang (1-2x),kata isi
+kahanane,2,0,2,0,2,1.0,kahane,0,1. OOV (0x di train),kata isi
+kate,2,0,1,1,2,1.0,pati,2,2. jarang (1-2x),kata isi
+kenalne,2,0,1,1,2,1.0,ne,0,1. OOV (0x di train),kata isi
+kepengin,2,0,1,1,2,1.0,kepingin,2,2. jarang (1-2x),kata isi
+kodanan,2,0,1,1,2,1.0,udanan,0,1. OOV (0x di train),kata isi
+mesone,2,0,2,0,2,1.0,sune,0,1. OOV (0x di train),kata isi
+mi,2,0,2,0,2,1.0,dene,0,1. OOV (0x di train),kata isi
+neka,2,0,2,0,2,1.0,ko,0,1. OOV (0x di train),kata isi
+neng,2,0,2,0,2,1.0,ning,20,4. sering (>=10x),kata isi
+ngbisar,2,0,2,0,2,1.0,ngisar,0,1. OOV (0x di train),kata isi
+ngerekomendasina,2,0,2,0,2,1.0,no,0,1. OOV (0x di train),kata isi
+ngganggu,2,0,2,0,2,1.0,nganggo,1,2. jarang (1-2x),kata isi
+nglindhungi,2,0,2,0,2,1.0,nglindungi,0,1. OOV (0x di train),kata isi
+ngrasa,2,0,1,1,2,1.0,ngerasa,0,1. OOV (0x di train),kata isi
+nko,2,0,1,1,2,1.0,engkok,1,2. jarang (1-2x),kata isi
+normal,2,0,1,1,2,1.0,normalnormal,0,1. OOV (0x di train),kata isi
+pathi,2,0,2,0,2,1.0,pati,0,1. OOV (0x di train),kata isi
+pilih,2,0,1,1,2,1.0,milih,2,2. jarang (1-2x),kata isi
+pura,2,0,1,1,2,1.0,konpurapura,0,1. OOV (0x di train),kata isi
+regu,2,0,1,1,2,1.0,ku,0,1. OOV (0x di train),kata isi
+rejeki,2,0,2,0,2,1.0,luwih,1,2. jarang (1-2x),kata isi
+reno,2,0,1,1,2,1.0,rnerna,0,1. OOV (0x di train),kata isi
+ribet,2,0,1,1,2,1.0,tibettibet,1,2. jarang (1-2x),kata isi
+roro,2,0,2,0,2,1.0,rada,0,1. OOV (0x di train),kata isi
+sakwise,2,0,2,0,2,1.0,sawise,7,3. sedang (3-9x),kata isi
+sampean,2,0,2,0,2,1.0,ngkulahani,5,3. sedang (3-9x),kata isi
+saos,2,0,2,0,2,1.0,bombosouste,1,2. jarang (1-2x),kata isi
+sewuan,2,0,2,0,2,1.0,sik,0,1. OOV (0x di train),kata isi
+sia,2,0,1,1,2,1.0,sisa,2,2. jarang (1-2x),kata isi
+solae,2,0,0,2,2,1.0,,0,1. OOV (0x di train),kata isi
+speech,2,0,0,2,2,1.0,,0,1. OOV (0x di train),kata isi
+teori,2,0,2,0,2,1.0,teorit,0,1. OOV (0x di train),kata isi
+tiram,2,0,2,0,2,1.0,ram,0,1. OOV (0x di train),kata isi
+tunda,2,0,1,1,2,1.0,undauda,0,1. OOV (0x di train),kata isi
+ujung,2,0,1,1,2,1.0,uju,0,1. OOV (0x di train),kata isi
+ulik,2,0,2,0,2,1.0,mulih,0,1. OOV (0x di train),kata isi
+urunge,2,0,2,0,2,1.0,saurunge,0,1. OOV (0x di train),kata isi
+uwis,2,0,2,0,2,1.0,dondan,0,1. OOV (0x di train),kata isi
+vitamin,2,0,2,0,2,1.0,konsumsifitami,0,1. OOV (0x di train),kata isi
+was,2,0,0,2,2,1.0,,0,1. OOV (0x di train),kata isi
+wedok,2,0,2,0,2,1.0,metu,4,3. sedang (3-9x),kata isi
+wektune,2,0,2,0,2,1.0,ya,4,3. sedang (3-9x),kata isi
+wi,2,0,1,1,2,1.0,baju,2,2. jarang (1-2x),kata isi
+kanca,22,21,0,1,1,0.045454545454545456,,77,4. sering (>=10x),kata isi
+luwih,22,21,1,0,1,0.045454545454545456,lah,86,4. sering (>=10x),kata isi
+saiki,22,21,1,0,1,0.045454545454545456,arep,77,4. sering (>=10x),kata isi
+rasane,21,20,1,0,1,0.047619047619047616,rasa,14,4. sering (>=10x),kata isi
+lumayan,18,17,1,0,1,0.05555555555555555,pamain,23,4. sering (>=10x),kata isi
+amarga,16,15,1,0,1,0.0625,merga,29,4. sering (>=10x),kata isi
+kudu,16,15,1,0,1,0.0625,durung,35,4. sering (>=10x),kata isi
+akhir,13,12,1,0,1,0.07692307692307693,ati,41,4. sering (>=10x),kata isi
+kanggo,13,12,1,0,1,0.07692307692307693,karo,44,4. sering (>=10x),kata isi
+saben,11,10,0,1,1,0.09090909090909091,,30,4. sering (>=10x),kata isi
+awale,10,9,0,1,1,0.1,,5,3. sedang (3-9x),kata isi
+bareng,9,8,1,0,1,0.1111111111111111,yawaban,36,4. sering (>=10x),kata isi
+bener,9,8,1,0,1,0.1111111111111111,wi,4,3. sedang (3-9x),kata isi
+cukup,9,8,1,0,1,0.1111111111111111,jukup,12,4. sering (>=10x),kata isi
+masakan,9,8,1,0,1,0.1111111111111111,dolan,13,4. sering (>=10x),kata isi
+misal,9,8,0,1,1,0.1111111111111111,,5,3. sedang (3-9x),kata isi
+yaiku,9,8,1,0,1,0.1111111111111111,iku,20,4. sering (>=10x),kata isi
+ambek,8,7,1,0,1,0.125,mbek,27,4. sering (>=10x),kata isi
+kan,8,7,0,1,1,0.125,,41,4. sering (>=10x),kata isi
+ngerti,8,7,1,0,1,0.125,ngetilip,24,4. sering (>=10x),kata isi
+biasa,7,6,1,0,1,0.14285714285714285,kuwi,5,3. sedang (3-9x),kata isi
+informatika,7,6,1,0,1,0.14285714285714285,informati,18,4. sering (>=10x),kata isi
+masak,7,6,1,0,1,0.14285714285714285,sak,18,4. sering (>=10x),kata isi
+milih,7,6,1,0,1,0.14285714285714285,lapomilih,19,4. sering (>=10x),kata isi
+budaya,6,5,1,0,1,0.16666666666666666,sudaya,11,4. sering (>=10x),kata isi
+gara,6,5,1,0,1,0.16666666666666666,gar,15,4. sering (>=10x),kata isi
+kono,5,4,1,0,1,0.2,kona,15,4. sering (>=10x),kata isi
+liyane,5,4,1,0,1,0.2,haliyane,21,4. sering (>=10x),kata isi
+mlebu,5,4,1,0,1,0.2,b,16,4. sering (>=10x),kata isi
+tetep,5,4,0,1,1,0.2,,16,4. sering (>=10x),kata isi
+awak,4,3,1,0,1,0.25,beberapa,9,3. sedang (3-9x),kata isi
+banjir,4,3,0,1,1,0.25,,4,3. sedang (3-9x),kata isi
+cah,4,3,1,0,1,0.25,edok,6,3. sedang (3-9x),kata isi
+jarang,4,3,1,0,1,0.25,pirang,7,3. sedang (3-9x),kata isi
+jawa,4,3,1,0,1,0.25,awa,17,4. sering (>=10x),kata isi
+kampus,4,3,1,0,1,0.25,tas,14,4. sering (>=10x),kata isi
+kos,4,3,0,1,1,0.25,,3,3. sedang (3-9x),kata isi
+kuning,4,3,1,0,1,0.25,aku,1,2. jarang (1-2x),kata isi
+lalapan,4,3,1,0,1,0.25,nglalapan,0,1. OOV (0x di train),kata isi
+laptop,4,3,0,1,1,0.25,,1,2. jarang (1-2x),kata isi
+maca,4,3,0,1,1,0.25,,5,3. sedang (3-9x),kata isi
+mikir,4,3,1,0,1,0.25,pikir,5,3. sedang (3-9x),kata isi
+mitos,4,3,1,0,1,0.25,mitor,7,3. sedang (3-9x),kata isi
+nggawe,4,3,1,0,1,0.25,gawe,21,4. sering (>=10x),kata isi
+nggolek,4,3,1,0,1,0.25,balik,6,3. sedang (3-9x),kata isi
+pengalaman,4,3,1,0,1,0.25,pengmn,7,3. sedang (3-9x),kata isi
+sakliyane,4,3,1,0,1,0.25,liyane,4,3. sedang (3-9x),kata isi
+adoh,3,2,1,0,1,0.3333333333333333,ada,14,4. sering (>=10x),kata isi
+angin,3,2,1,0,1,0.3333333333333333,ae,0,1. OOV (0x di train),kata isi
+banjur,3,2,1,0,1,0.3333333333333333,blanjur,1,2. jarang (1-2x),kata isi
+buku,3,2,0,1,1,0.3333333333333333,,2,2. jarang (1-2x),kata isi
+cangkem,3,2,1,0,1,0.3333333333333333,cangkam,0,1. OOV (0x di train),kata isi
+cocok,3,2,1,0,1,0.3333333333333333,sepura,3,3. sedang (3-9x),kata isi
+dalan,3,2,1,0,1,0.3333333333333333,pinggidalan,5,3. sedang (3-9x),kata isi
+dhuwur,3,2,1,0,1,0.3333333333333333,dulur,4,3. sedang (3-9x),kata isi
+favoritku,3,2,1,0,1,0.3333333333333333,favorit,9,3. sedang (3-9x),kata isi
+guru,3,2,1,0,1,0.3333333333333333,uru,3,3. sedang (3-9x),kata isi
+hobi,3,2,1,0,1,0.3333333333333333,yo,12,4. sering (>=10x),kata isi
+jajanan,3,2,1,0,1,0.3333333333333333,jadi,10,4. sering (>=10x),kata isi
+jebul,3,2,1,0,1,0.3333333333333333,jebule,0,1. OOV (0x di train),kata isi
+kaget,3,2,1,0,1,0.3333333333333333,k,6,3. sedang (3-9x),kata isi
+kediri,3,2,1,0,1,0.3333333333333333,kediini,1,2. jarang (1-2x),kata isi
+krasa,3,2,1,0,1,0.3333333333333333,kerasa,2,2. jarang (1-2x),kata isi
+kutha,3,2,1,0,1,0.3333333333333333,kota,9,3. sedang (3-9x),kata isi
+lejen,3,2,0,1,1,0.3333333333333333,,0,1. OOV (0x di train),kata isi
+lelungan,3,2,1,0,1,0.3333333333333333,lungan,1,2. jarang (1-2x),kata isi
+libur,3,2,0,1,1,0.3333333333333333,,6,3. sedang (3-9x),kata isi
+masa,3,2,0,1,1,0.3333333333333333,,9,3. sedang (3-9x),kata isi
+melu,3,2,1,0,1,0.3333333333333333,lu,12,4. sering (>=10x),kata isi
+merga,3,2,1,0,1,0.3333333333333333,aku,20,4. sering (>=10x),kata isi
+metu,3,2,1,0,1,0.3333333333333333,kepingin,7,3. sedang (3-9x),kata isi
+momen,3,2,1,0,1,0.3333333333333333,momon,4,3. sedang (3-9x),kata isi
+nemu,3,2,1,0,1,0.3333333333333333,enem,3,3. sedang (3-9x),kata isi
+ngomonge,3,2,1,0,1,0.3333333333333333,nguwih,1,2. jarang (1-2x),kata isi
+pola,3,2,0,1,1,0.3333333333333333,,2,2. jarang (1-2x),kata isi
+resik,3,2,1,0,1,0.3333333333333333,resi,0,1. OOV (0x di train),kata isi
+sarapan,3,2,1,0,1,0.3333333333333333,serapan,4,3. sedang (3-9x),kata isi
+sisan,3,2,1,0,1,0.3333333333333333,sisa,3,3. sedang (3-9x),kata isi
+tengah,3,2,1,0,1,0.3333333333333333,ma,5,3. sedang (3-9x),kata isi
+wisata,3,2,1,0,1,0.3333333333333333,wis,7,3. sedang (3-9x),kata isi
+adus,2,1,0,1,1,0.5,,3,3. sedang (3-9x),kata isi
+apsari,2,1,1,0,1,0.5,ngapsari,0,1. OOV (0x di train),kata isi
+asem,2,1,1,0,1,0.5,garamarsm,0,1. OOV (0x di train),kata isi
+bab,2,1,1,0,1,0.5,ga,10,4. sering (>=10x),kata isi
+bajue,2,1,0,1,1,0.5,,0,1. OOV (0x di train),kata isi
+beban,2,1,1,0,1,0.5,tuban,1,2. jarang (1-2x),kata isi
+berbi,2,1,1,0,1,0.5,bar,0,1. OOV (0x di train),kata isi
+budhal,2,1,1,0,1,0.5,budal,5,3. sedang (3-9x),kata isi
+buka,2,1,1,0,1,0.5,muga,1,2. jarang (1-2x),kata isi
+ceritakna,2,1,1,0,1,0.5,ciktakno,0,1. OOV (0x di train),kata isi
+cita,2,1,1,0,1,0.5,kutha,8,3. sedang (3-9x),kata isi
+dadine,2,1,1,0,1,0.5,cocodine,17,4. sering (>=10x),kata isi
+di,2,1,0,1,1,0.5,,6,3. sedang (3-9x),kata isi
+dokter,2,1,1,0,1,0.5,ya,3,3. sedang (3-9x),kata isi
+dolane,2,1,1,0,1,0.5,nutut,6,3. sedang (3-9x),kata isi
+entah,2,1,1,0,1,0.5,dah,0,1. OOV (0x di train),kata isi
+garang,2,1,0,1,1,0.5,,0,1. OOV (0x di train),kata isi
+garap,2,1,0,1,1,0.5,,1,2. jarang (1-2x),kata isi
+golek,2,1,1,0,1,0.5,metunggal,6,3. sedang (3-9x),kata isi
+gombel,2,1,1,0,1,0.5,bal,1,2. jarang (1-2x),kata isi
+gumantung,2,1,1,0,1,0.5,sing,1,2. jarang (1-2x),kata isi
+gurih,2,1,0,1,1,0.5,,2,2. jarang (1-2x),kata isi
+halo,2,1,1,0,1,0.5,tau,4,3. sedang (3-9x),kata isi
+ijo,2,1,1,0,1,0.5,ning,0,1. OOV (0x di train),kata isi
+intuk,2,1,1,0,1,0.5,sintuk,0,1. OOV (0x di train),kata isi
+istilah,2,1,1,0,1,0.5,surabaya,0,1. OOV (0x di train),kata isi
+its,2,1,0,1,1,0.5,,0,1. OOV (0x di train),kata isi
+kancane,2,1,1,0,1,0.5,kanca,2,2. jarang (1-2x),kata isi
+kantin,2,1,1,0,1,0.5,kantian,0,1. OOV (0x di train),kata isi
+kecut,2,1,1,0,1,0.5,kencut,0,1. OOV (0x di train),kata isi
+kok,2,1,0,1,1,0.5,,6,3. sedang (3-9x),kata isi
+konsumsi,2,1,1,0,1,0.5,polamangan,0,1. OOV (0x di train),kata isi
+kota,2,1,0,1,1,0.5,,5,3. sedang (3-9x),kata isi
+lega,2,1,1,0,1,0.5,uga,1,2. jarang (1-2x),kata isi
+limang,2,1,1,0,1,0.5,emang,1,2. jarang (1-2x),kata isi
+loro,2,1,1,0,1,0.5,larang,5,3. sedang (3-9x),kata isi
+madiun,2,1,1,0,1,0.5,adiun,0,1. OOV (0x di train),kata isi
+mblayu,2,1,1,0,1,0.5,tolblayu,1,2. jarang (1-2x),kata isi
+menang,2,1,1,0,1,0.5,nang,3,3. sedang (3-9x),kata isi
+mumbul,2,1,1,0,1,0.5,ngumbul,0,1. OOV (0x di train),kata isi
+nanging,2,1,1,0,1,0.5,nanginek,35,4. sering (>=10x),kata isi
+nggawa,2,1,1,0,1,0.5,nurusnggawa,4,3. sedang (3-9x),kata isi
+ngitung,2,1,1,0,1,0.5,itung,5,3. sedang (3-9x),kata isi
+ngoding,2,1,1,0,1,0.5,ning,9,3. sedang (3-9x),kata isi
+nyebabake,2,1,0,1,1,0.5,,0,1. OOV (0x di train),kata isi
+ogak,2,1,1,0,1,0.5,uga,1,2. jarang (1-2x),kata isi
+oke,2,1,0,1,1,0.5,,7,3. sedang (3-9x),kata isi
+osjure,2,1,1,0,1,0.5,sore,0,1. OOV (0x di train),kata isi
+panganan,2,1,1,0,1,0.5,pangone,8,3. sedang (3-9x),kata isi
+pedhes,2,1,1,0,1,0.5,pedhas,5,3. sedang (3-9x),kata isi
+pinggir,2,1,1,0,1,0.5,marang,2,2. jarang (1-2x),kata isi
+pingin,2,1,1,0,1,0.5,ngin,10,4. sering (>=10x),kata isi
+pitik,2,1,1,0,1,0.5,itik,3,3. sedang (3-9x),kata isi
+rutinitas,2,1,1,0,1,0.5,ra,2,2. jarang (1-2x),kata isi
+ruwek,2,1,0,1,1,0.5,,0,1. OOV (0x di train),kata isi
+seger,2,1,1,0,1,0.5,sega,0,1. OOV (0x di train),kata isi
+sekolahku,2,1,1,0,1,0.5,kui,3,3. sedang (3-9x),kata isi
+senenge,2,1,1,0,1,0.5,sebeneri,2,2. jarang (1-2x),kata isi
+sik,2,1,1,0,1,0.5,si,20,4. sering (>=10x),kata isi
+simpel,2,1,0,1,1,0.5,,0,1. OOV (0x di train),kata isi
+susu,2,1,1,0,1,0.5,elsusu,0,1. OOV (0x di train),kata isi
+tangan,2,1,1,0,1,0.5,tepotangan,0,1. OOV (0x di train),kata isi
+timbang,2,1,0,1,1,0.5,,4,3. sedang (3-9x),kata isi
+timbangane,2,1,1,0,1,0.5,pimbangane,6,3. sedang (3-9x),kata isi
+ujunge,2,1,1,0,1,0.5,ujungujunge,0,1. OOV (0x di train),kata isi
+umurku,2,1,1,0,1,0.5,iki,2,2. jarang (1-2x),kata isi
+utama,2,1,1,0,1,0.5,temu,4,3. sedang (3-9x),kata isi
+wajib,2,1,1,0,1,0.5,wacib,2,2. jarang (1-2x),kata isi
+warnane,2,1,1,0,1,0.5,warna,1,2. jarang (1-2x),kata isi
+warung,2,1,0,1,1,0.5,,2,2. jarang (1-2x),kata isi
+wedi,2,1,1,0,1,0.5,di,1,2. jarang (1-2x),kata isi
+weteng,2,1,1,0,1,0.5,woteng,0,1. OOV (0x di train),kata isi
+wewe,2,1,1,0,1,0.5,gawe,1,2. jarang (1-2x),kata isi
+action,1,0,1,0,1,1.0,eksion,0,1. OOV (0x di train),kata isi
+adekku,1,0,1,0,1,1.0,adikku,0,1. OOV (0x di train),kata isi
+aduh,1,0,1,0,1,1.0,waswas,0,1. OOV (0x di train),kata isi
+adut,1,0,1,0,1,1.0,sering,0,1. OOV (0x di train),kata isi
+ai,1,0,1,0,1,1.0,ae,0,1. OOV (0x di train),kata isi
+alami,1,0,1,0,1,1.0,alam,0,1. OOV (0x di train),kata isi
+alangan,1,0,1,0,1,1.0,ngalangan,0,1. OOV (0x di train),kata isi
+alarm,1,0,1,0,1,1.0,setalaram,1,2. jarang (1-2x),kata isi
+ambengan,1,0,1,0,1,1.0,ambengen,0,1. OOV (0x di train),kata isi
+anatomine,1,0,1,0,1,1.0,hatoumine,0,1. OOV (0x di train),kata isi
+antrara,1,0,1,0,1,1.0,antara,0,1. OOV (0x di train),kata isi
+apalan,1,0,1,0,1,1.0,afalan,1,2. jarang (1-2x),kata isi
+arepe,1,0,1,0,1,1.0,rolit,0,1. OOV (0x di train),kata isi
+asek,1,0,0,1,1,1.0,,0,1. OOV (0x di train),kata isi
+atine,1,0,1,0,1,1.0,pitik,0,1. OOV (0x di train),kata isi
+audio,1,0,1,0,1,1.0,audiyo,0,1. OOV (0x di train),kata isi
+ayem,1,0,1,0,1,1.0,ayam,1,2. jarang (1-2x),kata isi
+babarblas,1,0,1,0,1,1.0,alam,0,1. OOV (0x di train),kata isi
+bagina,1,0,1,0,1,1.0,no,0,1. OOV (0x di train),kata isi
+bahkan,1,0,1,0,1,1.0,kan,3,3. sedang (3-9x),kata isi
+bakulan,1,0,1,0,1,1.0,fakulan,0,1. OOV (0x di train),kata isi
+baleni,1,0,1,0,1,1.0,balan,0,1. OOV (0x di train),kata isi
+baline,1,0,1,0,1,1.0,balikne,0,1. OOV (0x di train),kata isi
+bank,1,0,1,0,1,1.0,bang,0,1. OOV (0x di train),kata isi
+bankan,1,0,1,0,1,1.0,bangen,0,1. OOV (0x di train),kata isi
+basa,1,0,1,0,1,1.0,bisa,3,3. sedang (3-9x),kata isi
+bayu,1,0,1,0,1,1.0,banyu,0,1. OOV (0x di train),kata isi
+bebarengan,1,0,1,0,1,1.0,perbarengan,1,2. jarang (1-2x),kata isi
+belimbing,1,0,1,0,1,1.0,blembing,0,1. OOV (0x di train),kata isi
+bengine,1,0,1,0,1,1.0,ne,4,3. sedang (3-9x),kata isi
+bentuk,1,0,0,1,1,1.0,,1,2. jarang (1-2x),kata isi
+berbian,1,0,1,0,1,1.0,bibir,0,1. OOV (0x di train),kata isi
+biaya,1,0,0,1,1,1.0,,0,1. OOV (0x di train),kata isi
+biologine,1,0,1,0,1,1.0,kaya,0,1. OOV (0x di train),kata isi
+biru,1,0,1,0,1,1.0,ijabiru,0,1. OOV (0x di train),kata isi
+bledug,1,0,1,0,1,1.0,ploduk,0,1. OOV (0x di train),kata isi
+bocahe,1,0,1,0,1,1.0,lomba,0,1. OOV (0x di train),kata isi
+boneka,1,0,1,0,1,1.0,bien,0,1. OOV (0x di train),kata isi
+bonekaan,1,0,1,0,1,1.0,bangun,0,1. OOV (0x di train),kata isi
+brewok,1,0,1,0,1,1.0,rewok,0,1. OOV (0x di train),kata isi
+bumbu,1,0,1,0,1,1.0,gonting,0,1. OOV (0x di train),kata isi
+bunyi,1,0,1,0,1,1.0,bunyiter,0,1. OOV (0x di train),kata isi
+buri,1,0,1,0,1,1.0,purip,0,1. OOV (0x di train),kata isi
+ciki,1,0,1,0,1,1.0,gak,0,1. OOV (0x di train),kata isi
+cikian,1,0,1,0,1,1.0,gecikian,0,1. OOV (0x di train),kata isi
+cilikan,1,0,1,0,1,1.0,cilik,0,1. OOV (0x di train),kata isi
+dandan,1,0,0,1,1,1.0,,0,1. OOV (0x di train),kata isi
+dandani,1,0,1,0,1,1.0,dalan,0,1. OOV (0x di train),kata isi
+darah,1,0,1,0,1,1.0,daerah,0,1. OOV (0x di train),kata isi
+dehidrasi,1,0,1,0,1,1.0,sih,0,1. OOV (0x di train),kata isi
+desoku,1,0,1,0,1,1.0,desaku,0,1. OOV (0x di train),kata isi
+desone,1,0,1,0,1,1.0,disane,0,1. OOV (0x di train),kata isi
+dewe,1,0,1,0,1,1.0,dhewe,29,4. sering (>=10x),kata isi
+dewi,1,0,1,0,1,1.0,wi,0,1. OOV (0x di train),kata isi
+diaduk,1,0,1,0,1,1.0,kanemdiadok,0,1. OOV (0x di train),kata isi
+dibutuhake,1,0,1,0,1,1.0,dibutuhke,0,1. OOV (0x di train),kata isi
+dibuwang,1,0,1,0,1,1.0,dibuang,0,1. OOV (0x di train),kata isi
+dicampur,1,0,1,0,1,1.0,dikacampur,0,1. OOV (0x di train),kata isi
+dicapai,1,0,1,0,1,1.0,dicp,0,1. OOV (0x di train),kata isi
+diceritakne,1,0,1,0,1,1.0,diceritake,0,1. OOV (0x di train),kata isi
+didelek,1,0,1,0,1,1.0,didelak,0,1. OOV (0x di train),kata isi
+didiskritisasi,1,0,1,0,1,1.0,sasi,0,1. OOV (0x di train),kata isi
+dielingke,1,0,1,0,1,1.0,dilengake,0,1. OOV (0x di train),kata isi
+digatekake,1,0,1,0,1,1.0,digatekke,0,1. OOV (0x di train),kata isi
+digeprek,1,0,1,0,1,1.0,dikeprek,0,1. OOV (0x di train),kata isi
+digonta,1,0,1,0,1,1.0,bisa,0,1. OOV (0x di train),kata isi
+diiling,1,0,0,1,1,1.0,,0,1. OOV (0x di train),kata isi
+dikarepke,1,0,1,0,1,1.0,digarapke,0,1. OOV (0x di train),kata isi
+dikenal,1,0,1,0,1,1.0,delok,0,1. OOV (0x di train),kata isi
+dikukus,1,0,1,0,1,1.0,digokos,0,1. OOV (0x di train),kata isi
+dikunci,1,0,1,0,1,1.0,kunci,0,1. OOV (0x di train),kata isi
+dilalekke,1,0,1,0,1,1.0,dilaliake,0,1. OOV (0x di train),kata isi
+dilebakna,1,0,1,0,1,1.0,dilepokno,0,1. OOV (0x di train),kata isi
+dimainke,1,0,1,0,1,1.0,dimainake,0,1. OOV (0x di train),kata isi
+dinane,1,0,1,0,1,1.0,kerabinene,4,3. sedang (3-9x),kata isi
+diomongne,1,0,1,0,1,1.0,diomongni,0,1. OOV (0x di train),kata isi
+dipandu,1,0,1,0,1,1.0,dina,0,1. OOV (0x di train),kata isi
+dirembug,1,0,1,0,1,1.0,dinebeg,0,1. OOV (0x di train),kata isi
+direncanakke,1,0,1,0,1,1.0,direnitakake,0,1. OOV (0x di train),kata isi
+disajikake,1,0,1,0,1,1.0,disacike,0,1. OOV (0x di train),kata isi
+disiplin,1,0,1,0,1,1.0,disibin,1,2. jarang (1-2x),kata isi
+disiyapake,1,0,1,0,1,1.0,disiapake,0,1. OOV (0x di train),kata isi
+ditakoni,1,0,1,0,1,1.0,didakaun,3,3. sedang (3-9x),kata isi
+dituju,1,0,1,0,1,1.0,didujuki,0,1. OOV (0x di train),kata isi
+doalanane,1,0,1,0,1,1.0,jah,0,1. OOV (0x di train),kata isi
+dowo,1,0,1,0,1,1.0,dawa,0,1. OOV (0x di train),kata isi
+dragon,1,0,1,0,1,1.0,nbregen,0,1. OOV (0x di train),kata isi
+duetail,1,0,1,0,1,1.0,duite,0,1. OOV (0x di train),kata isi
+dungeon,1,0,0,1,1,1.0,,0,1. OOV (0x di train),kata isi
+ekspektasiku,1,0,1,0,1,1.0,harapan,0,1. OOV (0x di train),kata isi
+emas,1,0,1,0,1,1.0,ngonah,0,1. OOV (0x di train),kata isi
+engko,1,0,1,0,1,1.0,ko,3,3. sedang (3-9x),kata isi
+ero,1,0,1,0,1,1.0,garo,0,1. OOV (0x di train),kata isi
+fiction,1,0,1,0,1,1.0,sinefiksion,0,1. OOV (0x di train),kata isi
+fisik,1,0,1,0,1,1.0,jebukufisi,1,2. jarang (1-2x),kata isi
+fleksibel,1,0,1,0,1,1.0,kadang,0,1. OOV (0x di train),kata isi
+flu,1,0,1,0,1,1.0,folu,0,1. OOV (0x di train),kata isi
+ga,1,0,0,1,1,1.0,,2,2. jarang (1-2x),kata isi
+ganti,1,0,1,0,1,1.0,dikondaganti,2,2. jarang (1-2x),kata isi
+gaul,1,0,1,0,1,1.0,daul,0,1. OOV (0x di train),kata isi
+gawean,1,0,1,0,1,1.0,semegwian,4,3. sedang (3-9x),kata isi
+gaweane,1,0,1,0,1,1.0,gawenane,0,1. OOV (0x di train),kata isi
+gersang,1,0,1,0,1,1.0,geresang,0,1. OOV (0x di train),kata isi
+godhog,1,0,1,0,1,1.0,godog,0,1. OOV (0x di train),kata isi
+google,1,0,1,0,1,1.0,digogule,1,2. jarang (1-2x),kata isi
+guduk,1,0,1,0,1,1.0,guduku,0,1. OOV (0x di train),kata isi
+guedhe,1,0,1,0,1,1.0,gode,0,1. OOV (0x di train),kata isi
+gununge,1,0,1,0,1,1.0,gunung,0,1. OOV (0x di train),kata isi
+gurihe,1,0,1,0,1,1.0,kurie,0,1. OOV (0x di train),kata isi
+guyonane,1,0,1,0,1,1.0,guyanane,0,1. OOV (0x di train),kata isi
+ha,1,0,1,0,1,1.0,nah,3,3. sedang (3-9x),kata isi
+halte,1,0,1,0,1,1.0,haltel,0,1. OOV (0x di train),kata isi
+hapalan,1,0,1,0,1,1.0,apalan,0,1. OOV (0x di train),kata isi
+harapanku,1,0,1,0,1,1.0,kui,0,1. OOV (0x di train),kata isi
+hawa,1,0,1,0,1,1.0,jawa,1,2. jarang (1-2x),kata isi
+hemat,1,0,1,0,1,1.0,emat,0,1. OOV (0x di train),kata isi
+hh,1,0,0,1,1,1.0,,0,1. OOV (0x di train),kata isi
+hiburan,1,0,1,0,1,1.0,liburan,2,2. jarang (1-2x),kata isi
+hmif,1,0,1,0,1,1.0,imif,1,2. jarang (1-2x),kata isi
+hmm,1,0,1,0,1,1.0,mm,1,2. jarang (1-2x),filler
+html,1,0,0,1,1,1.0,,0,1. OOV (0x di train),kata isi
+ide,1,0,1,0,1,1.0,nganti,1,2. jarang (1-2x),kata isi
+if,1,0,1,0,1,1.0,inif,2,2. jarang (1-2x),kata isi
+ijik,1,0,1,0,1,1.0,di,0,1. OOV (0x di train),kata isi
+ikonik,1,0,1,0,1,1.0,ki,0,1. OOV (0x di train),kata isi
+indonesiane,1,0,1,0,1,1.0,indonesiae,0,1. OOV (0x di train),kata isi
+ingin,1,0,1,0,1,1.0,dingin,0,1. OOV (0x di train),kata isi
+istilahe,1,0,1,0,1,1.0,isilah,0,1. OOV (0x di train),kata isi
+jadwal,1,0,1,0,1,1.0,kejadwal,3,3. sedang (3-9x),kata isi
+jadwale,1,0,1,0,1,1.0,jedwale,0,1. OOV (0x di train),kata isi
+jajal,1,0,1,0,1,1.0,njajal,8,3. sedang (3-9x),kata isi
+jame,1,0,1,0,1,1.0,jam,0,1. OOV (0x di train),kata isi
+jedhing,1,0,1,0,1,1.0,njedhing,0,1. OOV (0x di train),kata isi
+jengenku,1,0,0,1,1,1.0,,0,1. OOV (0x di train),kata isi
+jundy,1,0,1,0,1,1.0,jundi,0,1. OOV (0x di train),kata isi
+kae,1,0,0,1,1,1.0,,2,2. jarang (1-2x),kata isi
+kaet,1,0,1,0,1,1.0,ket,0,1. OOV (0x di train),kata isi
+kakakku,1,0,1,0,1,1.0,iku,0,1. OOV (0x di train),kata isi
+kalo,1,0,1,0,1,1.0,kala,0,1. OOV (0x di train),kata isi
+kanem,1,0,0,1,1,1.0,,0,1. OOV (0x di train),kata isi
+kangenna,1,0,1,0,1,1.0,kangen,0,1. OOV (0x di train),kata isi
+kapindho,1,0,1,0,1,1.0,kpido,1,2. jarang (1-2x),kata isi
+kasebut,1,0,1,0,1,1.0,tersebut,0,1. OOV (0x di train),kata isi
+katingku,1,0,1,0,1,1.0,hatingku,0,1. OOV (0x di train),kata isi
+kayake,1,0,1,0,1,1.0,kae,12,4. sering (>=10x),kata isi
+kebengen,1,0,1,0,1,1.0,kebengin,0,1. OOV (0x di train),kata isi
+kebiasanku,1,0,1,0,1,1.0,kebiasan,0,1. OOV (0x di train),kata isi
+kecilku,1,0,1,0,1,1.0,emmasa,4,3. sedang (3-9x),kata isi
+keiket,1,0,1,0,1,1.0,ki,0,1. OOV (0x di train),kata isi
+kejadian,1,0,1,0,1,1.0,kedadian,6,3. sedang (3-9x),kata isi
+kejebak,1,0,1,0,1,1.0,kecebak,0,1. OOV (0x di train),kata isi
+kemajuanne,1,0,1,0,1,1.0,kemajuane,0,1. OOV (0x di train),kata isi
+kenali,1,0,1,0,1,1.0,kali,0,1. OOV (0x di train),kata isi
+kenang,1,0,1,0,1,1.0,genang,0,1. OOV (0x di train),kata isi
+keos,1,0,1,0,1,1.0,keros,0,1. OOV (0x di train),kata isi
+kepemimpinanku,1,0,1,0,1,1.0,ku,0,1. OOV (0x di train),kata isi
+kepiye,1,0,1,0,1,1.0,aduhkpiye,0,1. OOV (0x di train),kata isi
+kerepane,1,0,1,0,1,1.0,karepane,0,1. OOV (0x di train),kata isi
+kerjoane,1,0,1,0,1,1.0,kerjane,0,1. OOV (0x di train),kata isi
+kerjoe,1,0,1,0,1,1.0,kerjane,0,1. OOV (0x di train),kata isi
+kerongkongan,1,0,1,0,1,1.0,krongkongan,0,1. OOV (0x di train),kata isi
+kerungu,1,0,1,0,1,1.0,krungu,0,1. OOV (0x di train),kata isi
+kesele,1,0,1,0,1,1.0,kesel,0,1. OOV (0x di train),kata isi
+keseringen,1,0,1,0,1,1.0,keseringin,0,1. OOV (0x di train),kata isi
+kesibukanku,1,0,1,0,1,1.0,sepu,0,1. OOV (0x di train),kata isi
+keyboard,1,0,1,0,1,1.0,kibat,0,1. OOV (0x di train),kata isi
+kita,1,0,1,0,1,1.0,tiba,4,3. sedang (3-9x),kata isi
+ko,1,0,0,1,1,1.0,,10,4. sering (>=10x),kata isi
+komplit,1,0,1,0,1,1.0,pak,0,1. OOV (0x di train),kata isi
+koncoan,1,0,1,0,1,1.0,kanca,0,1. OOV (0x di train),kata isi
+kresek,1,0,1,0,1,1.0,kesek,0,1. OOV (0x di train),kata isi
+krim,1,0,1,0,1,1.0,sgrame,0,1. OOV (0x di train),kata isi
+krupuk,1,0,1,0,1,1.0,kropok,0,1. OOV (0x di train),kata isi
+kuei,1,0,1,0,1,1.0,kui,0,1. OOV (0x di train),kata isi
+kulit,1,0,1,0,1,1.0,nyibabake,1,2. jarang (1-2x),kata isi
+kulite,1,0,1,0,1,1.0,kulit,0,1. OOV (0x di train),kata isi
+kumpule,1,0,1,0,1,1.0,kumpel,0,1. OOV (0x di train),kata isi
+kunjung,1,0,1,0,1,1.0,kuncu,0,1. OOV (0x di train),kata isi
+kutone,1,0,1,0,1,1.0,ta,0,1. OOV (0x di train),kata isi
+labtek,1,0,1,0,1,1.0,nglaptek,0,1. OOV (0x di train),kata isi
+lakune,1,0,1,0,1,1.0,lakoni,0,1. OOV (0x di train),kata isi
+lalikke,1,0,1,0,1,1.0,ki,0,1. OOV (0x di train),kata isi
+langkahne,1,0,1,0,1,1.0,langkane,0,1. OOV (0x di train),kata isi
+laptopku,1,0,1,0,1,1.0,tuku,0,1. OOV (0x di train),kata isi
+lara,1,0,1,0,1,1.0,loro,1,2. jarang (1-2x),kata isi
+lari,1,0,1,0,1,1.0,lan,2,2. jarang (1-2x),kata isi
+lawas,1,0,1,0,1,1.0,mawas,2,2. jarang (1-2x),kata isi
+lebokke,1,0,1,0,1,1.0,talbokke,0,1. OOV (0x di train),kata isi
+legenda,1,0,1,0,1,1.0,lekginda,0,1. OOV (0x di train),kata isi
+lemahe,1,0,1,0,1,1.0,lemae,0,1. OOV (0x di train),kata isi
+lengkape,1,0,1,0,1,1.0,langkp,0,1. OOV (0x di train),kata isi
+lha,1,0,1,0,1,1.0,lah,1,2. jarang (1-2x),kata isi
+maeme,1,0,1,0,1,1.0,maem,0,1. OOV (0x di train),kata isi
+magang,1,0,0,1,1,1.0,,2,2. jarang (1-2x),kata isi
+maghrib,1,0,1,0,1,1.0,mahrib,3,3. sedang (3-9x),kata isi
+malaysia,1,0,0,1,1,1.0,,5,3. sedang (3-9x),kata isi
+manfaatke,1,0,1,0,1,1.0,manfatke,0,1. OOV (0x di train),kata isi
+mang,1,0,1,0,1,1.0,mangan,0,1. OOV (0x di train),kata isi
+mangane,1,0,1,0,1,1.0,umalane,3,3. sedang (3-9x),kata isi
+mangkate,1,0,1,0,1,1.0,mpangkatte,0,1. OOV (0x di train),kata isi
+mangsane,1,0,1,0,1,1.0,mongsone,0,1. OOV (0x di train),kata isi
+maregi,1,0,1,0,1,1.0,wargi,0,1. OOV (0x di train),kata isi
+mastekake,1,0,1,0,1,1.0,mesthike,0,1. OOV (0x di train),kata isi
+mawar,1,0,1,0,1,1.0,berkumawar,0,1. OOV (0x di train),kata isi
+mbe,1,0,1,0,1,1.0,ndek,4,3. sedang (3-9x),kata isi
+mboh,1,0,1,0,1,1.0,mbo,2,2. jarang (1-2x),kata isi
+meloki,1,0,1,0,1,1.0,eloki,0,1. OOV (0x di train),kata isi
+meneng,1,0,1,0,1,1.0,nenteni,0,1. OOV (0x di train),kata isi
+merah,1,0,1,0,1,1.0,bar,0,1. OOV (0x di train),kata isi
+merekomendasikake,1,0,1,0,1,1.0,mrekomendasike,0,1. OOV (0x di train),kata isi
+meresap,1,0,1,0,1,1.0,merasa,0,1. OOV (0x di train),kata isi
+meriang,1,0,1,0,1,1.0,pria,0,1. OOV (0x di train),kata isi
+meses,1,0,1,0,1,1.0,ngono,0,1. OOV (0x di train),kata isi
+meso,1,0,1,0,1,1.0,mesume,0,1. OOV (0x di train),kata isi
+methu,1,0,1,0,1,1.0,metu,0,1. OOV (0x di train),kata isi
+mili,1,0,1,0,1,1.0,milih,0,1. OOV (0x di train),kata isi
+minangka,1,0,0,1,1,1.0,,0,1. OOV (0x di train),kata isi
+muleh,1,0,1,0,1,1.0,mulih,4,3. sedang (3-9x),kata isi
+mulut,1,0,1,0,1,1.0,mulot,0,1. OOV (0x di train),kata isi
+musikke,1,0,1,0,1,1.0,saiki,0,1. OOV (0x di train),kata isi
+ndang,1,0,0,1,1,1.0,,0,1. OOV (0x di train),kata isi
+ndeleng,1,0,1,0,1,1.0,deleng,0,1. OOV (0x di train),kata isi
+ndudui,1,0,1,0,1,1.0,dudui,0,1. OOV (0x di train),kata isi
+ndulinna,1,0,1,0,1,1.0,dolan,0,1. OOV (0x di train),kata isi
+ndunga,1,0,1,0,1,1.0,tunga,0,1. OOV (0x di train),kata isi
+neh,1,0,0,1,1,1.0,,7,3. sedang (3-9x),kata isi
+nemen,1,0,1,0,1,1.0,neman,0,1. OOV (0x di train),kata isi
+nerusake,1,0,1,0,1,1.0,nurusake,0,1. OOV (0x di train),kata isi
+ngadut,1,0,0,1,1,1.0,,0,1. OOV (0x di train),kata isi
+ngafalne,1,0,1,0,1,1.0,ngafalane,0,1. OOV (0x di train),kata isi
+ngareppe,1,0,1,0,1,1.0,ngarep,0,1. OOV (0x di train),kata isi
+ngekekna,1,0,1,0,1,1.0,bagian,0,1. OOV (0x di train),kata isi
+ngerantau,1,0,1,0,1,1.0,ngeranta,0,1. OOV (0x di train),kata isi
+ngeresap,1,0,1,0,1,1.0,ngeresep,0,1. OOV (0x di train),kata isi
+ngetutke,1,0,1,0,1,1.0,game,0,1. OOV (0x di train),kata isi
+ngindhari,1,0,1,0,1,1.0,ngindari,0,1. OOV (0x di train),kata isi
+nglakoni,1,0,1,0,1,1.0,lakoni,5,3. sedang (3-9x),kata isi
+ngonokan,1,0,1,0,1,1.0,ngono,1,2. jarang (1-2x),kata isi
+ngoo,1,0,1,0,1,1.0,nggo,1,2. jarang (1-2x),kata isi
+ngoyak,1,0,1,0,1,1.0,nga,0,1. OOV (0x di train),kata isi
+ngrasakke,1,0,1,0,1,1.0,rasakke,0,1. OOV (0x di train),kata isi
+ngubungi,1,0,1,0,1,1.0,ngubung,0,1. OOV (0x di train),kata isi
+ngusahakake,1,0,1,0,1,1.0,ngusahake,0,1. OOV (0x di train),kata isi
+ngusahakke,1,0,1,0,1,1.0,ngusahake,0,1. OOV (0x di train),kata isi
+njahit,1,0,1,0,1,1.0,jadi,0,1. OOV (0x di train),kata isi
+njajalo,1,0,1,0,1,1.0,ok,0,1. OOV (0x di train),kata isi
+njajane,1,0,1,0,1,1.0,jajane,0,1. OOV (0x di train),kata isi
+njangan,1,0,1,0,1,1.0,jangan,0,1. OOV (0x di train),kata isi
+nonggo,1,0,1,0,1,1.0,tangga,0,1. OOV (0x di train),kata isi
+normalne,1,0,1,0,1,1.0,normale,0,1. OOV (0x di train),kata isi
+nugrahani,1,0,1,0,1,1.0,dibiasa,0,1. OOV (0x di train),kata isi
+nutup,1,0,1,0,1,1.0,nutep,0,1. OOV (0x di train),kata isi
+nyediakke,1,0,1,0,1,1.0,nyadiaake,0,1. OOV (0x di train),kata isi
+nyegerake,1,0,1,0,1,1.0,mienangka,0,1. OOV (0x di train),kata isi
+nyiapke,1,0,1,0,1,1.0,nyiapake,1,2. jarang (1-2x),kata isi
+nyilih,1,0,1,0,1,1.0,milih,0,1. OOV (0x di train),kata isi
+nyuantai,1,0,1,0,1,1.0,pingin,0,1. OOV (0x di train),kata isi
+o,1,0,1,0,1,1.0,oh,0,1. OOV (0x di train),kata isi
+omahe,1,0,1,0,1,1.0,iki,13,4. sering (>=10x),kata isi
+omahh,1,0,1,0,1,1.0,omah,0,1. OOV (0x di train),kata isi
+omongno,1,0,1,0,1,1.0,amana,0,1. OOV (0x di train),kata isi
+ono,1,0,1,0,1,1.0,ana,1,2. jarang (1-2x),kata isi
+oran,1,0,1,0,1,1.0,ra,0,1. OOV (0x di train),kata isi
+orang,1,0,1,0,1,1.0,ora,4,3. sedang (3-9x),kata isi
+orangan,1,0,1,0,1,1.0,ngorangen,0,1. OOV (0x di train),kata isi
+owah,1,0,1,0,1,1.0,lah,0,1. OOV (0x di train),kata isi
+oyak,1,0,1,0,1,1.0,kaya,1,2. jarang (1-2x),kata isi
+padhet,1,0,1,0,1,1.0,pak,2,2. jarang (1-2x),kata isi
+pakcoy,1,0,1,0,1,1.0,coi,0,1. OOV (0x di train),kata isi
+paket,1,0,0,1,1,1.0,,0,1. OOV (0x di train),kata isi
+panase,1,0,1,0,1,1.0,panas,0,1. OOV (0x di train),kata isi
+pancaroba,1,0,1,0,1,1.0,pancarabang,0,1. OOV (0x di train),kata isi
+panganggone,1,0,1,0,1,1.0,pangganoane,0,1. OOV (0x di train),kata isi
+panggung,1,0,1,0,1,1.0,tanggung,0,1. OOV (0x di train),kata isi
+parah,1,0,1,0,1,1.0,a,1,2. jarang (1-2x),kata isi
+pathokan,1,0,1,0,1,1.0,papan,0,1. OOV (0x di train),kata isi
+payung,1,0,1,0,1,1.0,tergantung,0,1. OOV (0x di train),kata isi
+pegawean,1,0,1,0,1,1.0,gawean,0,1. OOV (0x di train),kata isi
+pembagian,1,0,1,0,1,1.0,pebagian,0,1. OOV (0x di train),kata isi
+pencuci,1,0,1,0,1,1.0,pancuci,0,1. OOV (0x di train),kata isi
+pendaftaran,1,0,1,0,1,1.0,penasaran,0,1. OOV (0x di train),kata isi
+pengajian,1,0,1,0,1,1.0,pengajien,0,1. OOV (0x di train),kata isi
+pengen,1,0,1,0,1,1.0,pengin,9,3. sedang (3-9x),kata isi
+pengine,1,0,1,0,1,1.0,pengene,0,1. OOV (0x di train),kata isi
+penontone,1,0,1,0,1,1.0,tonone,0,1. OOV (0x di train),kata isi
+pertamaku,1,0,1,0,1,1.0,ku,0,1. OOV (0x di train),kata isi
+pisan,1,0,1,0,1,1.0,biasane,6,3. sedang (3-9x),kata isi
+pitu,1,0,1,0,1,1.0,kejampiitu,5,3. sedang (3-9x),kata isi
+pokokke,1,0,1,0,1,1.0,pokoke,2,2. jarang (1-2x),kata isi
+pop,1,0,1,0,1,1.0,seko,0,1. OOV (0x di train),kata isi
+potensial,1,0,1,0,1,1.0,potensia,0,1. OOV (0x di train),kata isi
+processing,1,0,1,0,1,1.0,spice,0,1. OOV (0x di train),kata isi
+puanas,1,0,1,0,1,1.0,panas,0,1. OOV (0x di train),kata isi
+radang,1,0,1,0,1,1.0,rada,0,1. OOV (0x di train),kata isi
+raiku,1,0,1,0,1,1.0,iku,0,1. OOV (0x di train),kata isi
+rampung,1,0,1,0,1,1.0,wong,6,3. sedang (3-9x),kata isi
+rangerti,1,0,1,0,1,1.0,ngerti,0,1. OOV (0x di train),kata isi
+rapi,1,0,1,0,1,1.0,ngepi,0,1. OOV (0x di train),kata isi
+raup,1,0,1,0,1,1.0,rawop,2,2. jarang (1-2x),kata isi
+rawan,1,0,1,0,1,1.0,rawandehida,0,1. OOV (0x di train),kata isi
+reaksi,1,0,1,0,1,1.0,pertama,0,1. OOV (0x di train),kata isi
+refreshing,1,0,1,0,1,1.0,presing,0,1. OOV (0x di train),kata isi
+regane,1,0,1,0,1,1.0,guniirgane,0,1. OOV (0x di train),kata isi
+repot,1,0,1,0,1,1.0,rapot,0,1. OOV (0x di train),kata isi
+resikone,1,0,1,0,1,1.0,onorisgone,0,1. OOV (0x di train),kata isi
+ringan,1,0,1,0,1,1.0,ning,0,1. OOV (0x di train),kata isi
+rodok,1,0,1,0,1,1.0,rada,1,2. jarang (1-2x),kata isi
+rolikur,1,0,1,0,1,1.0,keluar,0,1. OOV (0x di train),kata isi
+ronglikur,1,0,1,0,1,1.0,likur,0,1. OOV (0x di train),kata isi
+sadurunge,1,0,1,0,1,1.0,sadurungi,3,3. sedang (3-9x),kata isi
+sakarepku,1,0,1,0,1,1.0,sak,0,1. OOV (0x di train),kata isi
+sakbetis,1,0,1,0,1,1.0,petis,0,1. OOV (0x di train),kata isi
+sakjan,1,0,1,0,1,1.0,sihjane,0,1. OOV (0x di train),kata isi
+saksendok,1,0,1,0,1,1.0,sak,0,1. OOV (0x di train),kata isi
+sakunting,1,0,1,0,1,1.0,sak,0,1. OOV (0x di train),kata isi
+samping,1,0,1,0,1,1.0,sampeng,0,1. OOV (0x di train),kata isi
+sangka,1,0,1,0,1,1.0,ngono,0,1. OOV (0x di train),kata isi
+sawetara,1,0,1,0,1,1.0,nggarap,3,3. sedang (3-9x),kata isi
+scince,1,0,0,1,1,1.0,,0,1. OOV (0x di train),kata isi
+sebaya,1,0,1,0,1,1.0,sebaye,0,1. OOV (0x di train),kata isi
+sebegituo,1,0,1,0,1,1.0,begituwa,0,1. OOV (0x di train),kata isi
+sebetis,1,0,1,0,1,1.0,pete,0,1. OOV (0x di train),kata isi
+sebutno,1,0,1,0,1,1.0,usasebuna,0,1. OOV (0x di train),kata isi
+sei,1,0,1,0,1,1.0,sih,0,1. OOV (0x di train),kata isi
+sek,1,0,1,0,1,1.0,sing,3,3. sedang (3-9x),kata isi
+sekeluarga,1,0,1,0,1,1.0,sakolarga,0,1. OOV (0x di train),kata isi
+sekolahe,1,0,1,0,1,1.0,nggolahe,0,1. OOV (0x di train),kata isi
+selama,1,0,0,1,1,1.0,,3,3. sedang (3-9x),kata isi
+seng,1,0,1,0,1,1.0,sing,1,2. jarang (1-2x),kata isi
+sepantaran,1,0,0,1,1,1.0,,0,1. OOV (0x di train),kata isi
+sepedan,1,0,1,0,1,1.0,sebedan,0,1. OOV (0x di train),kata isi
+sepedha,1,0,1,0,1,1.0,sepeda,0,1. OOV (0x di train),kata isi
+sepisan,1,0,1,0,1,1.0,pisan,0,1. OOV (0x di train),kata isi
+serune,1,0,1,0,1,1.0,surune,0,1. OOV (0x di train),kata isi
+sesok,1,0,0,1,1,1.0,,0,1. OOV (0x di train),kata isi
+sesoke,1,0,1,0,1,1.0,sesuk,0,1. OOV (0x di train),kata isi
+set,1,0,0,1,1,1.0,,0,1. OOV (0x di train),kata isi
+sethithik,1,0,1,0,1,1.0,setitik,0,1. OOV (0x di train),kata isi
+share,1,0,1,0,1,1.0,sia,0,1. OOV (0x di train),kata isi
+shopee,1,0,1,0,1,1.0,sopiki,0,1. OOV (0x di train),kata isi
+sibuk,1,0,1,0,1,1.0,sepadha,12,4. sering (>=10x),kata isi
+singapura,1,0,1,0,1,1.0,singapur,0,1. OOV (0x di train),kata isi
+sregep,1,0,1,0,1,1.0,sering,0,1. OOV (0x di train),kata isi
+stick,1,0,1,0,1,1.0,estiak,0,1. OOV (0x di train),kata isi
+suasanadina,1,0,1,0,1,1.0,gina,0,1. OOV (0x di train),kata isi
+sunrise,1,0,1,0,1,1.0,santai,0,1. OOV (0x di train),kata isi
+suroboyone,1,0,1,0,1,1.0,nek,0,1. OOV (0x di train),kata isi
+syarate,1,0,1,0,1,1.0,arane,0,1. OOV (0x di train),kata isi
+tahune,1,0,1,0,1,1.0,sakbentahune,1,2. jarang (1-2x),kata isi
+tangane,1,0,1,0,1,1.0,tangone,0,1. OOV (0x di train),kata isi
+tanginedina,1,0,1,0,1,1.0,tangine,0,1. OOV (0x di train),kata isi
+tase,1,0,0,1,1,1.0,,0,1. OOV (0x di train),kata isi
+tasku,1,0,1,0,1,1.0,tas,0,1. OOV (0x di train),kata isi
+taun,1,0,1,0,1,1.0,maganton,4,3. sedang (3-9x),kata isi
+teknike,1,0,1,0,1,1.0,lan,0,1. OOV (0x di train),kata isi
+temuno,1,0,1,0,1,1.0,temukna,0,1. OOV (0x di train),kata isi
+tenggorokan,1,0,1,0,1,1.0,tenggorakan,0,1. OOV (0x di train),kata isi
+tepuk,1,0,0,1,1,1.0,,0,1. OOV (0x di train),kata isi
+terapik,1,0,1,0,1,1.0,apik,0,1. OOV (0x di train),kata isi
+terjune,1,0,1,0,1,1.0,karjunye,0,1. OOV (0x di train),kata isi
+terkait,1,0,1,0,1,1.0,intergait,2,2. jarang (1-2x),kata isi
+terkecil,1,0,1,0,1,1.0,kecil,0,1. OOV (0x di train),kata isi
+ternyata,1,0,1,0,1,1.0,bernyata,1,2. jarang (1-2x),kata isi
+tersendiri,1,0,1,0,1,1.0,senderi,0,1. OOV (0x di train),kata isi
+teruskan,1,0,1,0,1,1.0,kan,0,1. OOV (0x di train),kata isi
+teruske,1,0,1,0,1,1.0,terus,0,1. OOV (0x di train),kata isi
+tim,1,0,1,0,1,1.0,gimitin,3,3. sedang (3-9x),kata isi
+tinggalke,1,0,0,1,1,1.0,,0,1. OOV (0x di train),kata isi
+tuek,1,0,1,0,1,1.0,tuwa,0,1. OOV (0x di train),kata isi
+tumbuh,1,0,1,0,1,1.0,tumbu,0,1. OOV (0x di train),kata isi
+tumiba,1,0,1,0,1,1.0,iku,0,1. OOV (0x di train),kata isi
+turut,1,0,1,0,1,1.0,durung,0,1. OOV (0x di train),kata isi
+tutorial,1,0,1,0,1,1.0,adorial,0,1. OOV (0x di train),kata isi
+uapik,1,0,0,1,1,1.0,,1,2. jarang (1-2x),kata isi
+ukih,1,0,1,0,1,1.0,aku,0,1. OOV (0x di train),kata isi
+umob,1,0,1,0,1,1.0,omop,0,1. OOV (0x di train),kata isi
+usah,1,0,0,1,1,1.0,,0,1. OOV (0x di train),kata isi
+uts,1,0,1,0,1,1.0,tihsmal,3,3. sedang (3-9x),kata isi
+waelah,1,0,1,0,1,1.0,lah,0,1. OOV (0x di train),kata isi
+wah,1,0,1,0,1,1.0,oh,3,3. sedang (3-9x),kata isi
+wayah,1,0,1,0,1,1.0,wi,1,2. jarang (1-2x),kata isi
+wayahe,1,0,1,0,1,1.0,wayah,0,1. OOV (0x di train),kata isi
+weekend,1,0,0,1,1,1.0,,0,1. OOV (0x di train),kata isi
+weh,1,0,1,0,1,1.0,ndangwih,0,1. OOV (0x di train),kata isi
+wenak,1,0,1,0,1,1.0,enak,0,1. OOV (0x di train),kata isi
+wingi,1,0,1,0,1,1.0,malayslingi,9,3. sedang (3-9x),kata isi
+woh,1,0,0,1,1,1.0,,0,1. OOV (0x di train),kata isi
+wohan,1,0,1,0,1,1.0,wohwohan,0,1. OOV (0x di train),kata isi
+wulan,1,0,1,0,1,1.0,lan,4,3. sedang (3-9x),kata isi
+wuluh,1,0,1,0,1,1.0,woloh,0,1. OOV (0x di train),kata isi
+yendina,1,0,1,0,1,1.0,dina,0,1. OOV (0x di train),kata isi
+yo,1,0,1,0,1,1.0,ya,8,3. sedang (3-9x),kata isi
+zaman,1,0,1,0,1,1.0,biyen,2,2. jarang (1-2x),kata isi
+apik,21,21,0,0,0,0.0,,39,4. sering (>=10x),kata isi
+akeh,18,18,0,0,0,0.0,,78,4. sering (>=10x),kata isi
+cilik,17,17,0,0,0,0.0,,50,4. sering (>=10x),kata isi
+kuliah,16,16,0,0,0,0.0,,51,4. sering (>=10x),kata isi
+ajane,14,14,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+nonton,14,14,0,0,0,0.0,,10,4. sering (>=10x),kata isi
+udan,14,14,0,0,0,0.0,,27,4. sering (>=10x),kata isi
+yen,14,14,0,0,0,0.0,,21,4. sering (>=10x),kata isi
+enak,12,12,0,0,0,0.0,,20,4. sering (>=10x),kata isi
+lagi,12,12,0,0,0,0.0,,34,4. sering (>=10x),kata isi
+matematika,11,11,0,0,0,0.0,,13,4. sering (>=10x),kata isi
+menyang,10,10,0,0,0,0.0,,11,4. sering (>=10x),kata isi
+omah,10,10,0,0,0,0.0,,33,4. sering (>=10x),kata isi
+beda,9,9,0,0,0,0.0,,12,4. sering (>=10x),kata isi
+ngomong,9,9,0,0,0,0.0,,20,4. sering (>=10x),kata isi
+kira,8,8,0,0,0,0.0,,16,4. sering (>=10x),kata isi
+langsung,8,8,0,0,0,0.0,,11,4. sering (>=10x),kata isi
+macem,8,8,0,0,0,0.0,,19,4. sering (>=10x),kata isi
+murah,8,8,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+sering,8,8,0,0,0,0.0,,26,4. sering (>=10x),kata isi
+tugas,8,8,0,0,0,0.0,,44,4. sering (>=10x),kata isi
+banyu,7,7,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+kebiasaan,7,7,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+malah,7,7,0,0,0,0.0,,11,4. sering (>=10x),kata isi
+mlaku,7,7,0,0,0,0.0,,14,4. sering (>=10x),kata isi
+nganti,7,7,0,0,0,0.0,,28,4. sering (>=10x),kata isi
+anyar,6,6,0,0,0,0.0,,16,4. sering (>=10x),kata isi
+bakal,6,6,0,0,0,0.0,,13,4. sering (>=10x),kata isi
+bar,6,6,0,0,0,0.0,,27,4. sering (>=10x),kata isi
+goreng,6,6,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+jenenge,6,6,0,0,0,0.0,,25,4. sering (>=10x),kata isi
+mulai,6,6,0,0,0,0.0,,9,3. sedang (3-9x),kata isi
+omahku,6,6,0,0,0,0.0,,10,4. sering (>=10x),kata isi
+pirang,6,6,0,0,0,0.0,,6,3. sedang (3-9x),kata isi
+rasa,6,6,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+sehat,6,6,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+senengi,6,6,0,0,0,0.0,,6,3. sedang (3-9x),kata isi
+smp,6,6,0,0,0,0.0,,9,3. sedang (3-9x),kata isi
+teknik,6,6,0,0,0,0.0,,19,4. sering (>=10x),kata isi
+adem,5,5,0,0,0,0.0,,10,4. sering (>=10x),kata isi
+arep,5,5,0,0,0,0.0,,25,4. sering (>=10x),kata isi
+berkesan,5,5,0,0,0,0.0,,10,4. sering (>=10x),kata isi
+njajal,5,5,0,0,0,0.0,,8,3. sedang (3-9x),kata isi
+tenan,5,5,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+turu,5,5,0,0,0,0.0,,17,4. sering (>=10x),kata isi
+waktu,5,5,0,0,0,0.0,,30,4. sering (>=10x),kata isi
+ancen,4,4,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+angel,4,4,0,0,0,0.0,,14,4. sering (>=10x),kata isi
+daerah,4,4,0,0,0,0.0,,26,4. sering (>=10x),kata isi
+iling,4,4,0,0,0,0.0,,7,3. sedang (3-9x),kata isi
+jajan,4,4,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+jurusan,4,4,0,0,0,0.0,,26,4. sering (>=10x),kata isi
+kebanjiran,4,4,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+kurang,4,4,0,0,0,0.0,,6,3. sedang (3-9x),kata isi
+mara,4,4,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+nganggo,4,4,0,0,0,0.0,,18,4. sering (>=10x),kata isi
+nggarap,4,4,0,0,0,0.0,,22,4. sering (>=10x),kata isi
+rame,4,4,0,0,0,0.0,,17,4. sering (>=10x),kata isi
+salah,4,4,0,0,0,0.0,,23,4. sering (>=10x),kata isi
+sekolah,4,4,0,0,0,0.0,,14,4. sering (>=10x),kata isi
+semester,4,4,0,0,0,0.0,,25,4. sering (>=10x),kata isi
+tangi,4,4,0,0,0,0.0,,13,4. sering (>=10x),kata isi
+tunjungan,4,4,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+bahan,3,3,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+bal,3,3,0,0,0,0.0,,12,4. sering (>=10x),kata isi
+balan,3,3,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+bawang,3,3,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+coklat,3,3,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+cuacane,3,3,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+dadakan,3,3,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+daerahku,3,3,0,0,0,0.0,,23,4. sering (>=10x),kata isi
+dolan,3,3,0,0,0,0.0,,43,4. sering (>=10x),kata isi
+durung,3,3,0,0,0,0.0,,18,4. sering (>=10x),kata isi
+entuk,3,3,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+favorit,3,3,0,0,0,0.0,,5,3. sedang (3-9x),kata isi
+isih,3,3,0,0,0,0.0,,26,4. sering (>=10x),kata isi
+isine,3,3,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+jare,3,3,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+jarene,3,3,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+jelas,3,3,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+juga,3,3,0,0,0,0.0,,31,4. sering (>=10x),kata isi
+kegiatan,3,3,0,0,0,0.0,,9,3. sedang (3-9x),kata isi
+kena,3,3,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+kerja,3,3,0,0,0,0.0,,12,4. sering (>=10x),kata isi
+kesel,3,3,0,0,0,0.0,,9,3. sedang (3-9x),kata isi
+ketemu,3,3,0,0,0,0.0,,7,3. sedang (3-9x),kata isi
+khas,3,3,0,0,0,0.0,,6,3. sedang (3-9x),kata isi
+lima,3,3,0,0,0,0.0,,6,3. sedang (3-9x),kata isi
+lombane,3,3,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+luar,3,3,0,0,0,0.0,,7,3. sedang (3-9x),kata isi
+materine,3,3,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+matkul,3,3,0,0,0,0.0,,24,4. sering (>=10x),kata isi
+misale,3,3,0,0,0,0.0,,22,4. sering (>=10x),kata isi
+ngomongi,3,3,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+nyantai,3,3,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+nyoba,3,3,0,0,0,0.0,,11,4. sering (>=10x),kata isi
+olahraga,3,3,0,0,0,0.0,,7,3. sedang (3-9x),kata isi
+panas,3,3,0,0,0,0.0,,16,4. sering (>=10x),kata isi
+pancen,3,3,0,0,0,0.0,,10,4. sering (>=10x),kata isi
+panggonan,3,3,0,0,0,0.0,,11,4. sering (>=10x),kata isi
+piano,3,3,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+sambel,3,3,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+sayur,3,3,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+sesuatu,3,3,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+siap,3,3,0,0,0,0.0,,5,3. sedang (3-9x),kata isi
+sma,3,3,0,0,0,0.0,,9,3. sedang (3-9x),kata isi
+sore,3,3,0,0,0,0.0,,9,3. sedang (3-9x),kata isi
+tepat,3,3,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+terakhir,3,3,0,0,0,0.0,,7,3. sedang (3-9x),kata isi
+terlalu,3,3,0,0,0,0.0,,11,4. sering (>=10x),kata isi
+tuku,3,3,0,0,0,0.0,,12,4. sering (>=10x),kata isi
+tuwa,3,3,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+acara,2,2,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+alasane,2,2,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+asal,2,2,0,0,0,0.0,,8,3. sedang (3-9x),kata isi
+bagian,2,2,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+bakul,2,2,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+bandung,2,2,0,0,0,0.0,,33,4. sering (>=10x),kata isi
+barang,2,2,0,0,0,0.0,,17,4. sering (>=10x),kata isi
+bebas,2,2,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+carane,2,2,0,0,0,0.0,,7,3. sedang (3-9x),kata isi
+citaku,2,2,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+coba,2,2,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+cuaca,2,2,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+desa,2,2,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+digoreng,2,2,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+endi,2,2,0,0,0,0.0,,9,3. sedang (3-9x),kata isi
+entos,2,2,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+gunung,2,2,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+hawane,2,2,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+hp,2,2,0,0,0,0.0,,5,3. sedang (3-9x),kata isi
+ibukku,2,2,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+indonesia,2,2,0,0,0,0.0,,10,4. sering (>=10x),kata isi
+islam,2,2,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+kangeni,2,2,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+kayane,2,2,0,0,0,0.0,,5,3. sedang (3-9x),kata isi
+kejutan,2,2,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+keluarga,2,2,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+kenal,2,2,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+kenceng,2,2,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+kene,2,2,0,0,0,0.0,,16,4. sering (>=10x),kata isi
+keren,2,2,0,0,0,0.0,,7,3. sedang (3-9x),kata isi
+kerjaan,2,2,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+kesusu,2,2,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+ketenangan,2,2,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+klambi,2,2,0,0,0,0.0,,5,3. sedang (3-9x),kata isi
+kuliahku,2,2,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+kumbahanku,2,2,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+kumpul,2,2,0,0,0,0.0,,5,3. sedang (3-9x),kata isi
+lali,2,2,0,0,0,0.0,,8,3. sedang (3-9x),kata isi
+lenga,2,2,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+lomba,2,2,0,0,0,0.0,,9,3. sedang (3-9x),kata isi
+luang,2,2,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+males,2,2,0,0,0,0.0,,5,3. sedang (3-9x),kata isi
+mangkat,2,2,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+marai,2,2,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+miturutku,2,2,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+mlayu,2,2,0,0,0,0.0,,20,4. sering (>=10x),kata isi
+mulih,2,2,0,0,0,0.0,,8,3. sedang (3-9x),kata isi
+musik,2,2,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+musim,2,2,0,0,0,0.0,,6,3. sedang (3-9x),kata isi
+ngadek,2,2,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+ngatur,2,2,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+nggatel,2,2,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+ngombe,2,2,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+njaba,2,2,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+nyaman,2,2,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+oh,2,2,0,0,0,0.0,,5,3. sedang (3-9x),kata isi
+ojek,2,2,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+papan,2,2,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+pelan,2,2,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+penak,2,2,0,0,0,0.0,,7,3. sedang (3-9x),kata isi
+pesan,2,2,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+pesen,2,2,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+pikiran,2,2,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+pindah,2,2,0,0,0,0.0,,6,3. sedang (3-9x),kata isi
+preinan,2,2,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+rendang,2,2,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+rusak,2,2,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+sanga,2,2,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+satu,2,2,0,0,0,0.0,,10,4. sering (>=10x),kata isi
+sawah,2,2,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+sekali,2,2,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+selalu,2,2,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+semangat,2,2,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+sikatan,2,2,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+sinambi,2,2,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+suasana,2,2,0,0,0,0.0,,5,3. sedang (3-9x),kata isi
+suwi,2,2,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+tanggaku,2,2,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+tanpa,2,2,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+tas,2,2,0,0,0,0.0,,9,3. sedang (3-9x),kata isi
+tenang,2,2,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+teratur,2,2,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+tergantung,2,2,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+tingkat,2,2,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+ujian,2,2,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+umum,2,2,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+urip,2,2,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+wolu,2,2,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+akses,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+alam,1,1,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+alas,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+alat,1,1,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+aman,1,1,0,0,0,0.0,,5,3. sedang (3-9x),kata isi
+anake,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+aneh,1,1,0,0,0,0.0,,5,3. sedang (3-9x),kata isi
+angete,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+angger,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+anggota,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+angine,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+antara,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+antarane,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+apikan,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+artine,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+asli,1,1,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+atau,1,1,0,0,0,0.0,,7,3. sedang (3-9x),kata isi
+aturan,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+awal,1,1,0,0,0,0.0,,6,3. sedang (3-9x),kata isi
+awane,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+ayo,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+babagan,1,1,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+badminton,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+bahane,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+banjire,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+baru,1,1,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+beberapa,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+bekal,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+belajar,1,1,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+bentuke,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+beragam,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+berangin,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+berubah,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+betot,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+bimbingan,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+bingung,1,1,0,0,0,0.0,,6,3. sedang (3-9x),kata isi
+blas,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+bocah,1,1,0,0,0,0.0,,10,4. sering (>=10x),kata isi
+bojone,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+budayane,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+bumbune,1,1,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+butuh,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+campuran,1,1,0,0,0,0.0,,5,3. sedang (3-9x),kata isi
+cara,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+cek,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+cepet,1,1,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+ceritane,1,1,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+contone,1,1,0,0,0,0.0,,8,3. sedang (3-9x),kata isi
+daftar,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+daginge,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+dasare,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+data,1,1,0,0,0,0.0,,5,3. sedang (3-9x),kata isi
+dawa,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+demam,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+deres,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+destinasi,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+dewasa,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+dibangun,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+dibentuk,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+dibuka,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+dibungkus,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+diculik,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+digital,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+digunting,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+dijajal,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+dikon,1,1,0,0,0,0.0,,5,3. sedang (3-9x),kata isi
+dikumbah,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+dimasak,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+diolehna,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+dipasangi,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+dipatok,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+dipelajari,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+dipikir,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+disampaikan,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+disaurine,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+ditambah,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+ditekani,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+ditunggu,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+dompet,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+dosen,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+duit,1,1,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+efek,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+eh,1,1,0,0,0,0.0,,16,4. sering (>=10x),filler
+elektronik,1,1,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+endhog,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+entek,1,1,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+ewu,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+fonem,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+foto,1,1,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+gampang,1,1,0,0,0,0.0,,9,3. sedang (3-9x),kata isi
+gas,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+gedhang,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+gek,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+gelem,1,1,0,0,0,0.0,,5,3. sedang (3-9x),kata isi
+gerbang,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+gereja,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+godhong,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+gorengan,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+gulu,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+gumbulan,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+gunting,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+guyonan,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+hampir,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+harian,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+ibadah,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+ilang,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+intensitase,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+internet,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+jadi,1,1,0,0,0,0.0,,13,4. sering (>=10x),kata isi
+jajanane,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+jenengku,1,1,0,0,0,0.0,,6,3. sedang (3-9x),kata isi
+jobo,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+jongkok,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+jujur,1,1,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+jumlahe,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+jurnal,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+jurusane,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+jurusanku,1,1,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+kacamata,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+kadang,1,1,0,0,0,0.0,,7,3. sedang (3-9x),kata isi
+kagumi,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+kahanan,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+kalah,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+kali,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+kalima,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+kaloro,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+kamar,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+kangelan,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+kangen,1,1,0,0,0,0.0,,10,4. sering (>=10x),kata isi
+kanthi,1,1,0,0,0,0.0,,5,3. sedang (3-9x),kata isi
+kapan,1,1,0,0,0,0.0,,5,3. sedang (3-9x),kata isi
+katelu,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+katokku,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+kebiasaanku,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+kecil,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+kecilmu,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+kegiatane,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+kehidupan,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+kelakon,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+kelingan,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+kemungkinan,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+kenalna,1,1,0,0,0,0.0,,7,3. sedang (3-9x),kata isi
+kenangan,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+kental,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+kentel,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+kepapat,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+kepenak,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+kepingin,1,1,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+kerendem,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+kerepi,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+kerjane,1,1,0,0,0,0.0,,5,3. sedang (3-9x),kata isi
+kerjasama,1,1,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+kertas,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+ketiga,1,1,0,0,0,0.0,,7,3. sedang (3-9x),kata isi
+kewalahan,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+klambiane,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+komunikasi,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+kondisi,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+konsentrasi,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+kreasi,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+kreasine,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+krenyes,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+krungu,1,1,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+kuah,1,1,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+kuat,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+kuliahan,1,1,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+kumbah,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+kurangi,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+lancar,1,1,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+langit,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+langkah,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+lanjut,1,1,0,0,0,0.0,,9,3. sedang (3-9x),kata isi
+legi,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+lemari,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+lengkap,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+lewat,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+lidah,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+liwati,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+longgar,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+lucu,1,1,0,0,0,0.0,,7,3. sedang (3-9x),kata isi
+maem,1,1,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+makmur,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+mall,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+mandheg,1,1,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+manggon,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+manis,1,1,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+masakane,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+masake,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+masalahe,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+mateng,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+matkule,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+mau,1,1,0,0,0,0.0,,9,3. sedang (3-9x),kata isi
+mek,1,1,0,0,0,0.0,,9,3. sedang (3-9x),kata isi
+menantang,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+menentu,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+menungsa,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+mesthine,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+migunani,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+milahi,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+minggune,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+mirip,1,1,0,0,0,0.0,,5,3. sedang (3-9x),kata isi
+miwiti,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+modal,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+motor,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+muhammad,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+mumet,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+mungkin,1,1,0,0,0,0.0,,21,4. sering (>=10x),kata isi
+nasi,1,1,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+ndonga,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+ne,1,1,0,0,0,0.0,,7,3. sedang (3-9x),kata isi
+negeri,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+nempel,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+neruske,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+ngajeni,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+ngarep,1,1,0,0,0,0.0,,7,3. sedang (3-9x),kata isi
+ngaso,1,1,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+ngene,1,1,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+ngerungokne,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+ngerungokno,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+nggon,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+nggone,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+nggonku,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+ngibadah,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+ngilangke,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+ngukus,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+ngumbah,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+njero,1,1,0,0,0,0.0,,13,4. sering (>=10x),kata isi
+njerone,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+njupuk,1,1,0,0,0,0.0,,6,3. sedang (3-9x),kata isi
+normale,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+numpak,1,1,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+nurun,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+nyapune,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+nyathet,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+nyegah,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+nyusun,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+oleh,1,1,0,0,0,0.0,,6,3. sedang (3-9x),kata isi
+osjur,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+panganane,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+panggoni,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+panik,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+paralel,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+patung,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+pemandangan,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+penasaran,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+pengalamane,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+penonton,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+penting,1,1,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+percaya,1,1,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+permen,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+pertama,1,1,0,0,0,0.0,,9,3. sedang (3-9x),kata isi
+perumahan,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+petik,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+petir,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+pikiranku,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+pilot,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+piring,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+pisanan,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+posisi,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+posisine,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+potongan,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+praktik,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+pramuka,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+prau,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+proposal,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+puas,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+puncak,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+putih,1,1,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+rada,1,1,0,0,0,0.0,,13,4. sering (>=10x),kata isi
+rajin,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+rasakke,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+rata,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+rejekine,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+relatif,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+rencana,1,1,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+rolas,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+rong,1,1,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+roti,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+rumangsa,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+sakjane,1,1,0,0,0,0.0,,28,4. sering (>=10x),kata isi
+sampinge,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+santai,1,1,0,0,0,0.0,,7,3. sedang (3-9x),kata isi
+santen,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+sapa,1,1,0,0,0,0.0,,8,3. sedang (3-9x),kata isi
+sapi,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+sarung,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+satuan,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+sebagai,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+sedhela,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+sedudo,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+segara,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+sejatine,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+sekitar,1,1,0,0,0,0.0,,9,3. sedang (3-9x),kata isi
+sekitarku,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+sementara,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+semono,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+sempet,1,1,0,0,0,0.0,,5,3. sedang (3-9x),kata isi
+semua,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+senggang,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+sepeda,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+setahun,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+sewelas,1,1,0,0,0,0.0,,6,3. sedang (3-9x),kata isi
+siji,1,1,0,0,0,0.0,,22,4. sering (>=10x),kata isi
+sikap,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+singkat,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+sinyal,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+sisihake,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+siung,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+sorene,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+subuh,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+subur,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+suntik,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+surut,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+suwene,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+tambahake,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+tangga,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+target,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+tartamtu,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+teknologi,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+telaga,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+telat,1,1,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+terik,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+terkenal,1,1,0,0,0,0.0,,12,4. sering (>=10x),kata isi
+terkurasi,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+terusan,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+terutama,1,1,0,0,0,0.0,,5,3. sedang (3-9x),kata isi
+tiap,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+timur,1,1,0,0,0,0.0,,6,3. sedang (3-9x),kata isi
+tomat,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+tonton,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+tujuanku,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+tunggu,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+tur,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+turis,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+tutup,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+tuwaku,1,1,0,0,0,0.0,,13,4. sering (>=10x),kata isi
+tuwane,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+udane,1,1,0,0,0,0.0,,4,3. sedang (3-9x),kata isi
+udarane,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+umume,1,1,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+untunge,1,1,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+uripe,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+uripku,1,1,0,0,0,0.0,,6,3. sedang (3-9x),kata isi
+ustad,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+utamane,1,1,0,0,0,0.0,,9,3. sedang (3-9x),kata isi
+wangi,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi
+wani,1,1,0,0,0,0.0,,1,2. jarang (1-2x),kata isi
+warna,1,1,0,0,0,0.0,,7,3. sedang (3-9x),kata isi
+warni,1,1,0,0,0,0.0,,2,2. jarang (1-2x),kata isi
+wayang,1,1,0,0,0,0.0,,3,3. sedang (3-9x),kata isi
+wongan,1,1,0,0,0,0.0,,0,1. OOV (0x di train),kata isi

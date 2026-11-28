@@ -79,6 +79,9 @@ TugasBesarFase2_Jawa_wav2vec/
 │   ├── transcribe.py
 │   ├── build_lm.py
 │   └── tune_decoder.py
+├── evaluation/                  # Anggota 5: WER/CER dan analisis kesalahan
+├── pipeline/                    # Anggota 5: pipeline end-to-end
+├── notebooks/                   # Anggota 5: evaluasi beam + LM di Colab
 ├── lm/                          # LM n-gram dari transkrip train
 ├── results/
 │   ├── predictions/             # CSV prediksi per run
@@ -377,5 +380,37 @@ python -m pytest -q
 ```
 
 Pengujian model dan inferensi memakai model wav2vec2 kecil yang dibuat secara acak, sehingga berjalan tanpa unduhan. Hasil terakhir untuk seluruh repositori (termasuk pengujian training dan tabel ejaan): **35 passed**.
+
+## 10. Evaluasi dan pipeline end-to-end (Anggota 5)
+
+Hasil WER/CER pada test, analisis kesalahan, dan panduan Colab ada di `docs/hasil_evaluasi.md`.
+
+| Komponen | Keterangan |
+|---|---|
+| `evaluation/normalize.py` | Normalisasi skoring sesuai `KESEPAKATAN.md` bagian 3. |
+| `evaluation/metrics.py` | WER dan CER corpus-level dengan alignment Levenshtein, dicek ulang dengan `jiwer` (`KESEPAKATAN.md` bagian 4). |
+| `evaluation/error_analysis.py` | Kata yang sering salah, pasangan substitusi, kata jarang/OOV, filler, batas kata, dan WER/CER per faktor. |
+| `evaluation/evaluate.py` | Evaluasi resmi dari CSV prediksi. |
+| `evaluation/compare_experiments.py` | Rekap beberapa hasil evaluasi dalam satu CSV. |
+| `pipeline/asr_pipeline.py` | Pipeline end-to-end: manifest → audio → model → dekoding → CSV prediksi → evaluasi. |
+| `notebooks/beam_lm_evaluation.ipynb` | Evaluasi beam + LM di Google Colab (butuh `kenlm`). |
+
+Semua perintah dijalankan dari root repo:
+
+```bash
+# Evaluasi CSV prediksi -> results/evaluation/<nama file>/
+python -m evaluation.evaluate --predictions results/predictions/C_idnlp_lr1e-4_reg_ep50_test_greedy.csv
+
+# Pipeline end-to-end (greedy) -> results/predictions/ dan results/evaluation/
+python -m pipeline.asr_pipeline --checkpoint <folder model> --name C_idnlp_lr1e-4_reg_ep50 --split test
+
+# Rekap beberapa run
+python -m evaluation.compare_experiments results/evaluation/baseline_test_greedy results/evaluation/baseline_test_beam_train3gram results/evaluation/C_idnlp_lr1e-4_reg_ep50_test_greedy results/evaluation/C_idnlp_lr1e-4_reg_ep50_test_beam_train3gram --output results/comparison/test_final.csv
+
+# Pengujian evaluasi dan pipeline
+python -m pytest -q tests/test_evaluation.py tests/test_pipeline.py
+```
+
+Setiap run menghasilkan 4 CSV di `results/evaluation/<run>/`: `per_factor.csv` (WER/CER total dan per penutur, dialek, kualitas rekaman, dan faktor lain), `utterances.csv` (hasil per ujaran beserta contoh terbaik, median, dan terburuk), `word_errors.csv`, dan `error_pairs.csv`.
 
 ---
