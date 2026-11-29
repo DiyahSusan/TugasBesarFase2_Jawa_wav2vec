@@ -1,143 +1,61 @@
 # Tugas Besar Fase 2 — ASR Bahasa Jawa dengan wav2vec 2.0
 
-Repositori ini berisi pengolahan dataset bersama Kelompok 3 (K3) dan Kelompok 7 (K7), serta pipeline *audio and text preprocessing* untuk eksperimen ASR (*Automatic Speech Recognition*) menggunakan wav2vec 2.0 berbasis CTC. Kode model dan eksperimen training lanjutan dapat dikelola pada modul atau repositori kelompok masing-masing sesuai kesepakatan.
+Repositori ini berisi implementasi sistem *Automatic Speech Recognition* (ASR) untuk mengenali ujaran Bahasa Jawa menggunakan wav2vec 2.0 dengan pendekatan *Connectionist Temporal Classification* (CTC). Sistem mencakup persiapan data, preprocessing audio dan transkripsi, fine-tuning model, inferensi, serta evaluasi menggunakan Word Error Rate (WER) dan Character Error Rate (CER).
 
-## 1. Ringkasan korpus
+## 1. Ringkasan Dataset
 
-| Informasi | K7 | K3 | Total |
+Dataset gabungan terdiri atas Kelompok 3 (K3) dan Kelompok 7 (K7).
+
+| Informasi | K3 | K7 | Total |
 |---|---:|---:|---:|
 | Penutur | 10 | 10 | 20 |
-| File audio | 149 | 178 | 327 |
-| Durasi rekaman | ±1,98 jam | ±1,50 jam | ±3,5 jam |
-| Segmen pada manifest yang diuji | 825 | 681 | 1.506 |
+| File audio | 178 | 149 | 327 |
+| Segmen ujaran | 681 | 825 | 1.506 |
 
-Spesifikasi audio yang digunakan:
+Pembagian segmen berdasarkan manifest:
 
-- Format: WAV
-- Sample rate: 16.000 Hz
-- Channel: mono
-- Bit depth sumber: PCM 16-bit
-- Waveform yang dikembalikan fungsi preprocessing: `float32`
-
-Pembagian 200 train, 61 validation, dan 66 test pada `split.csv` adalah jumlah **file audio**. Setelah file audio dipetakan ke segmen ujaran pada manifest, jumlah segmennya menjadi:
-
-| Kelompok | Train | Validation (`val`) | Test | Total |
+| Kelompok | Train | Validation | Test | Total |
 |---|---:|---:|---:|---:|
 | K3 | 393 | 109 | 179 | 681 |
 | K7 | 459 | 171 | 195 | 825 |
 | **Total** | **852** | **280** | **374** | **1.506** |
 
-Pembagian dilakukan berdasarkan file/penutur sesuai `split.csv`. Jangan memindahkan segmen dari satu file atau penutur ke split lain secara terpisah.
+Audio yang digunakan memiliki format WAV, sample rate 16.000 Hz, satu channel (mono), dan sumber PCM 16-bit. Pembagian data bersifat *speaker-independent* dan mengikuti `data/split.csv`.
 
-## 2. Struktur repositori
+## 2. Instalasi
 
-Struktur berikut menggambarkan file utama yang digunakan dalam preprocessing. Sesuaikan nama atau lokasi file jika struktur lokal repositori berubah.
-
-```text
-TugasBesarFase2_Jawa_wav2vec/
-├── annotation/
-│   ├── K3_annotation.csv
-│   └── K7_annotation.csv
-├── data/
-│   ├── audio/
-│   │   ├── K3/
-│   │   │   └── S01/ ... S10/
-│   │   └── K7/
-│   │       └── S01/ ... S10/
-│   ├── metadata.csv
-│   └── split.csv
-├── derived/
-│   ├── manifest.csv
-│   └── ... (file turunan lainnya)
-├── preprocessing/
-│   ├── __init__.py
-│   ├── audio.py
-│   ├── text.py
-│   ├── tokenizer.py
-│   ├── dataset.py
-│   └── collator.py
-├── scripts/
-│   ├── build_processor.py
-│   └── validation/
-│       ├── check_full_pipeline.py
-│       └── check_all_batches.py
-├── tests/
-│   └── test_preprocessing.py
-├── artifacts/
-│   └── wav2vec2_processor/
-├── utils/
-│   ├── validate_dataset.py
-│   ├── normalize_text.py
-│   └── build_manifest.py
-├── models/                      # Anggota 3: model dan inferensi
-│   ├── config.yaml
-│   ├── model.py
-│   └── inference.py
-├── scripts/model/               # Anggota 3: prediksi, LM, tuning dekoding
-│   ├── inspect_forward_pass.py
-│   ├── predict.py
-│   ├── transcribe.py
-│   ├── build_lm.py
-│   └── tune_decoder.py
-├── evaluation/                  # Anggota 5: WER/CER dan analisis kesalahan
-├── pipeline/                    # Anggota 5: pipeline end-to-end
-├── notebooks/                   # Anggota 5: evaluasi beam + LM di Colab
-├── lm/                          # LM n-gram dari transkrip train
-├── results/
-│   ├── predictions/             # CSV prediksi per run
-│   └── decoding/                # hasil tuning dekoding
-├── docs/
-│   └── keputusan_model_inferensi.md
-├── KESEPAKATAN.md
-├── README.md
-├── requirements.txt
-└── requirements-dev.txt
-```
-
-`artifacts/wav2vec2_processor/` merupakan hasil pembuatan tokenizer dan feature extractor. Folder ini dapat disimpan di repository agar kedua kelompok menggunakan konfigurasi yang sama; folder tersebut juga dapat dibuat ulang melalui perintah pada bagian 5.
-
-## 3. File dataset dan manifest
-
-| File | Keterangan |
-|---|---|
-| `data/metadata.csv` | Metadata per file audio, termasuk path, speaker, kelompok, dialek, topik, durasi, lingkungan, dan kualitas rekaman. |
-| `data/split.csv` | Pembagian tetap train/validation/test pada tingkat file audio. |
-| `annotation/K3_annotation.csv` | Anotasi/transkripsi kelompok K3. |
-| `annotation/K7_annotation.csv` | Anotasi/transkripsi kelompok K7. |
-| `derived/manifest.csv` | Daftar segmen ujaran yang menghubungkan path audio, timestamp, transkripsi, kelompok, dan split untuk preprocessing. |
-
-Gunakan `path` sebagai identitas file audio, bukan nama file saja. Nama file yang sama dapat muncul pada kelompok berbeda. `speaker_id` juga menyertakan prefiks kelompok, misalnya `K3_S01` dan `K7_S01`.
-
-Manifest dibuat dari anotasi, metadata, dan pembagian data. Jika anotasi atau metadata diperbarui, buat ulang manifest sebelum menjalankan preprocessing.
-
-## 4. Lingkungan dan instalasi
-
-Disarankan menggunakan virtual environment agar dependensi proyek terpisah dari Python sistem.
+Disarankan menggunakan Python virtual environment.
 
 ```bash
 python -m venv .venv
 ```
 
-Aktifkan environment:
+Aktifkan environment pada Windows CMD:
 
-Windows CMD:
 ```bash
 .venv\Scripts\activate
 ```
 
-Windows PowerShell:
+Atau pada Windows PowerShell:
+
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-Instal dependensi utama dan dependensi pengujian:
+Instal dependensi:
 
 ```bash
+python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+```
+
+Untuk memasang dependensi pengujian:
+
+```bash
 python -m pip install -r requirements-dev.txt
 ```
 
-Versi `transformers` yang digunakan saat pipeline ini diuji adalah **5.23.0**. `requirements.txt` mengunci versi tersebut agar lingkungan anggota kelompok konsisten. Instalasi PyTorch untuk GPU/CUDA dapat perlu disesuaikan dengan perangkat masing-masing; pastikan `import torch` berhasil pada environment yang digunakan.
+Versi `transformers` yang digunakan pada pengembangan adalah `5.23.0`. Instalasi PyTorch dapat disesuaikan dengan perangkat dan dukungan CUDA yang digunakan.
 
 Periksa instalasi:
 
@@ -145,272 +63,209 @@ Periksa instalasi:
 python -c "import torch, transformers, soundfile; print('torch:', torch.__version__); print('transformers:', transformers.__version__); print('soundfile:', soundfile.__version__)"
 ```
 
-## 5. Menjalankan preprocessing
+Jalankan perintah selanjutnya dari direktori root repository.
 
-Jalankan perintah dari root repositori.
+## 3. Menjalankan Preprocessing
 
-### 5.1 Validasi dataset
+### 3.1 Validasi Dataset
+
+Untuk memeriksa metadata, anotasi, pembagian data, dan berkas audio:
 
 ```bash
 python utils/validate_dataset.py --check-audio
 ```
 
-Validasi ini digunakan untuk memeriksa kondisi dataset dan karakteristik file audio.
+Perintah ini membutuhkan folder `data/` yang telah disiapkan secara lokal.
 
-### 5.2 Normalisasi anotasi
+### 3.2 Normalisasi Transkripsi
+
+Jika ingin membentuk ulang data transkripsi ternormalisasi, jalankan:
 
 ```bash
 python utils/normalize_text.py --input annotation/K3_annotation.csv --column transcript_result --output derived/K3_annotation_normalized.csv
 
-python utils/normalize_text.py --input annotation/K7_annotation.csv --column "Transkrip" --output derived/K7_annotation_normalized.csv
+python utils/normalize_text.py --input annotation/K7_annotation.csv --column Transkrip --output derived/K7_annotation_normalized.csv
 ```
 
-Ikuti aturan normalisasi yang disepakati bersama di `KESEPAKATAN.md`. Jangan mengubah ejaan dialek atau isi ucapan secara sepihak.
+Normalisasi mencakup penggunaan huruf kecil, penanganan tanda baca, dan perapian spasi. Ejaan transkripsi mengikuti anotasi dan kesepakatan dataset.
 
-### 5.3 Membuat atau memperbarui manifest
+### 3.3 Membuat Manifest
+
+Setelah berkas normalisasi tersedia dan folder metadata serta split sudah disiapkan, jalankan:
 
 ```bash
 python utils/build_manifest.py
 ```
 
-Ejaan K3 di `annotation/K3_annotation.csv` sudah disesuaikan dengan konvensi K7 memakai tabel `lexicon/k3_spelling_map.csv` (lihat `lexicon/README.md`), sehingga manifest tidak memerlukan langkah tambahan.
+Manifest disimpan pada `derived/manifest.csv`. Berkas ini menghubungkan setiap segmen ujaran dengan path audio, timestamp, transkripsi, kelompok, dan split.
 
-Pastikan `derived/manifest.csv` sudah diperbarui sebelum membuat processor atau menjalankan pengujian pipeline.
+### 3.4 Membuat Tokenizer dan Wav2Vec2 Processor
 
-### 5.4 Membuat tokenizer dan Wav2Vec2 Processor
+Repository telah menyediakan processor pada `artifacts/wav2vec2_processor/`. Jika perlu membuat ulang processor berdasarkan manifest, jalankan:
 
 ```bash
 python scripts/build_processor.py --manifest derived/manifest.csv --output artifacts/wav2vec2_processor
 ```
 
-Script ini membangun vocabulary karakter dan menyimpan tokenizer serta konfigurasi feature extractor ke `artifacts/wav2vec2_processor/`.
+Tokenizer menggunakan vocabulary berbasis karakter untuk CTC dengan pemisah kata `|`. Teks masukan telah dinormalisasi menjadi huruf kecil, sehingga `do_lower_case` pada tokenizer disetel `False`.
 
-Tokenizer menggunakan pendekatan character-level CTC. Teks masukan telah dinormalisasi menjadi lowercase; karena itu `do_lower_case` pada tokenizer disetel `False` agar karakter tidak diubah menjadi uppercase dan menjadi `[UNK]`.
+### 3.5 Menjalankan Pengujian Preprocessing
 
-### 5.5 Pengujian unit
+Jalankan unit test:
 
 ```bash
-python -m pytest -q
+python -m pytest -q tests/test_preprocessing.py
 ```
 
-Pengujian unit yang telah dijalankan menghasilkan **5 passed** pada environment pengembangan.
-
-### 5.6 Pengujian integrasi seluruh dataset dan batch
-
-Simpan skrip pemeriksaan menyeluruh di `scripts/validation/` (lihat daftar file pada struktur repositori), lalu jalankan:
+Untuk menguji seluruh segmen dan seluruh batch, siapkan folder `data/` terlebih dahulu, kemudian jalankan:
 
 ```bash
 python scripts/validation/check_full_pipeline.py
 python scripts/validation/check_all_batches.py
 ```
 
-Pengujian integrasi yang dilakukan pada dataset saat ini mencakup:
+Pengujian integrasi yang telah dilakukan mencakup 1.506 segmen K3 dan K7 serta 756 batch dengan `batch_size=2`. Pemeriksaan meliputi token `[UNK]`, kesesuaian hasil decoding dengan transkripsi, validitas waveform, dan pembentukan batch.
 
-- K3 train: 393 segmen; validation: 109; test: 179.
-- K7 train: 459 segmen; validation: 171; test: 195.
-- Pemeriksaan jumlah token `[UNK]`.
-- Pemeriksaan kesesuaian hasil decode dengan transkripsi.
-- Pemeriksaan waveform finite.
-- Pengujian batch melalui DataLoader dan data collator dengan `batch_size=2`.
+## 4. Training Model
 
-Hasil pengujian terakhir yang dilaporkan adalah **1.506 segmen lolos pemeriksaan pipeline** dan **756 batch lolos pengujian data collator**. Hasil ini berlaku untuk versi manifest, audio, dan kode yang diuji; jalankan kembali pengujian setelah ada perubahan data atau kode.
+Konfigurasi model terdapat pada `models/config.yaml`, sedangkan konfigurasi training terdapat pada `training/config.yaml`.
 
-## 6. Ringkasan komponen preprocessing
-
-| Komponen | Tanggung jawab |
-|---|---|
-| `preprocessing/audio.py` | Membaca WAV dan mengambil segmen berdasarkan `start_time` dan `end_time`; memeriksa sample rate, channel, rentang timestamp, dan waveform. Fungsi tidak melakukan resampling atau downmix otomatis. |
-| `preprocessing/text.py` | Menangani normalisasi teks sesuai aturan proyek. |
-| `preprocessing/tokenizer.py` | Membuat tokenizer karakter untuk CTC dari vocabulary manifest. |
-| `preprocessing/dataset.py` | Menghubungkan segmen audio dan transkripsi menjadi sampel dataset. |
-| `preprocessing/collator.py` | Melakukan padding waveform dan label dalam batch; padding label menggunakan `-100`. |
-| `scripts/build_processor.py` | Membuat dan menyimpan tokenizer serta Wav2Vec2 Processor. |
-
-Catatan teknis:
-
-- Audio yang diproses diharapkan sudah 16 kHz dan mono. Fungsi audio tidak mengubah sample rate atau jumlah channel secara otomatis.
-- Selisih timestamp akhir yang sangat kecil dapat ditangani sesuai toleransi yang diterapkan pada `audio.py`. Selisih yang lebih besar tetap memunculkan error dan perlu diperiksa pada anotasi/audio sumber.
-- Pastikan `return_attention_mask` dan konfigurasi feature extractor sesuai dengan checkpoint wav2vec 2.0 yang akhirnya dipilih. Konfigurasi tersebut tidak boleh diasumsikan sama untuk semua checkpoint.
-- Pengujian preprocessing bukan hasil evaluasi akurasi model. WER/CER baru dihitung setelah model menghasilkan prediksi pada data evaluasi.
-
-## 7. File yang disarankan untuk di-commit
-
-Commit file kode dan konfigurasi yang dibutuhkan agar anggota lain dapat mengulang preprocessing:
-
-- `preprocessing/`
-- `scripts/build_processor.py`
-- `scripts/validation/` (skrip integrasi yang sudah dirapikan dan dapat dijalankan ulang)
-- `tests/`
-- `artifacts/wav2vec2_processor/` jika kelompok ingin berbagi processor hasil build yang sama
-- `derived/manifest.csv` dan file turunan yang memang dipakai bersama
-- anotasi yang telah dikoreksi, misalnya `annotation/K3_annotation.csv`, beserta manifest hasil regenerasinya
-- `README.md`, `requirements.txt`, dan `requirements-dev.txt`
-
-Jangan commit file sementara atau hasil lokal yang tidak diperlukan, seperti `.venv/`, `__pycache__/`, `.pytest_cache/`, file `preview_*.wav`, dan skrip diagnosis sekali pakai. Jangan mengunggah ulang dataset audio besar jika file tersebut sudah dikelola pada repository data bersama.
-
-## 8. Catatan pembagian pekerjaan
-
-Pekerjaan preprocessing menyiapkan pasangan waveform dan label yang dapat digunakan tahap pemodelan dan training. Pemilihan checkpoint, konfigurasi fine-tuning, training, decoding prediksi, serta evaluasi WER/CER merupakan tahap berikutnya dan perlu didokumentasikan oleh anggota yang menangani model/training.
-
-## 9. Model dan inferensi (Anggota 3)
-
-Bagian ini menjelaskan cara memakai modul model, menjalankan prediksi, dan membandingkan metode dekoding. Alasan di balik setiap pilihan (checkpoint, konfigurasi, baseline, dekoding) dicatat di `docs/keputusan_model_inferensi.md`.
-
-### 9.1 Komponen
-
-| Komponen | Tanggung jawab |
-|---|---|
-| `models/config.yaml` | Konfigurasi model: checkpoint, mode pembekuan, pengaturan CTC, dropout, dan masking. |
-| `models/model.py` | `build_model(config)` untuk training, `load_model(checkpoint)` untuk inferensi. Menyesuaikan `return_attention_mask` dengan checkpoint. |
-| `models/inference.py` | `Transcriber` dan metode dekoding: greedy, beam, serta beam + LM KenLM. Juga pembacaan berkas audio bebas format dan transkripsi rekaman panjang per potongan. |
-| `scripts/model/transcribe.py` | Demo: mentranskripsi berkas audio atau ujaran dari manifest dan menampilkannya di terminal. |
-| `scripts/model/inspect_forward_pass.py` | Uji coba satu forward pass untuk melihat bentuk tensor dan alur data. |
-| `scripts/model/predict.py` | Mentranskripsi satu split manifest dan menyimpan CSV prediksi. |
-| `scripts/model/build_lm.py` | Membangun LM n-gram dari transkrip train (butuh KenLM, jalankan di WSL/Linux). |
-| `scripts/model/tune_decoder.py` | Membandingkan dekoding dan menuning α/β pada split validation. |
-
-### 9.2 Memakai model dari kode
-
-```python
-from models import build_model, load_config
-
-model, processor = build_model(load_config())                  # fine-tuning utama
-model, processor = build_model(load_config(freeze="all_but_head"))  # baseline linear probe
-```
-
-`model(input_values=..., attention_mask=..., labels=...)` mengembalikan `loss` dan `logits` berbentuk `(batch, frame, 45)`. Batch dari `DataCollatorCTCWithPadding` bisa langsung dimasukkan.
-
-### 9.3 Prediksi pada satu split
-
-Jalankan dari root repositori:
+Untuk menjalankan training menggunakan konfigurasi bawaan:
 
 ```bash
-# Model zero-shot, dekoding greedy
-python scripts/model/predict.py \
-    --checkpoint indonesian-nlp/wav2vec2-indonesian-javanese-sundanese \
-    --split test --output results/predictions/baseline_test_greedy.csv
-
-# Checkpoint hasil fine-tuning
-python scripts/model/predict.py --checkpoint checkpoints/<run> \
-    --split test --output results/predictions/<run>_test_greedy.csv
+python training/train.py
 ```
 
-Opsi yang berguna:
-
-- `--decoder beam` untuk beam search, `--beam-width` untuk lebar beam (bawaan 50).
-- `--lm <berkas .bin>` dan `--unigrams <berkas>` untuk beam + LM; `--lm checkpoint` memakai LM bawaan checkpoint Hub.
-- `--alpha` dan `--beta` untuk bobot LM dan bonus per kata.
-- `--logits-cache results/cache/<nama>.pt` menyimpan keluaran model akustik supaya percobaan dekoding berikutnya tidak menjalankan model lagi.
-- `--limit 8` untuk uji cepat pada beberapa segmen.
-
-CSV keluaran berisi `utterance_id, speaker_id, kelompok, dialek, duration_s, reference, prediction`. WER/CER yang dicetak hanya pemeriksaan cepat; angka resmi dihitung oleh skrip evaluasi.
-
-### 9.4 Dekoding dengan LM (WSL/Linux)
-
-Paket `kenlm` tidak bisa dipasang di Windows tanpa kompiler Microsoft C++, jadi pembuatan LM dan dekoding dengan LM dijalankan di WSL. Penyiapan satu kali di Ubuntu:
+Untuk memberikan nama eksperimen dan mengubah parameter tertentu melalui command line:
 
 ```bash
-sudo apt-get install -y build-essential cmake libboost-program-options-dev libboost-system-dev \
-    libboost-thread-dev libboost-test-dev libeigen3-dev zlib1g-dev libbz2-dev liblzma-dev python3-venv
-
-git clone --depth 1 https://github.com/kpu/kenlm.git ~/kenlm
-mkdir -p ~/kenlm/build && cd ~/kenlm/build
-cmake .. -DCMAKE_BUILD_TYPE=Release && make -j 8 lmplz build_binary
-
-python3 -m venv ~/venvs/asr-lm && . ~/venvs/asr-lm/bin/activate
-pip install torch --index-url https://download.pytorch.org/whl/cpu
-pip install "transformers==5.23.0" pandas soundfile pyyaml pytest pyctcdecode \
-    https://github.com/kpu/kenlm/archive/master.zip
-pip install "numpy>=2.0.2"   # pyctcdecode menurunkan numpy; pandas 3.x butuh numpy 2
+python training/train.py --run-name eksperimen-lr3e4 --set training.learning_rate=3e-4
 ```
 
-Setelah itu, dari folder repositori di WSL (`/mnt/c/...`) dengan venv aktif:
+Untuk melanjutkan training dari checkpoint terakhir pada folder run yang sama:
 
 ```bash
-# Pakai cache Hugging Face milik Windows agar model tidak diunduh ulang
-export HF_HUB_CACHE=/mnt/c/Users/<user>/.cache/huggingface/hub
-
-# 1. Bangun trigram dari transkrip train
-python scripts/model/build_lm.py --order 3
-
-# 2. Tuning α/β pada validation
-python scripts/model/tune_decoder.py --checkpoint checkpoints/<run> \
-    --lm lm/train_3gram.bin --unigrams lm/train_3gram.unigrams.txt \
-    --logits-cache results/cache/<run>_val.pt --output results/decoding/<run>_val.csv
-
-# 3. Pakai α/β terbaik pada test
-python scripts/model/predict.py --checkpoint checkpoints/<run> --split test \
-    --decoder beam --lm lm/train_3gram.bin --unigrams lm/train_3gram.unigrams.txt \
-    --alpha 0.5 --beta 2.0 --output results/predictions/<run>_test_beam_lm.csv
+python training/train.py --run-name eksperimen-lr3e4 --resume
 ```
 
-LM hanya boleh dibangun dari transkrip train, dan α/β hanya boleh dituning pada validation. Di Windows, `pyctcdecode` tetap bisa dipakai untuk `--decoder beam` tanpa `--lm`.
+Pengaturan utama training dapat diubah pada `training/config.yaml`, antara lain:
 
-### 9.5 Demo dan rekaman panjang
+- `run_name`: nama eksperimen.
+- `output_root`: direktori penyimpanan checkpoint dan hasil training.
+- `data.group`: kelompok yang digunakan; `null` berarti data K3 dan K7 digabung.
+- `training.learning_rate`: learning rate.
+- `training.num_train_epochs`: jumlah epoch.
+- `training.per_device_train_batch_size`: ukuran batch training.
+- `training.gradient_accumulation_steps`: jumlah akumulasi gradien.
 
-`scripts/model/transcribe.py` dipakai untuk demonstrasi: masukkan audio bahasa Jawa, lalu transkripsinya ditampilkan.
+Hasil training disimpan pada direktori `checkpoints/<run_name>/` secara default. Folder checkpoint model tidak disertakan dalam arsip repository, sehingga model perlu dilatih terlebih dahulu atau menggunakan checkpoint yang telah disediakan secara terpisah.
+
+## 5. Inferensi dan Transkripsi
+
+### 5.1 Prediksi pada Satu Split
+
+Untuk menghasilkan prediksi pada split test menggunakan checkpoint model:
 
 ```bash
-# Berkas audio apa pun: panjang bebas, sample rate bebas, mono/stereo, WAV/FLAC/OGG/MP3
-python scripts/model/transcribe.py rekaman.wav --checkpoint checkpoints/<run>
-
-# Ujaran acak dari test, ditampilkan bersama transkrip referensi dan WER/CER-nya
-python scripts/model/transcribe.py --random 3 --split test --seed 1 --checkpoint checkpoints/<run>
-
-# Ujaran tertentu dari manifest
-python scripts/model/transcribe.py --utterance-id <utterance_id> --checkpoint checkpoints/<run>
+python scripts/model/predict.py --checkpoint checkpoints/<nama-run> --split test --output results/predictions/prediksi_test.csv
 ```
 
-Opsi dekoding sama dengan `predict.py` (`--decoder`, `--lm`, `--alpha`, `--beta`). Dari kode:
+Ganti `checkpoints/<nama-run>` dengan lokasi checkpoint yang digunakan. Pilihan split adalah `train`, `val`, atau `test`.
 
-```python
-from models.inference import Transcriber
-asr = Transcriber.from_pretrained("checkpoints/<run>")
-asr.transcribe_file("rekaman.wav")
+Untuk uji cepat pada sejumlah segmen:
+
+```bash
+python scripts/model/predict.py --checkpoint checkpoints/<nama-run> --split test --limit 10 --output results/predictions/prediksi_sample.csv
 ```
 
-Audio yang bukan 16 kHz mono otomatis dirata-ratakan menjadi mono dan di-resample. Loader dataset (`preprocessing/audio.py`) sengaja tetap ketat dan menolak berkas seperti itu.
+### 5.2 Transkripsi Berkas Audio
 
-Rekaman yang lebih panjang dari 20 detik dipotong menjadi jendela 20 detik yang saling tumpang tindih 2 detik di tiap sisi (`--chunk-s`, `--stride-s`). Frame di daerah tumpang tindih dibuang karena konteksnya kurang, lalu logit sisanya disambung dan didekode sekaligus. Dengan cara ini kata yang terpotong batas jendela tetap dikenali, dan dekoding dengan LM tetap bisa dipakai.
+Untuk mentranskripsikan berkas audio secara langsung:
 
-### 9.6 Pengujian
+```bash
+python scripts/model/transcribe.py rekaman.wav --checkpoint checkpoints/<nama-run>
+```
+
+Program juga dapat mengambil ujaran secara acak dari manifest:
+
+```bash
+python scripts/model/transcribe.py --random 3 --split test --seed 1 --checkpoint checkpoints/<nama-run>
+```
+
+Untuk memilih ujaran tertentu berdasarkan `utterance_id`:
+
+```bash
+python scripts/model/transcribe.py --utterance-id <utterance_id> --checkpoint checkpoints/<nama-run>
+```
+
+## 6. Evaluasi WER dan CER
+
+Untuk menghitung WER dan CER serta menghasilkan analisis kesalahan dari CSV prediksi:
+
+```bash
+python -m evaluation.evaluate --predictions results/predictions/prediksi_test.csv
+```
+
+Hasil evaluasi disimpan pada `results/evaluation/`. Berkas hasil mencakup:
+
+- `per_factor.csv`: ringkasan WER dan CER berdasarkan faktor data.
+- `utterances.csv`: hasil evaluasi pada setiap ujaran.
+- `word_errors.csv`: ringkasan kesalahan pada tingkat kata.
+- `error_pairs.csv`: pasangan kesalahan substitusi dan kesalahan batas kata.
+
+Untuk membandingkan beberapa hasil eksperimen:
+
+```bash
+python -m evaluation.compare_experiments results/evaluation/nama-run-1 results/evaluation/nama-run-2 --output results/comparison/perbandingan.csv
+```
+
+## 7. Menjalankan Pipeline End-to-End
+
+Pipeline end-to-end menjalankan inferensi pada satu split, menyimpan hasil prediksi, lalu menghitung WER dan CER.
+
+Contoh menggunakan greedy decoding:
+
+```bash
+python -m pipeline.asr_pipeline --checkpoint checkpoints/<nama-run> --name eksperimen-final --split test
+```
+
+Hasil prediksi disimpan pada `results/predictions/`, sedangkan hasil evaluasi disimpan pada `results/evaluation/`.
+
+Untuk menggunakan beam search dengan language model trigram yang tersedia:
+
+```bash
+python -m pipeline.asr_pipeline --checkpoint checkpoints/<nama-run> --name eksperimen-final --split test --decoder beam --lm lm/train_3gram.bin --unigrams lm/train_3gram.unigrams.txt --alpha 0.25 --beta -0.5
+```
+
+Penggunaan KenLM untuk decoding dengan language model memerlukan dependensi KenLM dan lingkungan yang mendukungnya. Petunjuk evaluasi beam + LM melalui Google Colab tersedia pada `notebooks/beam_lm_evaluation.ipynb`.
+
+## 8. Pengujian Seluruh Program
+
+Untuk menjalankan seluruh unit test:
 
 ```bash
 python -m pytest -q
 ```
 
-Pengujian model dan inferensi memakai model wav2vec2 kecil yang dibuat secara acak, sehingga berjalan tanpa unduhan. Hasil terakhir untuk seluruh repositori (termasuk pengujian training dan tabel ejaan): **35 passed**.
+Pengujian mencakup preprocessing, model, training, inferensi, pipeline, evaluasi, dan penyesuaian ejaan.
 
-## 10. Evaluasi dan pipeline end-to-end (Anggota 5)
+## 9. Direktori Hasil
 
-Hasil WER/CER pada test, analisis kesalahan, dan panduan Colab ada di `docs/hasil_evaluasi.md`.
-
-| Komponen | Keterangan |
+| Direktori | Isi |
 |---|---|
-| `evaluation/normalize.py` | Normalisasi skoring sesuai `KESEPAKATAN.md` bagian 3. |
-| `evaluation/metrics.py` | WER dan CER corpus-level dengan alignment Levenshtein, dicek ulang dengan `jiwer` (`KESEPAKATAN.md` bagian 4). |
-| `evaluation/error_analysis.py` | Kata yang sering salah, pasangan substitusi, kata jarang/OOV, filler, batas kata, dan WER/CER per faktor. |
-| `evaluation/evaluate.py` | Evaluasi resmi dari CSV prediksi. |
-| `evaluation/compare_experiments.py` | Rekap beberapa hasil evaluasi dalam satu CSV. |
-| `pipeline/asr_pipeline.py` | Pipeline end-to-end: manifest → audio → model → dekoding → CSV prediksi → evaluasi. |
-| `notebooks/beam_lm_evaluation.ipynb` | Evaluasi beam + LM di Google Colab (butuh `kenlm`). |
+| `artifacts/wav2vec2_processor/` | Vocabulary, tokenizer, dan konfigurasi processor. |
+| `checkpoints/` | Checkpoint dan hasil training model. Dibuat ketika training dijalankan atau disediakan secara terpisah. |
+| `lm/` | Berkas language model n-gram dan daftar unigram. |
+| `results/predictions/` | CSV hasil prediksi model. |
+| `results/decoding/` | Hasil eksperimen dan tuning decoding. |
+| `results/evaluation/` | Hasil evaluasi WER/CER dan analisis kesalahan. |
+| `results/comparison/` | Rekap perbandingan hasil eksperimen. |
 
-Semua perintah dijalankan dari root repo:
+## 10. Dokumentasi Tambahan
 
-```bash
-# Evaluasi CSV prediksi -> results/evaluation/<nama file>/
-python -m evaluation.evaluate --predictions results/predictions/C_idnlp_lr1e-4_reg_ep50_test_greedy.csv
-
-# Pipeline end-to-end (greedy) -> results/predictions/ dan results/evaluation/
-python -m pipeline.asr_pipeline --checkpoint <folder model> --name C_idnlp_lr1e-4_reg_ep50 --split test
-
-# Rekap beberapa run
-python -m evaluation.compare_experiments results/evaluation/baseline_test_greedy results/evaluation/baseline_test_beam_train3gram results/evaluation/C_idnlp_lr1e-4_reg_ep50_test_greedy results/evaluation/C_idnlp_lr1e-4_reg_ep50_test_beam_train3gram --output results/comparison/test_final.csv
-
-# Pengujian evaluasi dan pipeline
-python -m pytest -q tests/test_evaluation.py tests/test_pipeline.py
-```
-
-Setiap run menghasilkan 4 CSV di `results/evaluation/<run>/`: `per_factor.csv` (WER/CER total dan per penutur, dialek, kualitas rekaman, dan faktor lain), `utterances.csv` (hasil per ujaran beserta contoh terbaik, median, dan terburuk), `word_errors.csv`, dan `error_pairs.csv`.
-
----
+- `KESEPAKATAN.md`: kesepakatan format audio, pembagian data, normalisasi skoring, dan metrik evaluasi.
+- `docs/keputusan_model_inferensi.md`: keputusan konfigurasi model dan inferensi.
+- `docs/hasil_training.md`: ringkasan eksperimen dan hasil training.
+- `docs/hasil_evaluasi.md`: hasil evaluasi dan analisis kesalahan.
+- `lexicon/README.md`: penjelasan tabel penyesuaian ejaan transkripsi K3.
+- `notebooks/beam_lm_evaluation.ipynb`: notebook evaluasi beam search dengan language model di Google Colab.
